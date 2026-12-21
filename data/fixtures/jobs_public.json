@@ -1,0 +1,637 @@
+[
+  {
+    "id": "p01",
+    "fixture_type": "public",
+    "source_kind": "company",
+    "source_url": "https://jobs.ashbyhq.com/interview-kickstart/bf2a4802-4180-440b-b5bf-5f8058e69846",
+    "retrieved_date": "2026-12-21",
+    "verified_by_user": true,
+    "official_url": "https://jobs.ashbyhq.com/interview-kickstart/bf2a4802-4180-440b-b5bf-5f8058e69846",
+    "title_raw": "Intern - Software Development Engineer (Backend)",
+    "company_raw": "Interview Kickstart",
+    "location_raw": "Remote - India",
+    "text": "Intern, remote. Pursuing or recently completed CS or related degree. Python, some Django/DRF, Git, basic SQL, easy DSA. Bonus: NextJS/jQuery front-end. Stipend not stated.",
+    "excerpt_type": "condensed from the official page, not word for word",
+    "observed_status": "open",
+    "freshness_fixture": {
+      "source": {
+        "http_status": null,
+        "error": null,
+        "page_text": "Open on the official page as checked by the project owner on 2026-12-21: Intern - Software Development Engineer (Backend) - Interview Kickstart."
+      },
+      "official": null,
+      "checked_at": "2026-12-21T00:00:00Z",
+      "curated": true
+    },
+    "covers": [
+      "undisclosed_pay"
+    ]
+  },
+  {
+    "id": "p02",
+    "fixture_type": "public",
+    "source_kind": "company",
+    "source_url": "https://jobs.ashbyhq.com/interview-kickstart/129ad76d-c5fd-4190-a5d9-688cafbe1916",
+    "retrieved_date": "2026-12-21",
+    "verified_by_user": true,
+    "official_url": "https://jobs.ashbyhq.com/interview-kickstart/129ad76d-c5fd-4190-a5d9-688cafbe1916",
+    "title_raw": "Intern - Agentic AI",
+    "company_raw": "Interview Kickstart",
+    "location_raw": "Remote - India",
+    "text": "Intern, remote. Pursuing or recently completed B.Tech/B.E. in CS or AI. Required: Python, data structures, algorithms, APIs, backend concepts, projects with LLMs, chatbots or agents, embeddings, vector databases, RAG, prompt engineering, tool calling, Git, REST APIs, JSON. Preferred: LangChain, LangGraph, LlamaIndex, CrewAI, AutoGen. Stipend not stated.",
+    "excerpt_type": "condensed from the official page, not word for word",
+    "observed_status": "open",
+    "freshness_fixture": {
+      "source": {
+        "http_status": null,
+        "error": null,
+        "page_text": "Open on the official page as checked by the project owner on 2026-12-21: Intern - Agentic AI - Interview Kickstart."
+      },
+      "official": null,
+      "checked_at": "2026-12-21T00:00:00Z",
+      "curated": true
+    },
+    "covers": [
+      "baseline"
+    ]
+  },
+  {
+    "id": "p03",
+    "fixture_type": "public",
+    "source_kind": "company",
+    "source_url": "https://www.rubrik.com/company/careers/departments/job.8166537?gh_jid=8166537",
+    "retrieved_date": "2026-12-21",
+    "verified_by_user": true,
+    "official_url": "https://www.rubrik.com/company/careers/departments/job.8166537?gh_jid=8166537",
+    "title_raw": "Software Engineer (CPD) - Winter Intern",
+    "company_raw": "Rubrik",
+    "location_raw": "Bangalore, onsite",
+    "text": "Bachelor's or Master's, preferably CS. Java, C/C++, Scala or Python. CGPA 8 and above. 2027 graduates of circuital branches only. Available January to May 2027. No remote option.",
+    "excerpt_type": "condensed from the official page, not word for word",
+    "observed_status": "open",
+    "freshness_fixture": {
+      "source": {
+        "http_status": null,
+        "error": null,
+        "page_text": "Open on the official page as checked by the project owner on 2026-12-21: Software Engineer (CPD) - Winter Intern - Rubrik."
+      },
+      "official": null,
+      "checked_at": "2026-12-21T00:00:00Z",
+      "curated": true
+    },
+    "covers": [
+      "grad_year_stated",
+      "onsite_only",
+      "start_window_stated",
+      "any_of_skill_list"
+    ]
+  },
+  {
+    "id": "p04",
+    "fixture_type": "public",
+    "source_kind": "company",
+    "source_url": "https://job-boards.greenhouse.io/rubrik/jobs/8345283",
+    "retrieved_date": "2026-12-21",
+    "verified_by_user": true,
+    "official_url": "https://job-boards.greenhouse.io/rubrik/jobs/8345283",
+    "title_raw": "Product Management Intern",
+    "company_raw": "Rubrik",
+    "location_raw": "Bangalore",
+    "text": "Required: currently enrolled in an MBA or management programme (IIM, ISB or equivalent). Product strategy, product requirement documents, work with engineering and design, present to leadership.",
+    "excerpt_type": "condensed from the official page, not word for word",
+    "observed_status": "open",
+    "freshness_fixture": {
+      "source": {
+        "http_status": null,
+        "error": null,
+        "page_text": "Open on the official page as checked by the project owner on 2026-12-21: Product Management Intern - Rubrik."
+      },
+      "official": null,
+      "checked_at": "2026-12-21T00:00:00Z",
+      "curated": true
+    },
+    "covers": [
+      "degree_level_mismatch",
+      "insufficient_info"
+    ]
+  },
+  {
+    "id": "p05",
+    "fixture_type": "public",
+    "source_kind": "company",
+    "source_url": "https://jobs.lever.co/fampay/bbbbbfd2-1855-4991-82d5-84ef57607c24",
+    "retrieved_date": "2026-12-21",
+    "verified_by_user": true,
+    "official_url": "https://jobs.lever.co/fampay/bbbbbfd2-1855-4991-82d5-84ef57607c24",
+    "title_raw": "Security Engineer Intern",
+    "company_raw": "FamPay",
+    "location_raw": "Bengaluru",
+    "text": "Required: OWASP Top 10, penetration testing, Burp Suite, Metasploit, Nmap, Postman, reading code in Python, Go, Java or JavaScript, scripting, CTFs or bug bounties, communication. Preferred: AWS/GCP cloud security, bug bounty hall of fame, open source security work. Competitive stipend, amount not stated.",
+    "excerpt_type": "condensed from the official page, not word for word",
+    "observed_status": "open",
+    "freshness_fixture": {
+      "source": {
+        "http_status": null,
+        "error": null,
+        "page_text": "Open on the official page as checked by the project owner on 2026-12-21: Security Engineer Intern - FamPay."
+      },
+      "official": null,
+      "checked_at": "2026-12-21T00:00:00Z",
+      "curated": true
+    },
+    "covers": [
+      "pay_paid_amount_unknown",
+      "any_of_skill_list"
+    ]
+  },
+  {
+    "id": "p06",
+    "fixture_type": "public",
+    "source_kind": "company",
+    "source_url": "https://job-boards.greenhouse.io/enterpret/jobs/7723230003",
+    "retrieved_date": "2026-12-21",
+    "verified_by_user": true,
+    "official_url": "https://job-boards.greenhouse.io/enterpret/jobs/7723230003",
+    "title_raw": "Machine Learning Intern",
+    "company_raw": "Enterpret",
+    "location_raw": "Bengaluru",
+    "text": "Required: AI/ML project depth with LLMs and rigorous evaluation, one end-to-end project, Python, testing and debugging, working knowledge of LLM prompting, fine-tuning, retrieval, agents or evaluation, systems thinking. Full-time onsite in Bengaluru. Competitive stipend, amount not stated.",
+    "excerpt_type": "condensed from the official page, not word for word",
+    "observed_status": "open",
+    "freshness_fixture": {
+      "source": {
+        "http_status": null,
+        "error": null,
+        "page_text": "Open on the official page as checked by the project owner on 2026-12-21: Machine Learning Intern - Enterpret."
+      },
+      "official": null,
+      "checked_at": "2026-12-21T00:00:00Z",
+      "curated": true
+    },
+    "covers": [
+      "pay_paid_amount_unknown",
+      "any_of_skill_list"
+    ]
+  },
+  {
+    "id": "p07",
+    "fixture_type": "public",
+    "source_kind": "company",
+    "source_url": "https://job-boards.greenhouse.io/enterpret/jobs/7847134003",
+    "retrieved_date": "2026-12-21",
+    "verified_by_user": true,
+    "official_url": "https://job-boards.greenhouse.io/enterpret/jobs/7847134003",
+    "title_raw": "Software Engineering Intern (Backend, Onsite)",
+    "company_raw": "Enterpret",
+    "location_raw": "Bengaluru, onsite",
+    "text": "Required: CS or Engineering degree from a Tier 1 college, programming fundamentals in any modern language, at least one prior backend or AI internship, interest in distributed systems and serverless, problem solving and debugging. Preferred: open source or backend/AI projects. Onsite in Bangalore.",
+    "excerpt_type": "condensed from the official page, not word for word",
+    "observed_status": "open",
+    "freshness_fixture": {
+      "source": {
+        "http_status": null,
+        "error": null,
+        "page_text": "Open on the official page as checked by the project owner on 2026-12-21: Software Engineering Intern (Backend, Onsite) - Enterpret."
+      },
+      "official": null,
+      "checked_at": "2026-12-21T00:00:00Z",
+      "curated": true
+    },
+    "covers": [
+      "insufficient_info"
+    ]
+  },
+  {
+    "id": "p08",
+    "fixture_type": "public",
+    "source_kind": "company",
+    "source_url": "https://jobs.lever.co/drivetrain/bc1c17bc-86ac-4f00-a1e3-0eb85aae4fdc",
+    "retrieved_date": "2026-12-21",
+    "verified_by_user": true,
+    "official_url": "https://jobs.lever.co/drivetrain/bc1c17bc-86ac-4f00-a1e3-0eb85aae4fdc",
+    "title_raw": "Engineering Intern - Gen AI for FP&A Platform",
+    "company_raw": "Drivetrain",
+    "location_raw": "Remote, India",
+    "text": "Pursuing or recently completed CS or related degree. Required: data structures and algorithms, system design, problem solving, familiarity with RAG, agentic AI and LLMs, end-to-end AI/ML projects, communication. Preferred: Gen AI, RAG or agentic projects, AI frameworks, cloud platforms, API integration.",
+    "excerpt_type": "condensed from the official page, not word for word",
+    "observed_status": "open",
+    "freshness_fixture": {
+      "source": {
+        "http_status": null,
+        "error": null,
+        "page_text": "Open on the official page as checked by the project owner on 2026-12-21: Engineering Intern - Gen AI for FP&A Platform - Drivetrain."
+      },
+      "official": null,
+      "checked_at": "2026-12-21T00:00:00Z",
+      "curated": true
+    },
+    "covers": [
+      "baseline"
+    ]
+  },
+  {
+    "id": "p09",
+    "fixture_type": "public",
+    "source_kind": "company",
+    "source_url": "https://jobs.lever.co/drivetrain/edb8a8f7-16ac-4177-bf2e-99c36ab47d5f",
+    "retrieved_date": "2026-12-21",
+    "verified_by_user": true,
+    "official_url": "https://jobs.lever.co/drivetrain/edb8a8f7-16ac-4177-bf2e-99c36ab47d5f",
+    "title_raw": "Quality Assurance Engineering (QAE) Intern",
+    "company_raw": "Drivetrain",
+    "location_raw": "Remote, India",
+    "text": "Required: automated test scripts, test automation frameworks, software testing techniques and life cycle, browser developer tools. Bachelor's in computer science or computer engineering, passing out between 2023 and 2025.",
+    "excerpt_type": "condensed from the official page, not word for word",
+    "observed_status": "open",
+    "freshness_fixture": {
+      "source": {
+        "http_status": null,
+        "error": null,
+        "page_text": "Open on the official page as checked by the project owner on 2026-12-21: Quality Assurance Engineering (QAE) Intern - Drivetrain."
+      },
+      "official": null,
+      "checked_at": "2026-12-21T00:00:00Z",
+      "curated": true
+    },
+    "covers": [
+      "grad_year_stated",
+      "grad_year_mismatch",
+      "degree_level_stated"
+    ]
+  },
+  {
+    "id": "p10",
+    "fixture_type": "public",
+    "source_kind": "company",
+    "source_url": "https://luminegrp.wd3.myworkdayjobs.com/TOMIA/job/Remote-Bengaluru-India/Software-Engineer-Intern_JR108244",
+    "retrieved_date": "2026-12-21",
+    "verified_by_user": true,
+    "official_url": "https://luminegrp.wd3.myworkdayjobs.com/TOMIA/job/Remote-Bengaluru-India/Software-Engineer-Intern_JR108244",
+    "title_raw": "Software Engineer Intern",
+    "company_raw": "TOMIA",
+    "location_raw": "Bengaluru (page lists Remote and office work)",
+    "text": "Develop and maintain web applications using Java, Spring, HTML, CSS, JavaScript, React, Struts. Page lists location as remote but work mode as office.",
+    "excerpt_type": "condensed from the official page, not word for word",
+    "observed_status": "open",
+    "freshness_fixture": {
+      "source": {
+        "http_status": null,
+        "error": null,
+        "page_text": "Open on the official page as checked by the project owner on 2026-12-21: Software Engineer Intern - TOMIA."
+      },
+      "official": null,
+      "checked_at": "2026-12-21T00:00:00Z",
+      "curated": true
+    },
+    "covers": [
+      "contradictory_sources"
+    ]
+  },
+  {
+    "id": "p11",
+    "fixture_type": "public",
+    "source_kind": "company",
+    "source_url": "https://wd1.myworkdaysite.com/recruiting/paypal/jobs/job/Chennai-Tamil-Nadu-India/Data-Science-Intern_R0139639",
+    "retrieved_date": "2026-12-21",
+    "verified_by_user": true,
+    "official_url": "https://wd1.myworkdaysite.com/recruiting/paypal/jobs/job/Chennai-Tamil-Nadu-India/Data-Science-Intern_R0139639",
+    "title_raw": "Data Science Intern",
+    "company_raw": "PayPal",
+    "location_raw": "Chennai",
+    "text": "Required: SQL, Python or R, statistics, experimentation, A/B testing, MS or PhD degree. Preferred: analytics or internship experience, Tableau dashboards, data modelling, machine learning.",
+    "excerpt_type": "condensed from the official page, not word for word",
+    "observed_status": "open",
+    "freshness_fixture": {
+      "source": {
+        "http_status": null,
+        "error": null,
+        "page_text": "Open on the official page as checked by the project owner on 2026-12-21: Data Science Intern - PayPal."
+      },
+      "official": null,
+      "checked_at": "2026-12-21T00:00:00Z",
+      "curated": true
+    },
+    "covers": [
+      "degree_level_mismatch",
+      "any_of_skill_list"
+    ]
+  },
+  {
+    "id": "p12",
+    "fixture_type": "public",
+    "source_kind": "company",
+    "source_url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Bangalore-India-ZIN114/AI-Native-Experience-Design-Intern_R71679",
+    "retrieved_date": "2026-12-21",
+    "verified_by_user": true,
+    "official_url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Bangalore-India-ZIN114/AI-Native-Experience-Design-Intern_R71679",
+    "title_raw": "AI Native Experience Design Intern",
+    "company_raw": "Motorola Solutions",
+    "location_raw": "Bangalore",
+    "text": "Required: Bachelor's or Master's in design, HCI or related field, user research, design thinking, service design, journey mapping, information architecture, product interface design, human-computer interaction, data visualisation, accessibility, communication.",
+    "excerpt_type": "condensed from the official page, not word for word",
+    "observed_status": "open",
+    "freshness_fixture": {
+      "source": {
+        "http_status": null,
+        "error": null,
+        "page_text": "Open on the official page as checked by the project owner on 2026-12-21: AI Native Experience Design Intern - Motorola Solutions."
+      },
+      "official": null,
+      "checked_at": "2026-12-21T00:00:00Z",
+      "curated": true
+    },
+    "covers": [
+      "baseline"
+    ]
+  },
+  {
+    "id": "p13",
+    "fixture_type": "public",
+    "source_kind": "company",
+    "source_url": "https://jobs.lever.co/drivetrain/7266784e-530b-4eb5-a61b-b09557f6e98d",
+    "retrieved_date": "2026-12-21",
+    "verified_by_user": true,
+    "official_url": "https://jobs.lever.co/drivetrain/7266784e-530b-4eb5-a61b-b09557f6e98d",
+    "title_raw": "Engineering Intern - Gen AI for FP&A Platform",
+    "company_raw": "Drivetrain",
+    "location_raw": "Remote, United States",
+    "text": "Pursuing or recently completed CS or related degree. Required: data structures and algorithms, system design, problem solving, familiarity with RAG, agentic AI and LLMs, end-to-end AI/ML projects, communication. Preferred: Gen AI, RAG or agentic projects, AI frameworks, cloud platforms, API integration.",
+    "excerpt_type": "condensed from the official page, not word for word",
+    "observed_status": "open",
+    "freshness_fixture": {
+      "source": {
+        "http_status": null,
+        "error": null,
+        "page_text": "Open on the official page as checked by the project owner on 2026-12-21: Engineering Intern - Gen AI for FP&A Platform - Drivetrain."
+      },
+      "official": null,
+      "checked_at": "2026-12-21T00:00:00Z",
+      "curated": true
+    },
+    "covers": [
+      "near_duplicate_not_merged",
+      "remote_region_us"
+    ]
+  },
+  {
+    "id": "p14",
+    "fixture_type": "public",
+    "source_kind": "company",
+    "source_url": "https://job-boards.greenhouse.io/opensesame/jobs/8435502",
+    "retrieved_date": "2026-12-21",
+    "verified_by_user": true,
+    "official_url": "https://job-boards.greenhouse.io/opensesame/jobs/8435502",
+    "title_raw": "AI Internship - Summer 2027",
+    "company_raw": "OpenSesame",
+    "location_raw": "Remote, US only",
+    "text": "$20 an hour. 15 June - 28 August 2027, 40 hours/week. Current student or graduated within 12 months. No skill list. Closes 14 February 2027.",
+    "excerpt_type": "condensed from the official page, not word for word",
+    "observed_status": "open",
+    "freshness_fixture": {
+      "source": {
+        "http_status": null,
+        "error": null,
+        "page_text": "Open on the official page as checked by the project owner on 2026-12-21: AI Internship - Summer 2027 - OpenSesame."
+      },
+      "official": null,
+      "checked_at": "2026-12-21T00:00:00Z",
+      "curated": true
+    },
+    "covers": [
+      "currency_mismatch",
+      "period_mismatch",
+      "explicit_deadline",
+      "insufficient_info"
+    ]
+  },
+  {
+    "id": "p15",
+    "fixture_type": "public",
+    "source_kind": "company",
+    "source_url": "https://job-boards.greenhouse.io/opensesame/jobs/8418272",
+    "retrieved_date": "2026-12-21",
+    "verified_by_user": true,
+    "official_url": "https://job-boards.greenhouse.io/opensesame/jobs/8418272",
+    "title_raw": "Software Engineering Internship - Summer 2027",
+    "company_raw": "OpenSesame",
+    "location_raw": "Remote, US only",
+    "text": "$25 an hour. Starts 17 June 2027. Current student or recent graduate. Interns learn TypeScript, React, Terraform, AWS and CI/CD on the job; no required skills listed. Closes 14 February 2027.",
+    "excerpt_type": "condensed from the official page, not word for word",
+    "observed_status": "open",
+    "freshness_fixture": {
+      "source": {
+        "http_status": null,
+        "error": null,
+        "page_text": "Open on the official page as checked by the project owner on 2026-12-21: Software Engineering Internship - Summer 2027 - OpenSesame."
+      },
+      "official": null,
+      "checked_at": "2026-12-21T00:00:00Z",
+      "curated": true
+    },
+    "covers": [
+      "currency_mismatch",
+      "period_mismatch",
+      "explicit_deadline",
+      "insufficient_info",
+      "taught_on_the_job_not_required"
+    ]
+  },
+  {
+    "id": "p16",
+    "fixture_type": "public",
+    "source_kind": "company",
+    "source_url": "https://job-boards.greenhouse.io/datacor/jobs/5242412007",
+    "retrieved_date": "2026-12-21",
+    "verified_by_user": true,
+    "official_url": "https://job-boards.greenhouse.io/datacor/jobs/5242412007",
+    "title_raw": "Summer 2027 AI Engineer Intern",
+    "company_raw": "Datacor",
+    "location_raw": "Remote, US",
+    "text": "Master's or PhD students. Python, C++/Java, fine-tuning generative LLMs, NLP, deep learning. Preferred: AWS or Google Cloud. Pay not stated.",
+    "excerpt_type": "condensed from the official page, not word for word",
+    "observed_status": "open",
+    "freshness_fixture": {
+      "source": {
+        "http_status": null,
+        "error": null,
+        "page_text": "Open on the official page as checked by the project owner on 2026-12-21: Summer 2027 AI Engineer Intern - Datacor."
+      },
+      "official": null,
+      "checked_at": "2026-12-21T00:00:00Z",
+      "curated": true
+    },
+    "covers": [
+      "degree_level_mismatch",
+      "remote_region_us"
+    ]
+  },
+  {
+    "id": "p17",
+    "fixture_type": "public",
+    "source_kind": "company",
+    "source_url": "https://jobs.lever.co/fampay/cf014ef0-218a-4041-a238-ff91c7b9a5bc",
+    "retrieved_date": "2026-12-21",
+    "verified_by_user": true,
+    "official_url": "https://jobs.lever.co/fampay/cf014ef0-218a-4041-a238-ff91c7b9a5bc",
+    "title_raw": "Backend Engineering Intern",
+    "company_raw": "FamPay",
+    "location_raw": "Bengaluru",
+    "text": "Page returns 404: posting might have closed or been removed.",
+    "excerpt_type": "condensed from the official page, not word for word",
+    "observed_status": "closed",
+    "freshness_fixture": {
+      "source": {
+        "http_status": 404,
+        "error": null,
+        "page_text": "Page returns 404: posting might have closed or been removed."
+      },
+      "official": null,
+      "checked_at": "2026-12-21T00:00:00Z",
+      "curated": true
+    },
+    "covers": [
+      "closed_404"
+    ]
+  },
+  {
+    "id": "p18",
+    "fixture_type": "public",
+    "source_kind": "company",
+    "source_url": "https://job-boards.greenhouse.io/khanacademy/jobs/8250259",
+    "retrieved_date": "2026-12-21",
+    "verified_by_user": true,
+    "official_url": "https://job-boards.greenhouse.io/khanacademy/jobs/8250259",
+    "title_raw": "Software Engineer Intern (Summer 2027)",
+    "company_raw": "Khan Academy",
+    "location_raw": "Remote, US and Canada only",
+    "text": "Link redirects to the job list. Earlier copy: $46.15/hour, graduating 2028 or 2029, deadline 16 October 2026.",
+    "excerpt_type": "condensed from the official page, not word for word",
+    "observed_status": "closed",
+    "freshness_fixture": {
+      "source": {
+        "http_status": null,
+        "error": null,
+        "page_text": "Link redirects to the company job list; posting not present."
+      },
+      "official": null,
+      "checked_at": "2026-12-21T00:00:00Z",
+      "curated": true
+    },
+    "covers": [
+      "closed_redirect",
+      "grad_year_stated"
+    ]
+  },
+  {
+    "id": "p19",
+    "fixture_type": "public",
+    "source_kind": "company",
+    "source_url": "https://job-boards.greenhouse.io/mercury/jobs/6199367004",
+    "retrieved_date": "2026-12-21",
+    "verified_by_user": true,
+    "official_url": "https://job-boards.greenhouse.io/mercury/jobs/6199367004",
+    "title_raw": "Software Engineering Intern - Spring 2027",
+    "company_raw": "Mercury",
+    "location_raw": "Remote, US/Canada",
+    "text": "Page says the job is no longer open.",
+    "excerpt_type": "condensed from the official page, not word for word",
+    "observed_status": "closed",
+    "freshness_fixture": {
+      "source": {
+        "http_status": null,
+        "error": null,
+        "page_text": "Page says the job is no longer open."
+      },
+      "official": null,
+      "checked_at": "2026-12-21T00:00:00Z",
+      "curated": true
+    },
+    "covers": [
+      "closed_text"
+    ]
+  },
+  {
+    "id": "p20",
+    "fixture_type": "public",
+    "source_kind": "company",
+    "source_url": "https://job-boards.greenhouse.io/globalizationpartners/jobs/8205550003",
+    "retrieved_date": "2026-12-21",
+    "verified_by_user": true,
+    "official_url": "https://job-boards.greenhouse.io/globalizationpartners/jobs/8205550003",
+    "title_raw": "Software Engineering Intern (January-June 2027)",
+    "company_raw": "G-P",
+    "location_raw": "Remote, Ireland",
+    "text": "Page says the job is no longer open.",
+    "excerpt_type": "condensed from the official page, not word for word",
+    "observed_status": "closed",
+    "freshness_fixture": {
+      "source": {
+        "http_status": null,
+        "error": null,
+        "page_text": "Page says the job is no longer open."
+      },
+      "official": null,
+      "checked_at": "2026-12-21T00:00:00Z",
+      "curated": true
+    },
+    "covers": [
+      "closed_text"
+    ]
+  },
+  {
+    "id": "p21",
+    "fixture_type": "public",
+    "source_kind": "company",
+    "source_url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Bangalore-offsite-India/GenAI---Machine-Learning-Intern_R69256",
+    "retrieved_date": "2026-12-21",
+    "verified_by_user": true,
+    "official_url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Bangalore-offsite-India/GenAI---Machine-Learning-Intern_R69256",
+    "title_raw": "GenAI & Machine Learning Intern",
+    "company_raw": "Motorola Solutions",
+    "location_raw": "Bangalore",
+    "text": "Workday returns 404 for this posting, though search engines still list it.",
+    "excerpt_type": "condensed from the official page, not word for word",
+    "observed_status": "closed",
+    "freshness_fixture": {
+      "source": {
+        "http_status": 404,
+        "error": null,
+        "page_text": "Workday returns 404 for this posting."
+      },
+      "official": null,
+      "checked_at": "2026-12-21T00:00:00Z",
+      "curated": true
+    },
+    "covers": [
+      "closed_404"
+    ]
+  },
+  {
+    "id": "p22",
+    "fixture_type": "public",
+    "source_kind": "company",
+    "source_url": "https://zebra.wd501.myworkdayjobs.com/en-GB/Zebra_careers/job/Bengaluru-India/XMLNAME-2027--6-Month--Internship----Bengaluru--Software-Engineering_JR104100-1",
+    "retrieved_date": "2026-12-21",
+    "verified_by_user": true,
+    "official_url": "https://zebra.wd501.myworkdayjobs.com/en-GB/Zebra_careers/job/Bengaluru-India/XMLNAME-2027--6-Month--Internship----Bengaluru--Software-Engineering_JR104100-1",
+    "title_raw": "2027 (6 Month) Internship - Software Engineering",
+    "company_raw": "Zebra Technologies",
+    "location_raw": "Bengaluru",
+    "text": "End date 6 December 2026. Workday now refuses the posting.",
+    "excerpt_type": "condensed from the official page, not word for word",
+    "observed_status": "closed",
+    "freshness_fixture": {
+      "source": {
+        "http_status": null,
+        "error": null,
+        "page_text": "Workday refuses the posting. End date 6 December 2026."
+      },
+      "official": null,
+      "checked_at": "2026-12-21T00:00:00Z",
+      "curated": true
+    },
+    "covers": [
+      "expired_deadline"
+    ]
+  }
+]

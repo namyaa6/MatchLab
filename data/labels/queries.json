@@ -1,0 +1,12 @@
+[
+  {"id": "q01", "split": "dev", "candidate_id": "synth_a", "text": "paid AI or ML internship, remote within India, stipend at least INR 20000 per month"},
+  {"id": "q02", "split": "dev", "candidate_id": "synth_a", "text": "Python machine learning internship starting January, paid"},
+  {"id": "q03", "split": "dev", "candidate_id": "synth_a", "text": "data science internship in Bengaluru or remote within India"},
+  {"id": "q04", "split": "heldout", "candidate_id": "synth_a", "text": "NLP or computer vision research internship, paid"},
+  {"id": "q05", "split": "dev", "candidate_id": "synth_b", "text": "frontend React internship, remote within India, paid"},
+  {"id": "q06", "split": "dev", "candidate_id": "synth_b", "text": "full-stack TypeScript Node internship, stipend at least INR 15000 per month"},
+  {"id": "q07", "split": "heldout", "candidate_id": "synth_b", "text": "software engineering internship, not unpaid, on-site in Pune or remote"},
+  {"id": "q08", "split": "dev", "candidate_id": "redacted_real", "text": "paid AI internship"},
+  {"id": "q09", "split": "heldout", "candidate_id": "redacted_real", "text": "remote within India Python and machine learning internship"},
+  {"id": "q10", "split": "heldout", "candidate_id": "redacted_real", "text": "backend Python internship, available from January, paid"}
+]

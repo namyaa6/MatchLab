@@ -1,0 +1,23 @@
+{
+  "id": "synth_a", "fixture_type": "synthetic", "revision": 1, "resume_id": "resume_synth_a",
+  "degree_level": "bachelor", "grad_year": 2026, "location": "Bengaluru", "availability_from": "2027-01",
+  "education": [{"degree": "B.Tech Computer Science", "institution": "Example Institute of Technology", "grad_year": 2026}],
+  "skills": [
+    {"name": "python", "source": "resume", "accepted_by_user": true},
+    {"name": "pytorch", "source": "resume", "accepted_by_user": true},
+    {"name": "sql", "source": "resume", "accepted_by_user": true},
+    {"name": "pandas", "source": "resume", "accepted_by_user": true}
+  ],
+  "confirmed_missing_skills": ["aws"],
+  "projects": [
+    {"id": "p1", "title": "Sentiment classifier", "org": null, "section": "projects", "bullets": [
+      {"id": "p1b1", "text": "Fine-tuned a transformer model in PyTorch for sentiment classification on 20k reviews."},
+      {"id": "p1b2", "text": "Built a pandas pipeline to clean and label text data."}]},
+    {"id": "p2", "title": "Sales dashboard", "org": null, "section": "projects", "bullets": [
+      {"id": "p2b1", "text": "Wrote SQL queries and Python scripts to produce a weekly sales report."}]}
+  ],
+  "experience": [
+    {"id": "e1", "title": "Data Intern", "org": "Example Retail Co (synthetic)", "section": "experience", "bullets": [
+      {"id": "e1b1", "text": "Analysed customer churn data with pandas and presented findings to the team."}]}
+  ]
+}

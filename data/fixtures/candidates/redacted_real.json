@@ -1,0 +1,283 @@
+{
+  "id": "redacted_real",
+  "fixture_type": "redacted_real",
+  "revision": 1,
+  "resume_id": "resume_redacted_real",
+  "grad_year": 2028,
+  "location": "New Delhi, India",
+  "availability_from": "2027-01-01",
+  "education": [
+    {
+      "degree": "B.Tech in Artificial Intelligence and Machine Learning",
+      "institution": "Indira Gandhi Delhi Technical University for Women (IGDTUW)",
+      "grad_year": 2028
+    }
+  ],
+  "skills": [
+    {
+      "name": "python",
+      "source": "resume",
+      "accepted_by_user": true
+    },
+    {
+      "name": "c++",
+      "source": "resume",
+      "accepted_by_user": true
+    },
+    {
+      "name": "sql",
+      "source": "resume",
+      "accepted_by_user": true
+    },
+    {
+      "name": "r",
+      "source": "resume",
+      "accepted_by_user": true
+    },
+    {
+      "name": "pytorch",
+      "source": "resume",
+      "accepted_by_user": true
+    },
+    {
+      "name": "scikit-learn",
+      "source": "resume",
+      "accepted_by_user": true
+    },
+    {
+      "name": "lightgbm",
+      "source": "resume",
+      "accepted_by_user": true
+    },
+    {
+      "name": "numpy",
+      "source": "resume",
+      "accepted_by_user": true
+    },
+    {
+      "name": "pandas",
+      "source": "resume",
+      "accepted_by_user": true
+    },
+    {
+      "name": "model evaluation",
+      "source": "resume",
+      "accepted_by_user": true
+    },
+    {
+      "name": "opencv",
+      "source": "resume",
+      "accepted_by_user": true
+    },
+    {
+      "name": "hugging face transformers",
+      "source": "resume",
+      "accepted_by_user": true
+    },
+    {
+      "name": "peft",
+      "source": "resume",
+      "accepted_by_user": true
+    },
+    {
+      "name": "lora/qlora",
+      "source": "resume",
+      "accepted_by_user": true
+    },
+    {
+      "name": "llm fine-tuning",
+      "source": "resume",
+      "accepted_by_user": true
+    },
+    {
+      "name": "bm25",
+      "source": "resume",
+      "accepted_by_user": true
+    },
+    {
+      "name": "tf-idf",
+      "source": "resume",
+      "accepted_by_user": true
+    },
+    {
+      "name": "reciprocal rank fusion",
+      "source": "resume",
+      "accepted_by_user": true
+    },
+    {
+      "name": "llm evaluation",
+      "source": "resume",
+      "accepted_by_user": true
+    },
+    {
+      "name": "fastapi",
+      "source": "resume",
+      "accepted_by_user": true
+    },
+    {
+      "name": "django",
+      "source": "resume",
+      "accepted_by_user": true
+    },
+    {
+      "name": "postgresql",
+      "source": "resume",
+      "accepted_by_user": true
+    },
+    {
+      "name": "docker",
+      "source": "resume",
+      "accepted_by_user": true
+    },
+    {
+      "name": "onnx runtime",
+      "source": "resume",
+      "accepted_by_user": true
+    },
+    {
+      "name": "github actions",
+      "source": "resume",
+      "accepted_by_user": true
+    },
+    {
+      "name": "git",
+      "source": "resume",
+      "accepted_by_user": true
+    },
+    {
+      "name": "tesseract ocr",
+      "source": "resume",
+      "accepted_by_user": true
+    }
+  ],
+  "confirmed_missing_skills": [],
+  "certifications": [
+    "Machine Learning Specialization - DeepLearning.AI (Andrew Ng)",
+    "DELF B1 - French language proficiency (CEFR B1)"
+  ],
+  "experience": [
+    {
+      "id": "e1",
+      "title": "Research Intern",
+      "org": "IIIT Delhi (TavLab)",
+      "section": "experience",
+      "dates": "Jun 2026 - Aug 2026",
+      "skills_used": [],
+      "bullets": [
+        {
+          "id": "e1b1",
+          "text": "Developed a hybrid clinical NLP retrieval pipeline for SNOMED CT diagnosis mapping, combining RapidFuzz, TF-IDF, BM25 and SapBERT/BioLORD embeddings using Reciprocal Rank Fusion and LightGBM re-ranking."
+        },
+        {
+          "id": "e1b2",
+          "text": "Processed 146,743 raw inpatient drug records into 106,617 validated medication orders through regex-based extraction, deduplication and standardized terminology mapping."
+        },
+        {
+          "id": "e1b3",
+          "text": "Developed a Django/PostgreSQL prescription dashboard with trigram-indexed SNOMED CT autocomplete, enabling structured clinical data entry."
+        }
+      ]
+    },
+    {
+      "id": "e2",
+      "title": "Software Engineering Intern",
+      "org": "5ive.ai",
+      "section": "experience",
+      "dates": "May 2025 - Jul 2025",
+      "skills_used": [],
+      "bullets": [
+        {
+          "id": "e2b1",
+          "text": "Fine-tuned LLaMA-2-7B for educational question answering using 4-bit QLoRA and Hugging Face PEFT, achieving 74% MCQ accuracy and 0.78 ROUGE-L on a held-out test set."
+        },
+        {
+          "id": "e2b2",
+          "text": "Developed an automated data collection and preprocessing pipeline using Selenium, BeautifulSoup, OCR and Gemini API, generating approximately 13,000 educational Q&A and MCQ examples from websites and PDFs."
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "p1",
+      "title": "MaskWall - Privacy-First LLM Firewall",
+      "org": null,
+      "section": "projects",
+      "dates": null,
+      "skills_used": [
+        "pytorch",
+        "hugging face",
+        "onnx runtime (int8)",
+        "transformers.js",
+        "fastapi",
+        "docker"
+      ],
+      "bullets": [
+        {
+          "id": "p1b1",
+          "text": "Fine-tuned and int8-quantized (ONNX) a MiniLM prompt-injection detector: 23 MB, F1 0.905 at 1.7% false alarms, benchmarked against Meta's Prompt Guard 2."
+        },
+        {
+          "id": "p1b2",
+          "text": "Cut Hinglish false alarms from 10 to 1 in 104 queries (McNemar p = 0.012) via label cleaning and hard negatives."
+        },
+        {
+          "id": "p1b3",
+          "text": "Built in-browser PII masking (Aadhaar, PAN, phone, email, names) and a FastAPI firewall with 600+ CI tests, Dockerized and deployed on Render and Vercel."
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "CollectionsLab - Evaluation Harness for AI Collections Voice Agents",
+      "org": null,
+      "section": "projects",
+      "dates": null,
+      "skills_used": [
+        "python",
+        "gemini api",
+        "fastapi",
+        "pydantic",
+        "sqlite",
+        "bm25",
+        "github actions"
+      ],
+      "bullets": [
+        {
+          "id": "p2b1",
+          "text": "Built a tool-calling Gemini collections agent (8 tools, BM25 policy retrieval) and graded it on 7 simulated debtor personas with deterministic checks and an LLM judge validated against hand labels."
+        },
+        {
+          "id": "p2b2",
+          "text": "A/B-tested 4 prompts: text-to-speech (TTS) violations fell from 8.93 to 0.29 per call, ID verification rose 43% to 100%; 516 CI tests."
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "title": "Trace - H2S Exposure Dosimeter & Zone-Permit System (Smart India Hackathon)",
+      "org": null,
+      "section": "projects",
+      "dates": null,
+      "skills_used": [
+        "python",
+        "scikit-learn",
+        "opencv",
+        "fastapi",
+        "sqlalchemy",
+        "postgresql"
+      ],
+      "bullets": [
+        {
+          "id": "p3b1",
+          "text": "Trained an ExtraTrees regressor to estimate H2S concentration from phone photos of a colorimetric strip: MAE 3.4 ppm, R2 0.98 on held-out images, including unseen lighting."
+        },
+        {
+          "id": "p3b2",
+          "text": "Five gradient-boosting models forecast risk 30 min ahead (F1 0.95, ROC-AUC 0.98); FastAPI permit app."
+        }
+      ]
+    }
+  ],
+  "degree_level": "bachelor"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "synth_b", "fixture_type": "synthetic", "revision": 1, "resume_id": "resume_synth_b",
+  "degree_level": "bachelor", "grad_year": 2027, "location": "Pune", "availability_from": "2027-05",
+  "education": [{"degree": "B.E. Information Technology", "institution": "Example College of Engineering", "grad_year": 2027}],
+  "skills": [
+    {"name": "react", "source": "resume", "accepted_by_user": true},
+    {"name": "typescript", "source": "resume", "accepted_by_user": true},
+    {"name": "node.js", "source": "resume", "accepted_by_user": true},
+    {"name": "git", "source": "resume", "accepted_by_user": true}
+  ],
+  "confirmed_missing_skills": [],
+  "projects": [
+    {"id": "p1", "title": "Task board app", "org": null, "section": "projects", "bullets": [
+      {"id": "p1b1", "text": "Built a React and TypeScript kanban app with drag-and-drop and offline support."},
+      {"id": "p1b2", "text": "Implemented a Node.js REST API with JWT authentication."}]},
+    {"id": "p2", "title": "Portfolio site", "org": null, "section": "projects", "bullets": [
+      {"id": "p2b1", "text": "Designed a responsive portfolio using React and CSS."}]}
+  ],
+  "experience": []
+}

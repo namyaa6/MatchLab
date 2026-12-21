@@ -1,0 +1,10 @@
+{
+  "_instructions": "To add a REAL public posting: copy the object in 'example' into a new file data/fixtures/jobs_public.json (a JSON list). A record is accepted as fixture_type 'public' ONLY if source_url, retrieved_date (YYYY-MM-DD) and verified_by_user=true are all set by you after checking the page yourself. Keep 'text' to a short excerpt or your own summary, not the full posting. Anything else must stay synthetic. The loader ignores this template file.",
+  "example": {
+    "id": "pub01", "fixture_type": "public", "source_kind": "company",
+    "source_url": "https://REAL-URL-YOU-CHECKED", "retrieved_date": "YYYY-MM-DD",
+    "verified_by_user": true, "official_url": null,
+    "title_raw": "", "company_raw": "", "location_raw": "",
+    "text": "short excerpt or summary", "freshness_fixture": null, "covers": []
+  }
+}

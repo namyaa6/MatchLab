@@ -1,0 +1,372 @@
+[
+  {
+    "id": "j01",
+    "fixture_type": "synthetic",
+    "source_kind": "company",
+    "source_url": "https://example.invalid/jobs/j01",
+    "retrieved_date": null,
+    "verified_by_user": false,
+    "official_url": null,
+    "title_raw": "Machine Learning Intern",
+    "company_raw": "Northwind Labs",
+    "location_raw": "Remote (India only)",
+    "text": "Stipend: INR 25,000-30,000 per month. Duration: 3 months, starting January 2027. Train and evaluate models on real product data. Requirements: Python, machine learning, PyTorch. Nice to have: SQL. Open to 2026 and 2027 graduates.",
+    "freshness_fixture": {
+      "source": {
+        "http_status": 200,
+        "error": null,
+        "page_text": "Machine Learning Intern - Northwind Labs. Apply now. Applications are open."
+      },
+      "official": null,
+      "checked_at": "2026-12-21T00:00:00Z"
+    },
+    "covers": [
+      "baseline",
+      "grad_year_match"
+    ]
+  },
+  {
+    "id": "j02",
+    "fixture_type": "synthetic",
+    "source_kind": "company",
+    "source_url": "https://example.invalid/jobs/j02",
+    "retrieved_date": null,
+    "verified_by_user": false,
+    "official_url": null,
+    "title_raw": "ML Engineer Intern",
+    "company_raw": "Orchid Analytics",
+    "location_raw": "Bengaluru (on-site)",
+    "text": "Perks: free meals, learning budget, monthly stipend of ₹20,000, flexible hours. Requirements: Python, ML fundamentals, TensorFlow. Final-year students welcome.",
+    "freshness_fixture": {
+      "source": {
+        "http_status": 200,
+        "error": null,
+        "page_text": "ML Engineer Intern - Orchid Analytics. Apply now. Applications are open."
+      },
+      "official": null,
+      "checked_at": "2026-12-21T00:00:00Z"
+    },
+    "covers": [
+      "pay_in_perks",
+      "alias_ml",
+      "grad_unstated"
+    ]
+  },
+  {
+    "id": "j04",
+    "fixture_type": "synthetic",
+    "source_kind": "company",
+    "source_url": "https://example.invalid/jobs/j04",
+    "retrieved_date": null,
+    "verified_by_user": false,
+    "official_url": null,
+    "title_raw": "Data Science Intern",
+    "company_raw": "Quartz Health",
+    "location_raw": "Remote (India)",
+    "text": "This is an unpaid internship; academic credit and a reference letter are provided. Requirements: Python, pandas, statistics.",
+    "freshness_fixture": null,
+    "covers": [
+      "unpaid"
+    ]
+  },
+  {
+    "id": "j05",
+    "fixture_type": "synthetic",
+    "source_kind": "company",
+    "source_url": "https://example.invalid/jobs/j05",
+    "retrieved_date": null,
+    "verified_by_user": false,
+    "official_url": null,
+    "title_raw": "Software Engineering Intern",
+    "company_raw": "Banyan Systems",
+    "location_raw": "Pune, on-site",
+    "text": "Stipend: 20,000 per month. Requirements: Java, SQL, Git. 2026 graduates.",
+    "freshness_fixture": null,
+    "covers": [
+      "unknown_currency"
+    ]
+  },
+  {
+    "id": "j06",
+    "fixture_type": "synthetic",
+    "source_kind": "company",
+    "source_url": "https://example.invalid/jobs/j06",
+    "retrieved_date": null,
+    "verified_by_user": false,
+    "official_url": null,
+    "title_raw": "AI Intern",
+    "company_raw": "Helix AI",
+    "location_raw": "Remote, India",
+    "text": "Stipend INR 15,000 to 30,000 per month depending on interview performance. Requirements: Python, ML, scikit-learn. Preferred: Docker.",
+    "freshness_fixture": null,
+    "covers": [
+      "range_straddles_min",
+      "alias_ml"
+    ]
+  },
+  {
+    "id": "j07",
+    "fixture_type": "synthetic",
+    "source_kind": "company",
+    "source_url": "https://example.invalid/jobs/j07",
+    "retrieved_date": null,
+    "verified_by_user": false,
+    "official_url": null,
+    "title_raw": "Backend Intern",
+    "company_raw": "Cobalt Payments",
+    "location_raw": "Gurugram, on-site only",
+    "text": "On-site in Gurugram, no remote option. Stipend INR 18,000 per month. Requirements: Python, FastAPI, SQL. 2026 and 2027 graduates.",
+    "freshness_fixture": null,
+    "covers": [
+      "location_mismatch"
+    ]
+  },
+  {
+    "id": "j08",
+    "fixture_type": "synthetic",
+    "source_kind": "company",
+    "source_url": "https://example.invalid/jobs/j08",
+    "retrieved_date": null,
+    "verified_by_user": false,
+    "official_url": null,
+    "title_raw": "Frontend Developer Intern",
+    "company_raw": "Pixelgrain",
+    "location_raw": "Remote",
+    "text": "Remote position. Stipend INR 15,000/month. Requirements: React.js, JavaScript, Git.",
+    "freshness_fixture": null,
+    "covers": [
+      "remote_geo_unknown",
+      "alias_react"
+    ]
+  },
+  {
+    "id": "j10",
+    "fixture_type": "synthetic",
+    "source_kind": "company",
+    "source_url": "https://example.invalid/jobs/j10",
+    "retrieved_date": null,
+    "verified_by_user": false,
+    "official_url": null,
+    "title_raw": "Machine Learning Engineer",
+    "company_raw": "Vertex Mobility",
+    "location_raw": "Remote within India",
+    "text": "Full-time. Salary INR 20-30 LPA. Requirements: Python, machine learning, PyTorch, Docker, AWS. 3+ years of experience.",
+    "freshness_fixture": null,
+    "covers": [
+      "fulltime_vs_internship"
+    ]
+  },
+  {
+    "id": "j11",
+    "fixture_type": "synthetic",
+    "source_kind": "aggregator",
+    "source_url": "https://example.invalid/jobs/j11",
+    "retrieved_date": null,
+    "verified_by_user": false,
+    "official_url": null,
+    "title_raw": "Machine Learning Intern",
+    "company_raw": "Northwind Labs",
+    "location_raw": "Remote India",
+    "text": "(via JobBoardX) 3-month internship, January 2027 start. Stipend INR 25,000 - 30,000 / month. Skills: Python, Machine Learning, PyTorch. Good to have: SQL. 2026 and 2027 graduates.",
+    "freshness_fixture": null,
+    "covers": [
+      "duplicate"
+    ]
+  },
+  {
+    "id": "j12",
+    "fixture_type": "synthetic",
+    "source_kind": "company",
+    "source_url": "https://example.invalid/jobs/j12",
+    "retrieved_date": null,
+    "verified_by_user": false,
+    "official_url": null,
+    "title_raw": "Data Analyst Intern",
+    "company_raw": "Marigold Retail",
+    "location_raw": "Remote (India)",
+    "text": "Stipend INR 12,000 per month. Applications close on 30 November 2026. Requirements: SQL, data analysis, Python.",
+    "freshness_fixture": null,
+    "covers": [
+      "explicit_deadline"
+    ]
+  },
+  {
+    "id": "j14",
+    "fixture_type": "synthetic",
+    "source_kind": "company",
+    "source_url": "https://example.invalid/jobs/j14",
+    "retrieved_date": null,
+    "verified_by_user": false,
+    "official_url": null,
+    "title_raw": "Computer Vision Intern",
+    "company_raw": "Aperture Vision",
+    "location_raw": "Remote India",
+    "text": "INR 24,000 per month. Requirements: Python, computer vision, PyTorch.",
+    "freshness_fixture": {
+      "source": {
+        "http_status": 200,
+        "error": null,
+        "page_text": "Computer Vision Intern - Aperture Vision. We are no longer accepting applications for this position."
+      },
+      "official": null,
+      "checked_at": "2026-12-21T00:00:00Z"
+    },
+    "covers": [
+      "http200_closure_text"
+    ]
+  },
+  {
+    "id": "j15",
+    "fixture_type": "synthetic",
+    "source_kind": "company",
+    "source_url": "https://example.invalid/jobs/j15",
+    "retrieved_date": null,
+    "verified_by_user": false,
+    "official_url": null,
+    "title_raw": "DevOps Intern",
+    "company_raw": "Stratus Infra",
+    "location_raw": "Remote India",
+    "text": "INR 16,000 per month. Requirements: Docker, AWS, Linux.",
+    "freshness_fixture": {
+      "source": {
+        "http_status": null,
+        "error": "timeout",
+        "page_text": ""
+      },
+      "official": null,
+      "checked_at": "2026-12-21T00:00:00Z"
+    },
+    "covers": [
+      "check_error"
+    ]
+  },
+  {
+    "id": "j16",
+    "fixture_type": "synthetic",
+    "source_kind": "aggregator",
+    "source_url": "https://example.invalid/jobs/j16",
+    "retrieved_date": null,
+    "verified_by_user": false,
+    "official_url": "https://careers.example.invalid/delta-streams/data-engineer-intern",
+    "title_raw": "Data Engineer Intern",
+    "company_raw": "Delta Streams",
+    "location_raw": "Remote India",
+    "text": "Posted 2026-12-10. INR 20,000 per month. Requirements: Python, SQL, Apache Spark.",
+    "freshness_fixture": {
+      "source": {
+        "http_status": 200,
+        "error": null,
+        "page_text": "Data Engineer Intern - Delta Streams. Apply now."
+      },
+      "official": {
+        "http_status": 200,
+        "error": null,
+        "page_text": "Data Engineer Intern - Delta Streams. Apply now."
+      },
+      "checked_at": "2026-12-21T00:00:00Z"
+    },
+    "covers": [
+      "official_match"
+    ]
+  },
+  {
+    "id": "j17",
+    "fixture_type": "synthetic",
+    "source_kind": "aggregator",
+    "source_url": "https://example.invalid/jobs/j17",
+    "retrieved_date": null,
+    "verified_by_user": false,
+    "official_url": "https://careers.example.invalid/delta-streams/senior-ml-engineer",
+    "title_raw": "ML Intern",
+    "company_raw": "Delta Streams",
+    "location_raw": "Remote India",
+    "text": "INR 22,000 per month. Requirements: Python, machine learning, scikit-learn.",
+    "freshness_fixture": {
+      "source": {
+        "http_status": 200,
+        "error": null,
+        "page_text": "ML Intern - Delta Streams. Apply now."
+      },
+      "official": {
+        "http_status": 200,
+        "error": null,
+        "page_text": "Senior ML Engineer - Delta Streams. 5+ years required."
+      },
+      "checked_at": "2026-12-21T00:00:00Z"
+    },
+    "covers": [
+      "official_mismatch",
+      "alias_ml"
+    ]
+  },
+  {
+    "id": "j18",
+    "fixture_type": "synthetic",
+    "source_kind": "company",
+    "source_url": "https://example.invalid/jobs/j18",
+    "retrieved_date": null,
+    "verified_by_user": false,
+    "official_url": null,
+    "title_raw": "Research Intern",
+    "company_raw": "Prism Labs",
+    "location_raw": "Remote India",
+    "text": "INR 30,000 per month. Open to 2025 graduates only. Requirements: Python, ML, statistics.",
+    "freshness_fixture": null,
+    "covers": [
+      "grad_year_mismatch"
+    ]
+  },
+  {
+    "id": "j20",
+    "fixture_type": "synthetic",
+    "source_kind": "company",
+    "source_url": "https://example.invalid/jobs/j20",
+    "retrieved_date": null,
+    "verified_by_user": false,
+    "official_url": null,
+    "title_raw": "Python Developer Intern",
+    "company_raw": "Oakridge Software",
+    "location_raw": "Remote India",
+    "text": "INR 15,000 per month. Requirements: Python.",
+    "freshness_fixture": null,
+    "covers": [
+      "few_requirements"
+    ]
+  },
+  {
+    "id": "j34",
+    "fixture_type": "synthetic",
+    "source_kind": "company",
+    "source_url": "https://example.invalid/jobs/j34",
+    "retrieved_date": null,
+    "verified_by_user": false,
+    "official_url": null,
+    "title_raw": "MLOps Intern",
+    "company_raw": "Foxglove Systems",
+    "location_raw": "Bengaluru, on-site",
+    "text": "INR 25,000 per month. Start date: 1 December 2026. Requirements: Python, Docker, AWS, ML.",
+    "freshness_fixture": null,
+    "covers": [
+      "availability_mismatch",
+      "alias_ml"
+    ]
+  },
+  {
+    "id": "j39",
+    "fixture_type": "synthetic",
+    "source_kind": "company",
+    "source_url": "https://example.invalid/jobs/j39",
+    "retrieved_date": null,
+    "verified_by_user": false,
+    "official_url": null,
+    "title_raw": "ML Consultant (6-month contract)",
+    "company_raw": "Mosaic Advisory",
+    "location_raw": "Remote India",
+    "text": "Contract, 6 months. INR 80,000 per month. Requirements: Python, ML, AWS.",
+    "freshness_fixture": null,
+    "covers": [
+      "contract_type",
+      "alias_ml"
+    ]
+  }
+]

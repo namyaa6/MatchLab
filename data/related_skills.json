@@ -1,0 +1,18 @@
+{
+  "version": "1",
+  "note": "Directional. If a REQUIRED skill (key) has no direct mention but the candidate has explicit evidence for any listed related skill, the requirement is 'partial' (half credit). Edit deliberately; changes bump the matcher version.",
+  "related": {
+    "pytorch": ["tensorflow", "keras"],
+    "tensorflow": ["pytorch", "keras"],
+    "react": ["vue", "angular", "next.js"],
+    "node.js": ["express", "django", "flask"],
+    "fastapi": ["flask", "django"],
+    "sql": ["postgresql", "mysql", "sqlite"],
+    "docker": ["kubernetes"],
+    "scikit-learn": ["machine learning"],
+    "nlp": ["llm"],
+    "llm": ["nlp"],
+    "computer vision": ["opencv"],
+    "opencv": ["computer vision"]
+  }
+}

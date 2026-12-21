@@ -1,0 +1,18 @@
+# secrets / local
+.env
+*.db
+# real resumes and personal data stay local
+data/raw/*
+!data/raw/.gitkeep
+# python
+.venv/
+__pycache__/
+.pytest_cache/
+# node
+node_modules/
+frontend/dist/
+# editor
+.vscode/
+
+# private inputs (real resume etc.)
+data/private/
