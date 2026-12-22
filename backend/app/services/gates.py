@@ -140,13 +140,13 @@ def evaluate(job: Job, candidate: Candidate, intent: Intent) -> GateResult:
 
     co = get(intent, "company")
     if co:
-        attrs = (prefs_mod.company_attributes() or {}).get(job.company)
+        attrs = prefs_mod.lookup(prefs_mod.company_attributes(), job.company)
         for group, wanted in co.value.items():
             m = prefs_mod.company_match(attrs, group, wanted)
             if m is None:
-                r.append(Reason("company_unknown", VERIFY, group))
+                r.append(Reason("company_unknown", VERIFY, f"We have no {group.replace('_', ' ')} for this company."))
             elif not m:
-                r.append(Reason("company_mismatch", EXCLUDE, group))
+                r.append(Reason("company_mismatch", EXCLUDE, prefs_mod.mismatch_sentence(group, wanted)))
 
     if get(intent, "open_only") and job.verification_status in (VerificationStatus.unknown, VerificationStatus.check_error):
         r.append(Reason("not_confirmed_open", EXCLUDE))

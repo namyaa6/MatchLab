@@ -1,10 +1,11 @@
 """Saved search preferences ("Your search"). Stored apart from the evidence profile: saving never creates a
-profile revision. On Discover they become SUGGESTED chips (source="profile"); they filter only after the user
-confirms them. Roles and categories are ranking words only. Text in the search box wins over a preference.
+profile revision. On Discover they become CONFIRMED chips (source="profile"; the user chose them on the Profile page) that the
+user can still unconfirm or remove. Roles and categories are ranking words only. Text in the search box wins over a preference.
 """
 from __future__ import annotations
 
 import json
+import logging
 import sqlite3
 from functools import lru_cache
 from datetime import datetime, timezone
@@ -124,10 +125,65 @@ def company_attributes() -> Optional[dict[str, dict]]:
     return _read_attrs(str(p), p.stat().st_mtime_ns)
 
 
+log = logging.getLogger("matchlab.company")
+
+
+def _norm(x) -> str:
+    return " ".join(str(x).replace("-", " ").replace("_", " ").split()).casefold()
+
+
+def _value_id(group: str, v) -> Optional[str]:
+    """The file may use labels ("Startup", "Mid-size", "Early stage") or ids ("startup", "mid_size"). Both are accepted."""
+    if v is None:
+        return None
+    for k, label in COMPANY_OPTIONS[group].items():
+        if _norm(v) in (_norm(k), _norm(label)):
+            return k
+    return None
+
+
 @lru_cache(maxsize=4)
 def _read_attrs(path: str, _mtime: int) -> dict[str, dict]:
-    raw = json.loads(open(path, encoding="utf-8").read())
-    return {name: {g: (a.get(g) if a.get(g) in COMPANY_OPTIONS[g] else None) for g in COMPANY_GROUPS} for name, a in raw.items()}
+    try:
+        raw = json.loads(open(path, encoding="utf-8").read())
+        if not isinstance(raw, dict):
+            raise ValueError("expected an object keyed by company name")
+    except (OSError, ValueError) as e:
+        log.warning("company_attributes.json at %s could not be read (%s). Company filters are OFF.", path, e)
+        return {}
+    out: dict[str, dict] = {}
+    bad: list[str] = []
+    for name, a in raw.items():
+        a = a if isinstance(a, dict) else {}
+        row = {}
+        for g in COMPANY_GROUPS:
+            row[g] = _value_id(g, a.get(g))
+            if a.get(g) is not None and row[g] is None:
+                bad.append(f"{name}.{g}={a.get(g)!r}")
+        out[name] = row
+    if bad:
+        log.warning("company_attributes.json: %d value(s) are not recognised and are treated as unknown: %s", len(bad), "; ".join(bad[:8]))
+    if out and not any(v for row in out.values() for v in row.values()):
+        log.warning("company_attributes.json lists %d companies but no recognisable values: every company will read as unknown.", len(out))
+    return out
+
+
+def lookup(attrs: Optional[dict], company: str) -> Optional[dict]:
+    """Exact company name first, then the same name ignoring case, spacing and punctuation."""
+    if not attrs:
+        return None
+    if company in attrs:
+        return attrs[company]
+    key = _norm(company)
+    return next((v for k, v in attrs.items() if _norm(k) == key), None)
+
+
+def mismatch_sentence(group: str, wanted: list[str]) -> str:
+    labels = [COMPANY_OPTIONS[group][w] for w in wanted]
+    if group == "size" and len(wanted) == 1:
+        return "The company is not " + {"startup": "a startup", "small": "small", "mid_size": "mid-size", "large": "large"}[wanted[0]] + "."
+    noun = {"size": "size", "funding": "funding stage", "business_model": "business model", "customers": "customer type"}[group]
+    return f"The company's {noun} is {'not ' + labels[0] if len(labels) == 1 else 'not one of: ' + ', '.join(labels)}."
 
 
 def company_match(attrs: Optional[dict], group: str, wanted: list[str]) -> Optional[bool]:
@@ -188,10 +244,11 @@ def _location(p: Prefs) -> Optional[dict]:
 
 
 def chips_from_prefs(p: Prefs, *, company_file: bool) -> tuple[list[Constraint], list[Constraint]]:
-    """(hard chips, soft chips), all unconfirmed and tagged source='profile'."""
+    """(hard chips, soft chips) tagged source='profile'. They arrive CONFIRMED: the user chose them explicitly on the
+    Profile page. Chips parsed from the search text stay Suggested."""
     hard: list[Constraint] = []
     def add(key, value):
-        hard.append(Constraint(key=key, value=value, hard=True, confirmed_by_user=False, source="profile"))
+        hard.append(Constraint(key=key, value=value, hard=True, confirmed_by_user=True, source="profile"))
     if p.paid_only:
         add("pay", "paid")
     if p.min_stipend_inr_month:
@@ -227,3 +284,14 @@ def merge_into(intent: Intent, p: Prefs) -> Intent:
     hs, ss = intent.hard_constraints + hard, intent.soft_preferences + soft
     h = canonical_hash(hs, ss)
     return intent.model_copy(update={"hard_constraints": hs, "soft_preferences": ss, "canonical_hash": h, "id": f"intent_{h}"})
+
+
+def check_company_file() -> None:
+    """Startup check: say clearly why company filters would be off or all-unknown (never fail silently)."""
+    p = config.COMPANY_ATTRS_PATH
+    if not p.exists():
+        log.warning("No company attributes file at %s: company filters are off.", p)
+        return
+    attrs = company_attributes()
+    if attrs:
+        log.info("Loaded company details for %d companies from %s", len(attrs), p)

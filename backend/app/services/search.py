@@ -72,7 +72,8 @@ def search(cand: Candidate, query: str, page: int = 1, page_size: int = config.S
     verify = rank_group(pools[EligibilityState.needs_verification], cand, intent, gates, index, idx, ordering)
     page_ids, pg = paginate([h["job"].id for h in eligible], page, page_size)
     by = {h["job"].id: h for h in eligible}
-    excluded = [{"job": j, "reasons": [r.code for r in gates[j.id].reasons if r.severity == gate_mod.EXCLUDE]}
+    excluded = [{"job": j, "reasons": [r.code for r in gates[j.id].reasons if r.severity == gate_mod.EXCLUDE],
+                 "details": {r.code: r.detail for r in gates[j.id].reasons if r.severity == gate_mod.EXCLUDE and r.code == "company_mismatch" and r.detail}}
                 for j in pools[EligibilityState.excluded]]
     return {"intent": intent, "ordering": ordering, "excluded": excluded, "embedder": index.embedder.describe(),
             "eligible_count": summary["eligible_count"], "needs_verification_count": summary["needs_verification_count"],

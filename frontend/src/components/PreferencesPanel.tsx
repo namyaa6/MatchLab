@@ -62,7 +62,7 @@ export default function PreferencesPanel({ cand }: { cand: string }) {
 
   async function save() {
     setBusy(true); setErr(null);
-    try { const s = await savePrefs(cand, p); setSaved(s); setP(s); setNote("Saved. They show up as suggestions on Discover. Nothing filters until you confirm it there."); }
+    try { const s = await savePrefs(cand, p); setSaved(s); setP(s); setNote("Saved. They appear on Discover as “From your profile” chips, already confirmed. You can unconfirm or remove any of them there."); }
     catch (e) { setErr(e); } finally { setBusy(false); }
   }
 

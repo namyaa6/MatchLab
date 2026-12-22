@@ -23,6 +23,7 @@ app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http
 @app.on_event("startup")
 def _startup() -> None:
     init_db()
+    prefs_mod.check_company_file()
 
 
 @app.get("/health")
@@ -213,7 +214,7 @@ def _search_view(r: dict) -> dict:
             "suggested_not_applied": [c.model_dump(mode="json") for c in r.get("suggested", [])],
             "results": [_hit_view(h) for h in r["results"]],
             "needs_verification": [_hit_view(h) for h in r["needs_verification"]],
-            "excluded": [{"job": {"id": x["job"].id, "title": x["job"].title, "company": x["job"].company}, "reasons": x["reasons"]}
+            "excluded": [{"job": {"id": x["job"].id, "title": x["job"].title, "company": x["job"].company}, "reasons": x["reasons"], "details": x.get("details", {})}
                          for x in r.get("excluded", [])]}
 
 

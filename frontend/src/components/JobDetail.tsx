@@ -76,7 +76,7 @@ export default function JobDetail({ matchId, onBack }: { matchId: string; onBack
                 <div key={c.key} className="space-y-1">
                   <div className="flex items-center gap-2"><Badge tone={STATUS[c.status][1]}>{STATUS[c.status][0]}</Badge>
                     <span className="text-sm font-medium">{({ type: "Type", pay: "Paid", min_pay: "Minimum stipend", location: "Location", start_month: "Start month", available_from: "Your availability" } as Record<string, string>)[c.key] ?? "Constraint"}</span></div>
-                  {c.reasons.map((r, i) => <p key={i} className="muted pl-1 text-xs">{reasonText(r.code)}</p>)}
+                  {c.reasons.map((r, i) => <p key={i} className="muted pl-1 text-xs">{r.code === "company_mismatch" && r.detail ? r.detail : reasonText(r.code)}</p>)}
                 </div>))}
               {m.gate && m.gate.checks.length > 0 && <>
                 <h3 className="eyebrow pt-1">Other checks</h3>

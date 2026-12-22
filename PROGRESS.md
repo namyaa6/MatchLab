@@ -104,6 +104,11 @@
 - **Choices to review:** (1) Job type offers Internship / Full-time / Contract only: the job schema has no part-time or freelance. (2) Availability is stored as a month (YYYY-MM), so the "exact date" box is an exact month; "3+ months" fills the month 4 months out. (3) A text-set chip of the same kind replaces the preference chip, including role words. (4) Customers filter "B2B" or "B2C" also accepts a company marked "Both". (5) Hybrid and on-site both turn into city options; with no city entered no location chip is made.
 - **Tests:** pytest 352 passed, 1 skipped; vitest 77 passed; build OK. No browser check was possible.
 
+## Discover keeps saved preferences current
+- "Update results" (and Find roles) first re-reads the saved preferences, then syncs only the chips marked "From your profile": new ones are added, changed ones updated in place, removed ones dropped (`lib/syncChips.ts`). Unchanged chips, and every chip from the search text or edited by the user, keep their state. Search text still wins over a saved preference of the same kind. A profile chip the user removes stays removed until the saved value changes.
+- Profile chips now arrive Confirmed (the user chose them on the Profile page); text chips stay Suggested. Either can be unconfirmed or removed. Editing a profile chip turns it into the user's own chip. "Read my search" re-parses the text and keeps profile chip state. Returning to the Discover tab re-reads the preferences. "Applied filters" is built from the chips on screen.
+- Known edge: if the user removes a text chip whose kind a saved preference also sets, the preference chip is not added until the next "Read my search" (the server decides text-wins from the search sentence).
+
 ## Open items
 - Phase 2 needs nothing from labels except for tuning (dev labels). Label CSVs were not opened in this phase.
 - Real freshness checks, official-link rules: Phase 3.

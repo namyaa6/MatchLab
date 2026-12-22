@@ -31,7 +31,7 @@ export interface MatchDetail {
   record: MatchRecord; job: Job | null; explanation: string[]; stale: boolean; stale_reasons: string[]
   current_candidate_revision: number | null; gate: GateView | null; weights: { fit: number; retrieval: number }
 }
-export interface Excluded { job: { id: string; title: string; company: string }; reasons: string[] }
+export interface Excluded { job: { id: string; title: string; company: string }; reasons: string[]; details?: Record<string, string> }
 export interface Hit {
   rank: number; job: Job; record: MatchRecord; explanation: string
   bm25_rank: number | null; semantic_rank: number | null; notes: string[]; verify: string[]

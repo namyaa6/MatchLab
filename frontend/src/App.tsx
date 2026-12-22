@@ -28,7 +28,7 @@ export default function App() {
       </header>
       <main id="main" className="mx-auto max-w-5xl px-4 py-8">
         {/* Discover stays mounted so its chips and results survive a visit to another tab */}
-        <div hidden={tab !== "discover"}><Discover cand={cand} setCand={setCand} refreshKey={refreshKey} onEditPrefs={() => setTab("profile")} /></div>
+        <div hidden={tab !== "discover"}><Discover cand={cand} setCand={setCand} refreshKey={refreshKey} onEditPrefs={() => setTab("profile")} active={tab === "discover"} /></div>
         {tab === "gaps" && <Gaps cand={cand} setCand={setCand} refreshKey={refreshKey} />}
         {tab === "tailor" && <Tailor cand={cand} setCand={setCand} onChanged={changed} />}
         {tab === "profile" && <Profile cand={cand} setCand={setCand} onChanged={changed} />}

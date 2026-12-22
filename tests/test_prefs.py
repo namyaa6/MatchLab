@@ -77,22 +77,22 @@ def test_preferences_become_suggested_chips_marked_from_profile(client):
     assert by["types"]["value"] == ["internship", "contract"] and by["open_only"]["value"] is True
     assert [o["city"] for o in by["location"]["value"]["any_of"]] == ["Pune", "Bengaluru"]
     pref_chips = [c for c in i["hard_constraints"] if c["source"] == "profile"]
-    assert pref_chips and all(c["confirmed_by_user"] is False for c in pref_chips)
+    assert pref_chips and all(c["confirmed_by_user"] is True for c in pref_chips)          # chosen on the Profile page
+    assert not any(c["confirmed_by_user"] for c in i["hard_constraints"] if c["source"] is None)   # text chips stay Suggested
     soft = [c for c in i["soft_preferences"] if c["source"] == "profile"]
     assert soft and "ml engineer" in soft[0]["value"] and "research" in soft[0]["value"]
 
 
-def test_unconfirmed_preference_chips_filter_nothing_confirmed_ones_do(client):
+def test_profile_chips_arrive_confirmed_and_filter_but_can_be_unconfirmed(client):
     base = {"candidate_id": "synth_a", "query": "roles", "page_size": 100}
     put(client, min_stipend_inr_month=10_000_000)         # nobody pays this
     i = intent(client, q="roles")
-    zero = client.post("/search", json={**base, "intent": {"hard_constraints": i["hard_constraints"], "soft_preferences": i["soft_preferences"]}}).json()
-    assert [c["key"] for c in zero["suggested_not_applied"]].count("min_pay") == 1
-    conf = [{**c, "confirmed_by_user": True} for c in i["hard_constraints"]]
-    done = client.post("/search", json={**base, "intent": {"hard_constraints": conf, "soft_preferences": i["soft_preferences"]}}).json()
-    assert done["excluded_count"] > zero["excluded_count"]
-    assert done["eligible_count"] == 0                    # a huge floor: nothing eligible, nothing silently dropped from the counts
-    assert done["eligible_count"] + done["needs_verification_count"] + done["excluded_count"] == zero["eligible_count"] + zero["needs_verification_count"] + zero["excluded_count"]
+    sent = lambda hard: {**base, "intent": {"hard_constraints": hard, "soft_preferences": i["soft_preferences"]}}
+    done = client.post("/search", json=sent(i["hard_constraints"])).json()
+    assert done["suggested_not_applied"] == [] and done["eligible_count"] == 0
+    off = client.post("/search", json=sent([{**c, "confirmed_by_user": False} for c in i["hard_constraints"]])).json()     # Unconfirm
+    assert [c["key"] for c in off["suggested_not_applied"]].count("min_pay") == 1 and off["excluded_count"] < done["excluded_count"]
+    assert done["eligible_count"] + done["needs_verification_count"] + done["excluded_count"] == off["eligible_count"] + off["needs_verification_count"] + off["excluded_count"]
 
 
 def test_search_text_wins_over_a_preference(client):
@@ -148,11 +148,11 @@ def test_company_card_hidden_when_file_missing(client):
     assert not [c for c in intent(client, q="internship")["hard_constraints"] if c["key"] == "company"]   # no chip, nothing to check against
 
 
-def test_template_lists_every_company_with_null_values():
+def test_company_file_lists_every_company_with_the_expected_fields():
     data = json.loads(config.FIXTURES_DIR.joinpath("company_attributes.json").read_text(encoding="utf-8"))
     jobs, _ = load_jobs()
     assert set(data) == {j.company for j in jobs}
-    assert all(set(v) == {"size", "funding", "business_model", "customers", "source", "as_of"} and not any(v.values()) for v in data.values())
+    assert all(set(v) == {"size", "funding", "business_model", "customers", "source", "as_of"} for v in data.values())
 
 
 def test_unknown_company_goes_to_needs_a_check_never_excluded(client, tmp_path):
@@ -168,7 +168,7 @@ def test_unknown_company_goes_to_needs_a_check_never_excluded(client, tmp_path):
     put(client, company_size=["large"])
     i = intent(client, q="internship")
     chip = next(c for c in i["hard_constraints"] if c["key"] == "company")
-    assert chip["source"] == "profile" and chip["confirmed_by_user"] is False
+    assert chip["source"] == "profile" and chip["confirmed_by_user"] is True
     conf, _ = build_intent("internship", [Constraint(**{**chip, "confirmed_by_user": True})], [])
     cand = None
     from app.services import refresh
@@ -204,3 +204,31 @@ def test_hide_unconfirmed_open_excludes_only_when_asked():
     on, _ = build_intent("internship", [Constraint(key="open_only", value=True, hard=True, confirmed_by_user=True)], [])
     assert "not_confirmed_open" not in gates.evaluate(j, cand, off).codes
     assert "not_confirmed_open" in gates.evaluate(j, cand, on).codes
+
+
+# ---------------------------------------------------------------- Update results re-reads saved preferences (client flow)
+def test_company_preference_saved_after_reading_applies_without_read_my_search(client, tmp_path):
+    jobs, _ = load_jobs()
+    names = sorted({j.company for j in jobs})
+    blank = {"size": None, "funding": None, "business_model": None, "customers": None}
+    data = {n: dict(blank) for n in names}
+    for n in names:
+        data[n]["size"] = "Large"
+    data[names[1]]["size"] = "Startup"
+    company_file(tmp_path, data); P._read_attrs.cache_clear()
+    base = {"candidate_id": "synth_a", "query": "roles", "page_size": 100}
+    first = intent(client, q="roles")                                   # "Read my search" before any preference is saved
+    assert not [c for c in first["hard_constraints"] if c["key"] == "company"]
+    before = client.post("/search", json={**base, "intent": {"hard_constraints": first["hard_constraints"], "soft_preferences": []}}).json()
+    put(client, company_size=["startup"])                               # saved on the Profile page afterwards
+    fresh = intent(client, q="roles")                                   # what "Update results" fetches first
+    chip = next(c for c in fresh["hard_constraints"] if c["key"] == "company")
+    assert chip["source"] == "profile" and chip["confirmed_by_user"] is True
+    after = client.post("/search", json={**base, "intent": {"hard_constraints": first["hard_constraints"] + [chip], "soft_preferences": []}}).json()
+    assert after["excluded_count"] > before["excluded_count"]
+    assert any(x["details"].get("company_mismatch") == "The company is not a startup." for x in after["excluded"])
+    assert after["eligible_count"] < before["eligible_count"]
+    put(client, company_size=["small"])                                 # changed -> the chip's value changes
+    assert next(c for c in intent(client, q="roles")["hard_constraints"] if c["key"] == "company")["value"] == {"size": ["small"]}
+    put(client, company_size=[])                                        # removed -> no chip
+    assert not [c for c in intent(client, q="roles")["hard_constraints"] if c["key"] == "company"]

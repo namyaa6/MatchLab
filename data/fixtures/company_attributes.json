@@ -1,354 +1,354 @@
 {
   "Aperture Vision": {
-    "size": null,
-    "funding": null,
-    "business_model": null,
-    "customers": null,
-    "source": null,
-    "as_of": null
+    "size": "Startup",
+    "funding": "Early stage",
+    "business_model": "Product",
+    "customers": "B2B",
+    "source": "Synthetic sample company. All values are invented for testing the filters, not real facts.",
+    "as_of": "2026-12-22"
   },
   "Banyan Systems": {
-    "size": null,
-    "funding": null,
-    "business_model": null,
-    "customers": null,
-    "source": null,
-    "as_of": null
+    "size": "Mid-size",
+    "funding": "Late stage",
+    "business_model": "Product",
+    "customers": "B2B",
+    "source": "Synthetic sample company. All values are invented for testing the filters, not real facts.",
+    "as_of": "2026-12-22"
   },
   "Brightpath Web": {
-    "size": null,
-    "funding": null,
-    "business_model": null,
-    "customers": null,
-    "source": null,
-    "as_of": null
+    "size": "Small",
+    "funding": "Other funded",
+    "business_model": "Services",
+    "customers": "B2B",
+    "source": "Synthetic sample company. All values are invented for testing the filters, not real facts.",
+    "as_of": "2026-12-22"
   },
   "Cedar Analytics": {
-    "size": null,
-    "funding": null,
-    "business_model": null,
-    "customers": null,
-    "source": null,
-    "as_of": null
+    "size": "Mid-size",
+    "funding": "Growth",
+    "business_model": "Product",
+    "customers": "B2B",
+    "source": "Synthetic sample company. All values are invented for testing the filters, not real facts.",
+    "as_of": "2026-12-22"
   },
   "Cobalt Payments": {
-    "size": null,
-    "funding": null,
-    "business_model": null,
-    "customers": null,
-    "source": null,
-    "as_of": null
+    "size": "Mid-size",
+    "funding": "Late stage",
+    "business_model": "Product",
+    "customers": "Both",
+    "source": "Synthetic sample company. All values are invented for testing the filters, not real facts.",
+    "as_of": "2026-12-22"
   },
   "Datacor": {
-    "size": null,
-    "funding": null,
-    "business_model": null,
-    "customers": null,
-    "source": null,
-    "as_of": null
+    "size": "Mid-size",
+    "funding": "Other funded",
+    "business_model": "Product",
+    "customers": "B2B",
+    "source": "https://www.datacor.com/about-us ; https://tracxn.com/d/companies/datacor/__z7rVQNo1kwuRV8MEp6M4MJfJcNJwketGMCLZ0y5ZD3s | note: privately held software company founded in 1981, no venture rounds found. Headcount estimates disagree widely (49 to 350); the more recent estimates are 201 to 500, so Mid-size is a best estimate. ERP and engineering software for chemical companies.",
+    "as_of": "2026-12-22"
   },
   "Delta Streams": {
-    "size": null,
-    "funding": null,
-    "business_model": null,
-    "customers": null,
-    "source": null,
-    "as_of": null
+    "size": "Startup",
+    "funding": "Early stage",
+    "business_model": "Product",
+    "customers": "B2B",
+    "source": "Synthetic sample company. All values are invented for testing the filters, not real facts.",
+    "as_of": "2026-12-22"
   },
   "Drivetrain": {
-    "size": null,
-    "funding": null,
-    "business_model": null,
-    "customers": null,
-    "source": null,
-    "as_of": null
+    "size": "Startup",
+    "funding": "Early stage",
+    "business_model": "Product",
+    "customers": "B2B",
+    "source": "https://www.drivetrain.ai/post/drivetrain-raises-15m-to-help-companies-drive-predictable-growth ; https://pitchbook.com/profiles/company/490293-91 | note: $15M Series A, October 2022. Roughly 55 to 97 employees depending on source.",
+    "as_of": "2026-12-22"
   },
   "Enterpret": {
-    "size": null,
-    "funding": null,
-    "business_model": null,
-    "customers": null,
-    "source": null,
-    "as_of": null
+    "size": "Startup",
+    "funding": "Early stage",
+    "business_model": "Product",
+    "customers": "B2B",
+    "source": "https://www.businesswire.com/news/home/20241204277928/en ; https://en.wikipedia.org/wiki/Enterpret | note: $20.8M Series A, December 2024. About 47 employees in 2025 per Wikipedia (another database says 77).",
+    "as_of": "2026-12-22"
   },
   "FamPay": {
-    "size": null,
-    "funding": null,
-    "business_model": null,
-    "customers": null,
-    "source": null,
-    "as_of": null
+    "size": "Startup",
+    "funding": "Early stage",
+    "business_model": "Product",
+    "customers": "B2C",
+    "source": "https://techcrunch.com/2021/06/15/fampay-a-fintech-aimed-at-teens-in-india-raises-38-million ; https://6figr.com/company/fam | note: latest confirmed round is the 2021 Series A ($38M). A 2025 secondary-heavy round was reported but not confirmed as a primary round. About 110 to 123 employees in 2025 estimates; sources disagree.",
+    "as_of": "2026-12-22"
   },
   "Foxglove Systems": {
-    "size": null,
-    "funding": null,
-    "business_model": null,
-    "customers": null,
-    "source": null,
-    "as_of": null
+    "size": "Small",
+    "funding": "Other funded",
+    "business_model": "Services",
+    "customers": "B2B",
+    "source": "Synthetic sample company. All values are invented for testing the filters, not real facts.",
+    "as_of": "2026-12-22"
   },
   "G-P": {
-    "size": null,
-    "funding": null,
-    "business_model": null,
-    "customers": null,
-    "source": null,
-    "as_of": null
+    "size": "Mid-size",
+    "funding": "Other funded",
+    "business_model": "Services",
+    "customers": "B2B",
+    "source": "https://www.globalization-partners.com/llm-info/ ; https://www.startuphub.ai/startups/g-p-globalization-partners.md | note: private-equity backed (about $350M total reported), not venture stages. About 2,100 employees on record. Employer-of-record service for companies hiring internationally.",
+    "as_of": "2026-12-22"
   },
   "Granite Insights": {
-    "size": null,
-    "funding": null,
-    "business_model": null,
-    "customers": null,
-    "source": null,
-    "as_of": null
+    "size": "Mid-size",
+    "funding": "Other funded",
+    "business_model": "Staffing",
+    "customers": "B2B",
+    "source": "Synthetic sample company. All values are invented for testing the filters, not real facts.",
+    "as_of": "2026-12-22"
   },
   "Harbor Commerce": {
-    "size": null,
-    "funding": null,
-    "business_model": null,
-    "customers": null,
-    "source": null,
-    "as_of": null
+    "size": "Mid-size",
+    "funding": "Growth",
+    "business_model": "Marketplace",
+    "customers": "Both",
+    "source": "Synthetic sample company. All values are invented for testing the filters, not real facts.",
+    "as_of": "2026-12-22"
   },
   "Helix AI": {
-    "size": null,
-    "funding": null,
-    "business_model": null,
-    "customers": null,
-    "source": null,
-    "as_of": null
+    "size": "Startup",
+    "funding": "Early stage",
+    "business_model": "Product",
+    "customers": "B2B",
+    "source": "Synthetic sample company. All values are invented for testing the filters, not real facts.",
+    "as_of": "2026-12-22"
   },
   "Interview Kickstart": {
-    "size": null,
-    "funding": null,
-    "business_model": null,
-    "customers": null,
-    "source": null,
-    "as_of": null
+    "size": "Mid-size",
+    "funding": "Early stage",
+    "business_model": "Services",
+    "customers": "Both",
+    "source": "https://techcrunch.com/2024/02/26/interview-kickstart-attracts-maiden-investment-for-tackling-tech-talent-crunch/amp ; https://6figr.com/company/interview-kickstart | note: first outside funding was $10M from Blume Ventures in Feb 2024 (profitable). Headcount estimates range 225 to about 496 depending on source and date. Sells interview-prep training; one directory tags it both B2C and B2B.",
+    "as_of": "2026-12-22"
   },
   "Ivory Metrics": {
-    "size": null,
-    "funding": null,
-    "business_model": null,
-    "customers": null,
-    "source": null,
-    "as_of": null
+    "size": "Startup",
+    "funding": "Growth",
+    "business_model": "Product",
+    "customers": "B2B",
+    "source": "Synthetic sample company. All values are invented for testing the filters, not real facts.",
+    "as_of": "2026-12-22"
   },
   "Kestrel Systems": {
-    "size": null,
-    "funding": null,
-    "business_model": null,
-    "customers": null,
-    "source": null,
-    "as_of": null
+    "size": "Large",
+    "funding": "Other funded",
+    "business_model": "Product",
+    "customers": "B2B",
+    "source": "Synthetic sample company. All values are invented for testing the filters, not real facts.",
+    "as_of": "2026-12-22"
   },
   "Khan Academy": {
-    "size": null,
-    "funding": null,
-    "business_model": null,
-    "customers": null,
-    "source": null,
-    "as_of": null
+    "size": "Mid-size",
+    "funding": "Other funded",
+    "business_model": "Product",
+    "customers": "Both",
+    "source": "https://www.causeiq.com/organizations/khan-academy,261544963 ; https://www.annualreport.khanacademy.org/ | note: US nonprofit (501(c)(3)), funded by donations and some earned revenue. 237 employees on its most recent tax filing used here; other databases show 650 to 800 and may count differently. Free product for learners plus district products.",
+    "as_of": "2026-12-22"
   },
   "Lumen Language Labs": {
-    "size": null,
-    "funding": null,
-    "business_model": null,
-    "customers": null,
-    "source": null,
-    "as_of": null
+    "size": "Startup",
+    "funding": "Early stage",
+    "business_model": "Product",
+    "customers": "Both",
+    "source": "Synthetic sample company. All values are invented for testing the filters, not real facts.",
+    "as_of": "2026-12-22"
   },
   "Maple Cloud": {
-    "size": null,
-    "funding": null,
-    "business_model": null,
-    "customers": null,
-    "source": null,
-    "as_of": null
+    "size": "Large",
+    "funding": "Other funded",
+    "business_model": "Product",
+    "customers": "B2B",
+    "source": "Synthetic sample company. All values are invented for testing the filters, not real facts.",
+    "as_of": "2026-12-22"
   },
   "Marigold Retail": {
-    "size": null,
-    "funding": null,
-    "business_model": null,
-    "customers": null,
-    "source": null,
-    "as_of": null
+    "size": "Mid-size",
+    "funding": "Late stage",
+    "business_model": "Marketplace",
+    "customers": "B2C",
+    "source": "Synthetic sample company. All values are invented for testing the filters, not real facts.",
+    "as_of": "2026-12-22"
   },
   "Mercury": {
-    "size": null,
-    "funding": null,
-    "business_model": null,
-    "customers": null,
-    "source": null,
-    "as_of": null
+    "size": "Mid-size",
+    "funding": "Late stage",
+    "business_model": "Product",
+    "customers": "Both",
+    "source": "https://techcrunch.com/2025/03/26/fintech-mercury-lands-300m-in-sequoia-led-series-c-doubles-valuation-to-3-5b ; https://www.businesswire.com/news/home/20250326427283/en | note: $300M Series C in March 2025 and a later $200M Series D at a $5.2B valuation reported. 850 employees in March 2025. Banking for businesses, with a personal product also offered.",
+    "as_of": "2026-12-22"
   },
   "Mosaic Advisory": {
-    "size": null,
-    "funding": null,
-    "business_model": null,
-    "customers": null,
-    "source": null,
-    "as_of": null
+    "size": "Mid-size",
+    "funding": "Other funded",
+    "business_model": "Services",
+    "customers": "B2B",
+    "source": "Synthetic sample company. All values are invented for testing the filters, not real facts.",
+    "as_of": "2026-12-22"
   },
   "Motorola Solutions": {
-    "size": null,
-    "funding": null,
-    "business_model": null,
-    "customers": null,
-    "source": null,
-    "as_of": null
+    "size": "Large",
+    "funding": "Other funded",
+    "business_model": "Product",
+    "customers": "B2B",
+    "source": "https://www.motorolasolutions.com/content/dam/msi/docs/corporate-responsibility/2025-corporate-responsibility-report.pdf ; https://www.motorolasolutions.com/content/dam/msi/investors/doc_financials/2025/q4/msi_2025_10-k.pdf | note: publicly listed (NYSE: MSI). About 23,000 people per its 2025 report. Customers are government, public safety and enterprise.",
+    "as_of": "2026-12-22"
   },
   "Nimbus Labs": {
-    "size": null,
-    "funding": null,
-    "business_model": null,
-    "customers": null,
-    "source": null,
-    "as_of": null
+    "size": "Startup",
+    "funding": "Early stage",
+    "business_model": "Product",
+    "customers": "B2B",
+    "source": "Synthetic sample company. All values are invented for testing the filters, not real facts.",
+    "as_of": "2026-12-22"
   },
   "Northwind Labs": {
-    "size": null,
-    "funding": null,
-    "business_model": null,
-    "customers": null,
-    "source": null,
-    "as_of": null
+    "size": "Mid-size",
+    "funding": "Growth",
+    "business_model": "Hybrid",
+    "customers": "B2B",
+    "source": "Synthetic sample company. All values are invented for testing the filters, not real facts.",
+    "as_of": "2026-12-22"
   },
   "Oakridge Software": {
-    "size": null,
-    "funding": null,
-    "business_model": null,
-    "customers": null,
-    "source": null,
-    "as_of": null
+    "size": "Mid-size",
+    "funding": "Other funded",
+    "business_model": "Product",
+    "customers": "B2B",
+    "source": "Synthetic sample company. All values are invented for testing the filters, not real facts.",
+    "as_of": "2026-12-22"
   },
   "OpenSesame": {
-    "size": null,
-    "funding": null,
-    "business_model": null,
-    "customers": null,
-    "source": null,
-    "as_of": null
+    "size": "Mid-size",
+    "funding": "Late stage",
+    "business_model": "Marketplace",
+    "customers": "B2B",
+    "source": "https://www.geekwire.com/2021/online-learning-startup-opensesame-raises-50m-shift-remote-work-drives-demand/ ; https://en.wikipedia.org/wiki/OpenSesame_Inc | note: $50M Series D in July 2021. 173 employees in 2021, about 250 per Wikipedia. Online marketplace of workplace training courses sold to companies.",
+    "as_of": "2026-12-22"
   },
   "Optic Forge": {
-    "size": null,
-    "funding": null,
-    "business_model": null,
-    "customers": null,
-    "source": null,
-    "as_of": null
+    "size": "Startup",
+    "funding": "Early stage",
+    "business_model": "Product",
+    "customers": "B2B",
+    "source": "Synthetic sample company. All values are invented for testing the filters, not real facts.",
+    "as_of": "2026-12-22"
   },
   "Orbit Retail Tech": {
-    "size": null,
-    "funding": null,
-    "business_model": null,
-    "customers": null,
-    "source": null,
-    "as_of": null
+    "size": "Mid-size",
+    "funding": "Growth",
+    "business_model": "Product",
+    "customers": "B2B",
+    "source": "Synthetic sample company. All values are invented for testing the filters, not real facts.",
+    "as_of": "2026-12-22"
   },
   "Orchid Analytics": {
-    "size": null,
-    "funding": null,
-    "business_model": null,
-    "customers": null,
-    "source": null,
-    "as_of": null
+    "size": "Small",
+    "funding": "Other funded",
+    "business_model": "Services",
+    "customers": "B2B",
+    "source": "Synthetic sample company. All values are invented for testing the filters, not real facts.",
+    "as_of": "2026-12-22"
   },
   "PayPal": {
-    "size": null,
-    "funding": null,
-    "business_model": null,
-    "customers": null,
-    "source": null,
-    "as_of": null
+    "size": "Large",
+    "funding": "Other funded",
+    "business_model": "Product",
+    "customers": "Both",
+    "source": "https://www.boardroomalpha.com/sec/pypl-10-k-2026-02-03-0001633917-26-000024 ; https://capitaloneshopping.com/research/paypal-statistics | note: publicly listed. About 23,800 employees in 2025. Serves both consumers and merchants.",
+    "as_of": "2026-12-22"
   },
   "Pixelgrain": {
-    "size": null,
-    "funding": null,
-    "business_model": null,
-    "customers": null,
-    "source": null,
-    "as_of": null
+    "size": "Startup",
+    "funding": "Early stage",
+    "business_model": "Product",
+    "customers": "B2C",
+    "source": "Synthetic sample company. All values are invented for testing the filters, not real facts.",
+    "as_of": "2026-12-22"
   },
   "Prism Labs": {
-    "size": null,
-    "funding": null,
-    "business_model": null,
-    "customers": null,
-    "source": null,
-    "as_of": null
+    "size": "Startup",
+    "funding": "Growth",
+    "business_model": "Product",
+    "customers": "Both",
+    "source": "Synthetic sample company. All values are invented for testing the filters, not real facts.",
+    "as_of": "2026-12-22"
   },
   "Quartz Health": {
-    "size": null,
-    "funding": null,
-    "business_model": null,
-    "customers": null,
-    "source": null,
-    "as_of": null
+    "size": "Mid-size",
+    "funding": "Late stage",
+    "business_model": "Product",
+    "customers": "B2B",
+    "source": "Synthetic sample company. All values are invented for testing the filters, not real facts.",
+    "as_of": "2026-12-22"
   },
   "Quillbyte": {
-    "size": null,
-    "funding": null,
-    "business_model": null,
-    "customers": null,
-    "source": null,
-    "as_of": null
+    "size": "Startup",
+    "funding": "Early stage",
+    "business_model": "Product",
+    "customers": "B2C",
+    "source": "Synthetic sample company. All values are invented for testing the filters, not real facts.",
+    "as_of": "2026-12-22"
   },
   "Rubrik": {
-    "size": null,
-    "funding": null,
-    "business_model": null,
-    "customers": null,
-    "source": null,
-    "as_of": null
+    "size": "Mid-size",
+    "funding": "Other funded",
+    "business_model": "Product",
+    "customers": "B2B",
+    "source": "https://www.rubrik.com/content/dam/rubrik/en/resources/one-pager/op-about-rubrik-nam.pdf ; https://stockanalysis.com/stocks/rbrk/company/ | note: publicly listed (NYSE: RBRK, IPO April 2024). 3,000+ employees per company one-pager.",
+    "as_of": "2026-12-22"
   },
   "Sable Intelligence": {
-    "size": null,
-    "funding": null,
-    "business_model": null,
-    "customers": null,
-    "source": null,
-    "as_of": null
+    "size": "Startup",
+    "funding": "Growth",
+    "business_model": "Product",
+    "customers": "B2B",
+    "source": "Synthetic sample company. All values are invented for testing the filters, not real facts.",
+    "as_of": "2026-12-22"
   },
   "Stratus Infra": {
-    "size": null,
-    "funding": null,
-    "business_model": null,
-    "customers": null,
-    "source": null,
-    "as_of": null
+    "size": "Large",
+    "funding": "Other funded",
+    "business_model": "Global capability centre",
+    "customers": "B2B",
+    "source": "Synthetic sample company. All values are invented for testing the filters, not real facts.",
+    "as_of": "2026-12-22"
   },
   "TOMIA": {
-    "size": null,
-    "funding": null,
-    "business_model": null,
-    "customers": null,
-    "source": null,
-    "as_of": null
+    "size": "Mid-size",
+    "funding": "Other funded",
+    "business_model": "Product",
+    "customers": "B2B",
+    "source": "https://www.luminegroup.com/newsroom/lumine-group-acquires-tomia ; https://pitchbook.com/profiles/company/42921-19 | note: owned by Lumine Group (part of Constellation Software) since June 2022, so not venture-funded. Headcount of 260 is from 2022 and may be out of date. Sells roaming and interconnect software to telecom operators.",
+    "as_of": "2026-12-22"
   },
   "Tidewater Data": {
-    "size": null,
-    "funding": null,
-    "business_model": null,
-    "customers": null,
-    "source": null,
-    "as_of": null
+    "size": "Mid-size",
+    "funding": "Other funded",
+    "business_model": "Services",
+    "customers": "B2B",
+    "source": "Synthetic sample company. All values are invented for testing the filters, not real facts.",
+    "as_of": "2026-12-22"
   },
   "Vertex Mobility": {
-    "size": null,
-    "funding": null,
-    "business_model": null,
-    "customers": null,
-    "source": null,
-    "as_of": null
+    "size": "Mid-size",
+    "funding": "Late stage",
+    "business_model": "Product",
+    "customers": "B2C",
+    "source": "Synthetic sample company. All values are invented for testing the filters, not real facts.",
+    "as_of": "2026-12-22"
   },
   "Zebra Technologies": {
-    "size": null,
-    "funding": null,
-    "business_model": null,
-    "customers": null,
-    "source": null,
-    "as_of": null
+    "size": "Large",
+    "funding": "Other funded",
+    "business_model": "Product",
+    "customers": "B2B",
+    "source": "https://www.zebra.com/content/dam/zebra_dam/en/fact-sheet/corporate-fact-sheet-en-us.pdf | note: publicly listed (NASDAQ: ZBRA). About 9,900 employees per its FY2024 fact sheet. Sells scanners, mobile computers, printers and software to enterprises.",
+    "as_of": "2026-12-22"
   }
 }

@@ -60,7 +60,8 @@ function Chip({ c, onChange, onRemove, disabled }: { c: Constraint; onChange: (c
           <Btn small quiet arrow={false} disabled={disabled} aria-label={`Remove: ${chipLabel(c)}`} onClick={onRemove}>Remove</Btn>
         </div>
       </div>
-      {editing && <Editor c={c} onCancel={() => setEditing(false)} onSave={(value) => { onChange({ ...c, value, confirmed_by_user: false }); setEditing(false); }} />}
+      {editing && <Editor c={c} onCancel={() => setEditing(false)} onSave={(value) => { onChange({ ...c, value, confirmed_by_user: false, source: null }); setEditing(false);   // an edited chip is the user's own now
+           }} />}
     </li>
   );
 }

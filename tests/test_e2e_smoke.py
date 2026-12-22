@@ -135,7 +135,7 @@ def test_full_user_journey_against_the_real_app(api):
     assert ok(api.get("/profiles/redacted_real"))["revision"] == rev_before                     # no profile revision
     withp = ok(api.post("/intent", json={"query": "roles", "candidate_id": "redacted_real"}))
     pc = [c for c in withp["hard_constraints"] if c.get("source") == "profile"]
-    assert {c["key"] for c in pc} == {"min_pay", "types"} and not any(c["confirmed_by_user"] for c in pc)
+    assert {c["key"] for c in pc} == {"min_pay", "types"} and all(c["confirmed_by_user"] for c in pc)
     assert api.put("/profiles/redacted_real/preferences", json={"job_types": ["part_time"]}).status_code == 422
     ok(api.put("/profiles/redacted_real/preferences", json={}))                                   # clear again: later steps see no preferences
 

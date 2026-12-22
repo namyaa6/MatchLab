@@ -6,6 +6,7 @@ import JobCard from "../components/JobCard";
 import JobDetail from "../components/JobDetail";
 import { Btn, Empty, ErrorBox, Heading, Loading, Notice, Section } from "../components/ui";
 import { chipLabel, confirmAll, countSuggested } from "../lib/chips";
+import { appliedChips, chipSig, syncProfileChips } from "../lib/syncChips";
 import { profileOptions } from "../lib/profileNames";
 import { countsLine } from "../lib/results";
 import { scrollToEl } from "../lib/scroll";
@@ -15,7 +16,7 @@ import type { Candidate, Constraint, SearchResponse } from "../types/api";
 const JUMPS = [["group-matches", "Matches"], ["group-check", "Needs a check"], ["group-ruled", "Ruled out"]] as const;
 const ORDERINGS = [["final", "Best fit first"], ["rrf", "Search relevance"], ["bm25", "Keyword match"]] as const;
 
-export default function Discover({ cand, setCand, refreshKey, onEditPrefs }: { cand: string; setCand: (id: string) => void; refreshKey: number; onEditPrefs: () => void }) {
+export default function Discover({ cand, setCand, refreshKey, onEditPrefs, active = true }: { cand: string; setCand: (id: string) => void; refreshKey: number; onEditPrefs: () => void; active?: boolean }) {
   const [cands, setCands] = useState<Candidate[]>([]);
   const [query, setQuery] = useState("paid AI internship remote India");
   const [ordering, setOrdering] = useState("final");
@@ -30,6 +31,7 @@ export default function Discover({ cand, setCand, refreshKey, onEditPrefs }: { c
   const [revision, setRevision] = useState<number | undefined>(undefined);
   const [open, setOpen] = useState<string | null>(null);
   const guard = useRef(new ResponseGuard());
+  const dismissed = useRef<string[]>([]);       // profile chips the user removed (until the saved value changes)
   const understoodRef = useRef<HTMLHeadingElement>(null);
   const resultsRef = useRef<HTMLHeadingElement>(null);
   const [scrollTo, setScrollTo] = useState<{ what: "understood" | "results"; n: number } | null>(null);
@@ -44,7 +46,7 @@ export default function Discover({ cand, setCand, refreshKey, onEditPrefs }: { c
   const loadProfile = () => getProfile(cand).then((p) => { guard.current.seeRevision(p.revision); setRevision(p.revision); return p; });
   useEffect(() => {          // switching profile: fresh guard, no results from the previous one
     if (!cand) return;
-    guard.current = new ResponseGuard();
+    guard.current = new ResponseGuard(); dismissed.current = [];
     setData(null); setOpen(null); setErr(null);
     loadProfile().catch(setErr);
   }, [cand]);                // eslint-disable-line react-hooks/exhaustive-deps
@@ -57,24 +59,53 @@ export default function Discover({ cand, setCand, refreshKey, onEditPrefs }: { c
     setReading(true); setErr(null); setData(null); setOpen(null);
     try {
       const i = await parseIntent(query, cand || undefined);
-      setHard(i.hard_constraints.map((c) => ({ ...c, confirmed_by_user: false })));   // suggested until the user confirms
-      setSoft(i.soft_preferences);
+      // text chips start as Suggested; profile chips keep the state they have on screen (new ones arrive Confirmed)
+      const text = (cs: Constraint[]) => cs.filter((c) => c.source !== "profile").map((c) => ({ ...c, confirmed_by_user: false }));
+      const keepProfile = (cs: Constraint[]) => cs.filter((c) => c.source === "profile");
+      setHard(syncProfileChips([...text(i.hard_constraints), ...keepProfile(hard ?? [])], i.hard_constraints, dismissed.current).chips);
+      setSoft(syncProfileChips([...i.soft_preferences.filter((c) => c.source !== "profile"), ...keepProfile(soft)], i.soft_preferences, dismissed.current).chips);
       setDirty(false);
       setScrollTo({ what: "understood", n: Date.now() });
     } catch (e) { setErr(e); } finally { setReading(false); }
   }
 
-  async function run(p = 1, jump = false) {
+  /** Re-read the saved preferences and bring the profile chips up to date. Other chips and unchanged profile chips keep their state. */
+  async function syncChips(h: Constraint[], sf: Constraint[]) {
+    const i = await parseIntent(query, cand || undefined);
+    const H = syncProfileChips(h, i.hard_constraints, dismissed.current);
+    const S = syncProfileChips(sf, i.soft_preferences, dismissed.current);
+    return { hard: H.chips, soft: S.chips, changed: H.changed || S.changed };
+  }
+
+  /** mode "sync" (default): fetch the latest preferences first. "as-is": use the chips on screen (paging). */
+  async function run(p = 1, jump = false, mode: "sync" | "as-is" = "sync") {
     if (!hard) return;
     const id = guard.current.begin();
     setBusy(true); setErr(null);
     try {
-      const r = await search(cand, query, p, ordering, id, revision, { hard_constraints: hard, soft_preferences: soft });
+      let h = hard, sf = soft;
+      if (mode === "sync") { const r = await syncChips(hard, soft); h = r.hard; sf = r.soft; setHard(h); setSoft(sf); }
+      const r = await search(cand, query, p, ordering, id, revision, { hard_constraints: h, soft_preferences: sf });
       if (!guard.current.accept(r)) return;                   // outdated response: never shown
       setData(r); setPage(p); setDirty(false);
       if (jump) setScrollTo({ what: "results", n: Date.now() });
     } catch (e) { setErr(e); if (e && (e as any).status === 409) loadProfile().catch(() => undefined); }
     finally { setBusy(false); }
+  }
+
+  useEffect(() => {          // coming back to this tab: pick up preferences saved on the Profile page meanwhile
+    if (!active || !hard || !cand) return;
+    syncChips(hard, soft).then((r) => {
+      if (!r.changed) return;
+      setHard(r.hard); setSoft(r.soft);
+      if (data) setDirty(true);
+    }).catch(setErr);
+  }, [active]);              // eslint-disable-line react-hooks/exhaustive-deps
+
+  /** Removing a profile chip is remembered, so it doesn't come back at the next Update results. */
+  function setHardChips(next: Constraint[]) {
+    (hard ?? []).filter((c) => c.source === "profile" && !next.some((n) => n.key === c.key)).forEach((c) => dismissed.current.push(chipSig(c)));
+    setHard(next); if (data) setDirty(true);
   }
 
   const suggested = hard ? countSuggested(hard) : 0;
@@ -103,7 +134,7 @@ export default function Discover({ cand, setCand, refreshKey, onEditPrefs }: { c
       {hard && (
         <Section title="What we understood" id="understood" headingRef={understoodRef} hint="These are suggestions. Edit or remove any of them, and confirm the ones you want to act as filters.">
           <IntentChips hard={hard} soft={soft} disabled={busy}
-            onHard={(h) => { setHard(h); if (data) setDirty(true); }} onSoft={(s) => { setSoft(s); if (data) setDirty(true); }} />
+            onHard={setHardChips} onSoft={(s) => { soft.filter((c) => c.source === "profile" && !s.some((n) => n.key === c.key)).forEach((c) => dismissed.current.push(chipSig(c))); setSoft(s); if (data) setDirty(true); }} />
           <div className="flex flex-wrap items-center gap-3">
             {suggested > 0 && <Btn quiet small arrow={false} onClick={() => { setHard(confirmAll(hard)); if (data) setDirty(true); }}>Confirm all ({suggested})</Btn>}
             <Btn disabled={busy || !cand} onClick={() => run(1, true)}>{busy ? "Searching…" : data ? "Update results" : "Find roles"}</Btn>
@@ -121,7 +152,7 @@ export default function Discover({ cand, setCand, refreshKey, onEditPrefs }: { c
           <div className="space-y-2">
             <h2 ref={resultsRef} tabIndex={-1} id="results" className="text-3xl">Your results</h2>
             <p className="text-sm" id="applied-filters"><b>Applied filters:</b>{" "}
-              {data.intent.hard_constraints.length ? data.intent.hard_constraints.map((c) => chipLabel(c)).join(" · ") : <span className="muted">none. Every open role was considered.</span>}</p>
+              {appliedChips(hard ?? []).length ? appliedChips(hard ?? []).map((c) => chipLabel(c)).join(" · ") : <span className="muted">none. Every open role was considered.</span>}</p>
             <p className="band text-sm" aria-live="polite">
               <b>{countsLine(data)}</b>
               <span className="muted"> · {data.total_unique_jobs} roles looked at</span>
@@ -136,9 +167,9 @@ export default function Discover({ cand, setCand, refreshKey, onEditPrefs }: { c
             {data.results.map((h) => <JobCard key={h.job.id} hit={h} kind="match" onOpen={setOpen} />)}
             {data.pagination.pages > 1 && (
               <nav className="flex items-center gap-3 text-sm" aria-label="Pages of matches">
-                <Btn quiet small arrow={false} disabled={page <= 1 || busy} onClick={() => run(page - 1)}>Previous</Btn>
+                <Btn quiet small arrow={false} disabled={page <= 1 || busy} onClick={() => run(page - 1, false, "as-is")}>Previous</Btn>
                 <span>Page {data.pagination.page} of {data.pagination.pages}</span>
-                <Btn quiet small arrow={false} disabled={page >= data.pagination.pages || busy} onClick={() => run(page + 1)}>Next</Btn>
+                <Btn quiet small arrow={false} disabled={page >= data.pagination.pages || busy} onClick={() => run(page + 1, false, "as-is")}>Next</Btn>
               </nav>)}
           </Section>
 
@@ -154,7 +185,7 @@ export default function Discover({ cand, setCand, refreshKey, onEditPrefs }: { c
                 <details><summary className="cursor-pointer text-sm font-medium">Show the {data.excluded.length} roles and why</summary>
                   <ul className="mt-2 space-y-2 text-sm">{data.excluded.map((x) => (
                     <li key={x.job.id}><b>{x.job.title}</b> <span className="muted">· {x.job.company}</span>
-                      <ul className="muted list-disc pl-5 text-xs">{x.reasons.map((c) => <li key={c}>{reasonText(c)}</li>)}</ul></li>))}</ul>
+                      <ul className="muted list-disc pl-5 text-xs">{x.reasons.map((c) => <li key={c}>{x.details?.[c] ?? reasonText(c)}</li>)}</ul></li>))}</ul>
                 </details>
               </div>)}
           </Section>
