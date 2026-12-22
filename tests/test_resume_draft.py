@@ -293,9 +293,9 @@ def _squash(t: str) -> str:
 
 
 def test_long_education_dates_and_headings_appear_in_full_in_pdf_and_word(cand, job):
-    long_edu = ("B.Tech in Artificial Intelligence and Machine Learning with a Minor in Computational Linguistics", "Indira Gandhi Delhi Technical University for Women (IGDTUW), Delhi, India, 2028")
-    long_head = "CollectionsLab - Evaluation Harness for AI Collections Voice Agents Across Languages and Compliance Policies"
-    long_sub = "Research Collaboration with an Institute (TavLab) | Jun 2026 - Aug 2026 | Remote and on-site, part-time and full-time"
+    long_edu = ("Sample Degree in Sample Field of Study with a Minor in Sample Subject and an Extra Long Descriptive Title", "Sample University of Sample Technology and Sample Sciences, Sample City, Sample Country")
+    long_head = "Sample Project - Evaluation Harness for Sample Voice Agents Across Many Languages and Compliance Policies"
+    long_sub = "Research Collaboration with an Institute (Sample Lab) | Jun 2026 - Aug 2026 | Remote and on-site, part-time and full-time"
     d = D.build(cand, job, D.Header(name="Sample Person " + "Long " * 12, email="sample@example.invalid", links=["example.invalid/" + "a" * 90]))
     next(s for s in d.sections if s.kind == "education").items[0].heading, next(s for s in d.sections if s.kind == "education").items[0].sub = long_edu
     proj = next(s for s in d.sections if s.kind == "projects"); proj.items[0].heading = long_head

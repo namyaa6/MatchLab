@@ -29,7 +29,7 @@
 - M4: states supported / partial / missing / unknown with evidence snippets. `data/related_skills.json` is used for partial only. Each any-of group is one requirement.
 - Bare Discover page in `frontend/` (Vite + React + TS + Tailwind v4); `npm run build` passes.
 - `pytest -q`: all pass (real-embedder test skipped unless `MATCHLAB_TEST_REAL=1`). Tests use the hashing fallback embedder; the demo CLI ran with the real model.
-- `app/tune.py` (dev-only weight grid) is built and tested on synthetic rows but NOT run: it needs the dev labels, and the label CSVs were not opened. Weight stays at the 0.7 default until it is run.
+- `app/tune.py` was replaced by `app/evaluation.py` in Phase 6a (see below).
 
 ## Hardcoded in Phase 2
 - BM25 document = title x2 + skills + description; query = intent text + role terms + candidate's accepted skills.
@@ -130,3 +130,15 @@
 ## Open items
 - Phase 2 needs nothing from labels except for tuning (dev labels). Label CSVs were not opened in this phase.
 - Real freshness checks, official-link rules: Phase 3.
+
+
+## Phase 6a: M15 evaluation (done, awaiting your confirmation)
+- `backend/app/evaluation.py`, `python -m app.cli eval [--final]` (run from `backend/`). `--final` requires the real sentence-transformers model; results go to `eval/results.json`, tuned weights to `eval/frozen_weights.json`, report to `docs/EVALUATION.md` (tables generated from the results; hand-written reading in `eval/notes.md`).
+- Evaluation date 2026-12-21 (`config.FIXTURE_NOW`; none was given in the label files). Embedder: all-MiniLM-L6-v2 (real).
+- Tuning takes only dev query ids and raises on any held-out/unknown id; held-out ranking refuses to run without the frozen file. Tests: `tests/test_evaluation.py` (tiny made-up inputs; label files not read).
+- Results: gates 530/530 agree (j11 rows skipped as a merged duplicate); evidence 69/79; fields 100%. Dev tuning picked required_heavy / fit_weight 0.5 (+0.0129 dev nDCG@10, 5 queries); held-out final ordering is lower with those weights than with the defaults. `config.py` was NOT changed: your call.
+
+## Phase 6b: README, clean-setup check, demo script (done)
+- README rewritten; `docs/DEMO.md` added; `data/labels/README_labelling.md` row counts corrected (docs only); EVALUATION.md header rows fixed in the generator and regenerated from `eval/results.json` (evaluation not re-run).
+- Clean-setup check in a temp copy (tracked + untracked-not-ignored files): fresh venv, pytest 380 passed / 3 skipped (the two private-resume tests and the real-embedder test), vitest 102, build OK, /health and /search OK.
+- `.gitignore` gained `*.tsbuildinfo` and `.ruff_cache/`.

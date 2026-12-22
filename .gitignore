@@ -19,3 +19,7 @@ data/private/
 
 # exported resumes contain personal details
 data/private/exports/
+
+# build artefacts
+*.tsbuildinfo
+.ruff_cache/

@@ -1,51 +1,102 @@
 # MatchLab
 
-Independent prototype: turn a natural-language job search into evidence-backed, reproducible recommendations. Not affiliated with, and does not integrate with, any job platform. Full spec: `MatchLab_Project_Specification.md`; build plan: `IMPLEMENTATION_PLAN.md`; status: `PROGRESS.md`.
+MatchLab is an independent prototype that turns a plain-words job search ("paid AI internship, remote within India") into a ranked list of internships, each with the evidence behind it. It first rules out jobs you cannot take (and says why), then scores the rest by how well your resume actually shows the skills the job asks for. It is not affiliated with, and does not connect to, any job platform. Build plan: `IMPLEMENTATION_PLAN.md`; progress: `PROGRESS.md`; original spec: `MatchLab_Project_Specification.md`.
 
-**Status:** Phase 5b built. Screens: Discover, Skill gaps, Profile. Tailoring is a single flow: Job detail > Build tailored resume > edit > Save draft > Export PDF or Word. Built on Phase 4 (skill gaps, evidence-gated tailoring checks) and Phase 3 (persisted match records, profile refresh, freshness, resume parsing). See `PROGRESS.md`.
+## The nine modules
 
-## Setup (Windows PowerShell)
+| Module | What it does | Where |
+|---|---|---|
+| M1 Intent and gates | Reads the search, proposes filters, rules jobs in or out | `backend/app/services/intent.py`, `gates.py` |
+| M2 Normalization | Turns posting text into structured fields; merges duplicates | `services/normalize.py`, `data/aliases.json` |
+| M3 Retrieval | BM25 + embeddings + rank fusion over the jobs that passed the gates | `services/retrieve.py`, `embed.py` |
+| M4 Matching | Evidence per required skill, fit score, explanations | `services/match.py`, `data/related_skills.json` |
+| M5 Records and refresh | Stored match records; re-rank when the profile changes | `services/refresh.py`, `db.py` |
+| M6 Freshness | Open / closed / unknown status for each posting | `services/freshness.py` |
+| M8 Skill gaps | Which missing skills would unlock the most jobs | `services/gaps.py` |
+| M11 Tailoring | Build, edit and export a tailored resume without inventing anything | `services/tailor.py`, `draft.py`, `export.py` |
+| M15 Evaluation | Measures gates, ranking, evidence and extraction against an answer key | `backend/app/evaluation.py`, `eval/`, `docs/EVALUATION.md` |
+
+The API is `backend/app/main.py`; the screens (Discover, Skill gaps, Profile, Resume builder) are in `frontend/src/pages/`.
+
+## Quick start (Windows PowerShell)
+
+Backend:
 ```
 cd backend
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
+uvicorn app.main:app --port 8000
 ```
-No API key is needed. `GEMINI_API_KEY` is optional and unused until a later phase.
+Run uvicorn **without `--reload`**.
 
-## Commands
+Frontend (second terminal):
 ```
-pytest -q                                   # from repo root
-cd backend; python -m app.cli validate-fixtures
-cd backend; python -m app.cli labels --check
-cd backend; python -m app.ingest                      # normalize fixtures, store canonical jobs
-cd backend; python -m app.cli gate --query "paid AI internship" --candidate synth_a --show
-cd backend; uvicorn app.main:app --port 8000   # GET /health, GET /candidates, POST /search
-cd backend; python -m app.cli search --query "Python ML internship" --candidate synth_a --top 5 --explain --orderings
-cd backend; python -m app.cli freshness [--now 2026-12-23T00:00:00Z --ttl 24]
-cd backend; python -m app.cli resume --pdf ../data/private/resume.pdf     # parse + unchanged-original hash check
-cd frontend; npm install; npm run dev; npx vitest run        # Discover page on :5173 (API on :8000)
-$env:MATCHLAB_EMBEDDER="real"                # real|fallback|auto; tests force fallback
-python scripts/build_fixtures.py            # regenerate fixtures; label CSVs are created only if missing, never overwritten
+cd frontend
+npm install
+npm run dev
 ```
+Open http://localhost:5173. The app works with no API key; `GEMINI_API_KEY` is optional and unused by default.
+
+Embedder (`MATCHLAB_EMBEDDER`): when it is unset the app uses the real model (sentence-transformers all-MiniLM-L6-v2) if it can load it, and otherwise falls back to a fast stand-in and says which one ran. The first search can take about a minute while the model loads or downloads. Set `$env:MATCHLAB_EMBEDDER="fallback"` to force the fast stand-in; `real` fails instead of falling back. Tests always use the stand-in.
+
+Tests, from the repo root with the backend venv active:
+```
+pytest -q
+cd frontend; npx vitest run; npm run build
+```
+The real-embedder test is skipped unless `MATCHLAB_TEST_REAL=1`.
+
+Command line: `cd backend; python -m app.cli search --query "paid AI internship" --candidate synth_a --explain --orderings` (also `gate`, `freshness`, `resume`, `labels --check`, `eval`).
+
+## How matching works
+
+1. **Hard gates first.** Before any scoring, each job is checked against what you confirmed: graduation year, degree level, remote region, stipend (compared only in INR per month; no currency conversion and no guessed hours), and open or closed. Each job ends up *eligible*, *needs verification* (the posting does not say) or *excluded* (with the reason). A rule is never relaxed silently.
+2. **Evidence per required skill.** Each required skill is *supported* (named in a project, experience or accepted skill), *partial* (only a related skill, from `data/related_skills.json`), *unknown* (no evidence), or *missing* (only if you confirmed you lack it). "Any one of" lists count as one requirement. A job with no extractable required skills shows "Insufficient information" and no score; a job with fewer than three is capped so it can never read "Strong".
+3. **The score.** `final = 0.7 x fit + 0.3 x search-rank score`. The fit label (Strong, Good, Fair, Limited) comes from evidence only.
+4. **Search stack.** BM25 keyword search and MiniLM embeddings each rank the eligible jobs; reciprocal rank fusion combines them.
+5. **You confirm filters.** Suggested chips from your text do nothing until you confirm them. Saved preferences arrive already confirmed and are shown as such.
 
 ## Data
-- 22 **public** records (`data/fixtures/jobs_public.json`): real official posting URLs with a retrieved date (2026-12-21), imported with `verified_by_user: true`. Excerpts are condensed from the official pages, not word for word. 6 of them are closed/expired and are kept as freshness test cases.
-- 32 **synthetic** jobs (`data/fixtures/jobs_synthetic.json`, `example.invalid` URLs) covering the regression cases and giving enough eligible roles per query.
-- Candidates: `synth_a`, `synth_b` (synthetic) and `redacted_real` (from a private resume kept in `data/private/`, which is git-ignored; contact details and links removed).
-- A record is "public" only with a real URL, retrieved date and `verified_by_user: true` (`public_template.json` shows the format).
 
-## Evaluation
-Label files live in `data/labels/` (`relevance_to_fill.csv`, `expected_evidence_to_fill.csv`). Gate metrics use `expected_eligibility` from that file, never the system's own output. Query splits (6 dev, 4 held-out) are in `data/labels/queries.json`. Results are produced by `python -m evaluation.run_eval` (Phase 6); small samples are reported as such, and no uplift is claimed.
+- **22 real postings** from official company pages (`data/fixtures/jobs_public.json`): real URL, retrieved date 2026-12-21, checked by the project owner. Excerpts are condensed, not word for word. Six are closed or expired and serve as freshness cases.
+- **32 clearly marked sample postings** (`jobs_synthetic.json`, `example.invalid` URLs) covering the edge cases.
+- **Company details** (`data/fixtures/company_attributes.json`, 44 companies): 14 real companies with a source link each; 30 sample companies whose values are invented and say so in their `source` field.
+- **Candidates:** two synthetic (`synth_a`, `synth_b`) and `redacted_real`, a redacted version of a real resume. The real resume lives only in `data/private/`, which git ignores.
 
 ## Tailoring a resume
-Open a job from Discover, press **Build tailored resume**, edit the page-shaped draft (text, bullets, sections, order), **Save draft**, then **Export PDF** or **Export Word**. The draft is stored apart from your profile (no profile revision) and the original resume file is never changed. There is no separate bullet-by-bullet Tailor page any more.
+
+Open a job, press **Build tailored resume**, edit the page-shaped draft, **Save draft**, then **Export PDF** or **Export Word**. Nothing is invented: every edit passes the validator (no new skills, numbers, employers or dates; a skill goes on a bullet only if the same project or role shows it). Contact details are typed on the draft screen and kept only in the local database. Exports go to `data/private/exports/`, which git ignores, and the original resume file is never changed.
+
+## Evaluation
+
+Full tables, every disagreement and the method: [`docs/EVALUATION.md`](docs/EVALUATION.md). Raw numbers: `eval/results.json`. Run with the real embedder (all-MiniLM-L6-v2), evaluation date 2026-12-21, 10 queries (6 dev, 4 held-out), 53 unique jobs. Labels follow `docs/labelling_rules.md`.
+
+Mean nDCG@10 (ranking-valid queries only: 5 dev, 4 held-out; q02 has too few eligible jobs):
+
+| | BM25 only | + embeddings (RRF) | + evidence (final, default weights) |
+|---|---|---|---|
+| dev | 0.911 | 0.912 | 0.904 |
+| held-out | 0.772 | 0.797 | 0.807 |
+
+Other measures: eligibility gates agree with the answer key on 530 of 530 pairs; evidence states agree on 69 of 79 rows; field extraction agrees on every compared field.
+
+What this does and does not show:
+- **No ordering wins consistently.** The differences are a few hundredths on 4 to 5 queries and may be noise. No uplift is claimed.
+- **Gate agreement is a consistency check, not an independent test.** The answer key was written from the posting text, and part of it (p02 and p07) was corrected after the code was written.
+- **Tuning experiment.** Dev-only tuning chose different weights (`eval/frozen_weights.json`; dev nDCG@10 0.917 vs 0.904), but on held-out they scored lower (0.767 vs 0.807). The app therefore keeps the default weights; the file is an experiment, not a setting.
 
 ## Limitations
-- **Prototype, sample data.** The jobs are synthetic or user-verified fixtures. Results say nothing about the wider market and make no promise about interviews or offers.
-- **Contact header is stored only locally.** Your name, email, phone and links for a tailored resume are typed on the draft screen and kept only in the local SQLite database (git-ignored). They are never put in fixtures, tests, logs or the repository. Exported PDF/Word files are written to `data/private/exports/` (git-ignored) and also offered as a browser download.
-- **Resume drafts follow a fixed section order** (skills, education, experience, projects, certifications) and use built-in PDF fonts, so the export looks like your resume's layout but is not a pixel copy of it. The page count in the editor is an estimate; the PDF export reports the real count. Word exports have no page count.
-- **Tailoring never invents.** Every edit in the draft is checked by the tailoring validator (rule-based, language-model or typed by you): no new skills, numbers, employers or dates. Skills only named where the same project or role shows them. Your original resume file is never modified.
-- **Company filters** need `data/fixtures/company_attributes.json`. The values in the sample file are invented for testing the filters.
-- **No browser-level (rendered) tests** of the screens: the frontend tests cover logic and source checks, not pixels.
 
+- Prototype data: results say nothing about the wider job market and promise nothing about interviews or offers.
+- The stemmer is a tiny suffix stemmer, so some word forms will not match.
+- Match records are stored only for the jobs on the shown page and for needs-verification hits, not for every job.
+- The rule for job-aggregator pages was tested only on a modified copy of a posting.
+- Three tests were changed because their assumptions were wrong.
+- Evidence: 10 of 79 rows disagree with the key. In 9 the code says "unknown" where the key says partial or supported (p02 rag, p02 prompt engineering, p02 rest api, p08 rag, p08 agentic ai, p10 javascript, j49 rest api, j51 statistics, j53 flask); in 1 (j46 node.js) the code says partial and the key says unknown. See `docs/EVALUATION.md`.
+- The related-skills list is the only source of partial credit, so relations it lacks count as unknown.
+- Location text is parsed only in the form "X or remote"; use the **Cities** preference for "in Pune".
+- Availability is stored as a month. Job types are Internship, Full-time and Contract only.
+- If you remove a text chip, a saved preference of the same kind comes back only on the next **Read my search**.
+- Resume page counts in the editor are estimates; only the PDF export gives the exact count.
+- No rendered-screen tests: the frontend tests cover logic, not pixels.

@@ -162,6 +162,26 @@ def freshness_cmd(now: str | None, ttl: float | None) -> int:
     return 0
 
 
+def eval_cmd(final: bool, out: str | None) -> int:
+    from pathlib import Path
+    from . import evaluation as E
+    res = E.run(final=final, out=Path(out) if out else None)
+    e = res["setup"]["embedder"]
+    print(f"embedder: {e['name']} (real={e['is_real']})  date={res['setup']['evaluation_date']}")
+    g = res["gate"]
+    print(f"gate agreement {g['agree']}/{g['pairs']}  {g['disagreement_counts']}")
+    print("frozen weights:", res["frozen_weights"]["decision"])
+    for part in ("dev", "heldout"):
+        for cfg in ("defaults", "frozen"):
+            agg = res["ranking"][part][cfg]["aggregate"]
+            print(f"{part:8}{cfg:9}" + "  ".join(f"{o}={agg[o]['ndcg@10']['mean']:.3f}" for o in E.ORDERINGS if agg[o]['ndcg@10']['mean'] is not None))
+    print(f"evidence {res['evidence']['agree']}/{res['evidence']['rows']}  fields {res['fields']['overall']:.3f}")
+    print("wrote", res["_path"])
+    if final or e["is_real"]:
+        print("report:", E.write_report(res))
+    return 0
+
+
 def main() -> None:
     p = argparse.ArgumentParser(prog="app.cli")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -184,6 +204,9 @@ def main() -> None:
     fp = sub.add_parser("freshness")
     fp.add_argument("--now", default=None, help="ISO timestamp to evaluate TTL against (default: fixture clock)")
     fp.add_argument("--ttl", type=float, default=None, help="TTL in hours (default: config.FRESHNESS_TTL_HOURS)")
+    ep = sub.add_parser("eval")
+    ep.add_argument("--final", action="store_true", help="require the real sentence-transformers embedder")
+    ep.add_argument("--out", default=None)
     args = p.parse_args()
     if args.cmd == "validate-fixtures":
         raise SystemExit(validate_fixtures())
@@ -201,6 +224,8 @@ def main() -> None:
         raise SystemExit(freshness_cmd(args.now, args.ttl))
     if args.cmd == "labels":
         raise SystemExit(labels_check())
+    if args.cmd == "eval":
+        raise SystemExit(eval_cmd(args.final, args.out))
 
 
 if __name__ == "__main__":
