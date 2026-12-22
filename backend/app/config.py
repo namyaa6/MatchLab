@@ -13,6 +13,9 @@ DB_PATH = Path(os.environ.get("MATCHLAB_DB", REPO_ROOT / "backend" / "matchlab.d
 # Optional. The app must work fully without it.
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY") or None
 
+# Freshness: a successful check proves "active" only for this long (spec suggests ~24h).
+FRESHNESS_TTL_HOURS = float(os.environ.get("MATCHLAB_FRESHNESS_TTL_HOURS", 24))
+
 # Fixed clock so expiry/freshness fixtures are deterministic.
 FIXTURE_NOW = "2026-12-21T00:00:00Z"
 

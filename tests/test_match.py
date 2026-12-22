@@ -189,3 +189,87 @@ def test_explanation_is_derived_from_stored_components_and_cites_real_evidence()
         for eid, snip in zip(m.evidence_ids, m.snippets):
             assert idx.by_id[eid].text == snip
     assert not any("probab" in l.lower() or "hire" in l.lower() for l in lines)
+
+
+# ---------------------------------------------------------------- lexical gaps (stemming, related list, certifications)
+def _skill(name):
+    from app.schemas import CandidateSkill
+    return CandidateSkill(name=name, source="user", accepted_by_user=True)
+
+
+def _bare(**upd):
+    """redacted_real with no listed skills / certifications, so only the chosen evidence is left."""
+    return idx_of(skills=[], certifications=[], projects=[], experience=[], **upd)
+
+
+def _with_bullet(text, **upd):
+    from app.schemas import Bullet, Entry
+    p = Entry(id="px", title="Side project", section="projects", bullets=[Bullet(id="px1", text=text)])
+    return idx_of(**{"skills": [], "certifications": [], "projects": [p], "experience": [], **upd})
+
+
+def test_stemming_matches_inflected_forms_both_directions():
+    from app.services.normalize import stem
+    assert stem("tuned") == stem("tuning") and stem("evaluated") == stem("evaluation") == stem("evaluating")
+    assert stem("expression") != stem("express")                       # no 'ion' rule
+    _, idx = _with_bullet("Fine-tuned a small model and evaluated it on held-out data.")
+    assert match_skill("fine-tuning", idx, set(), "required", V).state == RS.supported
+    assert match_skill("evaluation", idx, set(), "required", V).state == RS.supported
+    _, idx2 = _with_bullet("Wrote an evaluation harness; fine-tuning runs on 1 GPU.")
+    assert match_skill("evaluation", idx2, set(), "required", V).state == RS.supported
+
+
+def test_stemming_does_not_touch_case_sensitive_single_letters():
+    _, idx = _with_bullet("Went to the cinema and ran a race to go home in c style.")
+    assert match_skill("go", idx, set(), "required", V).state == RS.unknown
+    assert match_skill("c", idx, set(), "required", V).state == RS.unknown
+
+
+@pytest.mark.parametrize("text", ["Built a LightGBM ranking model.", "Used scikit-learn pipelines.",
+                                  "Trained a PyTorch model on images.",
+                                  "Trained a gradient boosted regressor on tabular data.",
+                                  "Training a text classifier with cross validation."])
+def test_related_tools_give_partial_machine_learning(text):
+    _, idx = _with_bullet(text)
+    m = match_skill("machine learning", idx, set(), "required", V)
+    assert m.state == RS.partial and m.matched_via and m.snippets == [text]
+
+
+def test_explicit_machine_learning_mention_stays_supported():
+    _, idx = _with_bullet("Applied machine learning to churn data with LightGBM.")
+    assert match_skill("machine learning", idx, set(), "required", V).state == RS.supported
+    c, idx2 = idx_of()                                                  # redacted_real: user-confirmed in Skills
+    assert match_skill("machine learning", idx2, set(), "required", V).state == RS.supported
+
+
+def test_unaccepted_machine_learning_in_skills_is_not_supported_but_related_tool_is_partial():
+    from app.schemas import CandidateSkill
+    _, idx = _with_bullet("Used scikit-learn pipelines.", skills=[CandidateSkill(name="machine learning", accepted_by_user=False)])
+    assert match_skill("machine learning", idx, set(), "required", V).state == RS.partial
+
+
+def test_certification_name_is_supported_evidence_and_shown_as_snippet():
+    cert = "Machine Learning Specialization - DeepLearning.AI (Andrew Ng)"
+    _, idx = idx_of(skills=[], projects=[], experience=[], certifications=[cert])
+    m = match_skill("machine learning", idx, set(), "required", V)
+    assert m.state == RS.supported and m.snippets == [cert] and "certification" in m.explanation
+    assert match_skill("french", idx, set(), "required", V).state == RS.unknown
+
+
+def test_certification_is_not_project_alignment_evidence():
+    from app.services.match import STRONG_SECTIONS
+    assert "certifications" not in STRONG_SECTIONS
+
+
+def test_confirmed_missing_still_beats_certification():
+    _, idx = idx_of(certifications=["Machine Learning Specialization"], projects=[], experience=[], skills=[])
+    assert match_skill("machine learning", idx, {"machine learning"}, "required", V).state == RS.missing
+
+
+def test_redacted_real_machine_learning_nlp_llm_user_confirmed():
+    c = C["redacted_real"]
+    added = {s.name: s for s in c.skills if s.source == "user"}
+    assert set(added) == {"machine learning", "nlp", "llm"} and all(s.accepted_by_user for s in added.values())
+    _, idx = idx_of()
+    for s in ("machine learning", "nlp", "llm", "fine-tuning"):
+        assert match_skill(s, idx, set(), "required", V).state == RS.supported

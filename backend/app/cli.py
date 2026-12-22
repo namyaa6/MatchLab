@@ -123,6 +123,45 @@ def gate_cmd(query: str, candidate_id: str, show: bool) -> int:
     return 0
 
 
+def resume_cmd(pdf: str) -> int:
+    """Parse a resume PDF, store the original, and run the unchanged-original hash check. Prints counts only."""
+    from pathlib import Path
+    from .db import connect, init_db
+    from .services import resume
+    path = Path(pdf)
+    data = path.read_bytes()
+    parsed = resume.parse_pdf(data)
+    init_db()
+    with connect() as conn:
+        rid = resume.store_original(conn, data, path.name)
+        chk = resume.verify_original(conn, rid, path)
+    print(f"resume {rid}: {parsed.pages} page(s), sha256 {parsed.sha256[:16]}...")
+    print(f"parsed: {len(parsed.skills)} skills, {len(parsed.experience)} experience, {len(parsed.projects)} projects, "
+          f"{sum(len(e.bullets) for e in parsed.experience + parsed.projects)} bullets, "
+          f"{len(parsed.certifications)} certifications, grad_year={parsed.grad_year}, degree_level={parsed.degree_level}")
+    print(f"contact lines dropped: {parsed.dropped_contact_lines}; unparsed lines: {len(parsed.unparsed)}")
+    print(f"original unchanged: {chk['unchanged']} (stored == recorded: {chk['recomputed_sha256'] == chk['recorded_sha256']}, "
+          f"disk == recorded: {chk.get('disk_matches_recorded')})")
+    return 0 if chk["unchanged"] else 1
+
+
+def freshness_cmd(now: str | None, ttl: float | None) -> int:
+    """Fixture-driven freshness for every job (no network). --now/--ttl show how the TTL changes the result."""
+    from collections import Counter
+    from .services import freshness
+    from . import fixtures
+    from .services.normalize import normalize_all
+    raws = {r.id: r for r in fixtures.load_raw_postings()}
+    jobs, _ = normalize_all(list(raws.values()))
+    c: Counter = Counter()
+    for j in jobs:
+        f = freshness.assess(raws[j.id], j.expires_at, now, ttl)
+        c[f.status.value] += 1
+        print(f"{j.id:4} {f.status.value:16} link={f.official_link_status:11} stale={f.check_stale!s:5} {f.reason}")
+    print(dict(c))
+    return 0
+
+
 def main() -> None:
     p = argparse.ArgumentParser(prog="app.cli")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -140,6 +179,11 @@ def main() -> None:
     gp.add_argument("--show", action="store_true", help="list every job with its reasons")
     lp = sub.add_parser("labels")
     lp.add_argument("--check", action="store_true")
+    rp = sub.add_parser("resume")
+    rp.add_argument("--pdf", default="../data/private/resume.pdf")
+    fp = sub.add_parser("freshness")
+    fp.add_argument("--now", default=None, help="ISO timestamp to evaluate TTL against (default: fixture clock)")
+    fp.add_argument("--ttl", type=float, default=None, help="TTL in hours (default: config.FRESHNESS_TTL_HOURS)")
     args = p.parse_args()
     if args.cmd == "validate-fixtures":
         raise SystemExit(validate_fixtures())
@@ -151,6 +195,10 @@ def main() -> None:
         raise SystemExit(search_cmd(args.query, args.candidate, args.top, args.explain, args.orderings))
     if args.cmd == "gate":
         raise SystemExit(gate_cmd(args.query, args.candidate, args.show))
+    if args.cmd == "resume":
+        raise SystemExit(resume_cmd(args.pdf))
+    if args.cmd == "freshness":
+        raise SystemExit(freshness_cmd(args.now, args.ttl))
     if args.cmd == "labels":
         raise SystemExit(labels_check())
 

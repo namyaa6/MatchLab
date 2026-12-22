@@ -15,6 +15,7 @@ from typing import Optional
 from .. import config
 from ..models import JobType, PayStatus, VerificationStatus
 from ..schemas import FieldProvenance, Job, RawPosting, SkillGroup
+from . import freshness
 
 MONTHS = {m: i for i, m in enumerate(
     ["january", "february", "march", "april", "may", "june", "july", "august", "september",
@@ -28,6 +29,31 @@ class Match:
     start: int
     end: int
     targets: tuple[str, ...]
+
+
+_TOKEN = re.compile(r"[a-z0-9]+(?:[+#]+)?")
+_SUFFIXES = ("ations", "ation", "ingly", "ings", "ing", "edly", "ed", "ers", "er", "es", "s")
+
+
+def stem(word: str) -> str:
+    """Light suffix stripper for EVIDENCE matching only (fine-tuned/fine-tuning, evaluated/evaluation).
+    Deliberately tiny and deterministic; no 'ion' rule so 'expression' never matches 'express'."""
+    w = word.lower()
+    if not w.isalpha() or len(w) < 4:
+        return w
+    for suf in _SUFFIXES:
+        if w.endswith(suf) and len(w) - len(suf) >= 3:
+            w = w[: -len(suf)]
+            break
+    if w.endswith("e") and len(w) > 3:
+        w = w[:-1]
+    if w.endswith("at") and len(w) > 4:
+        w = w[:-2]
+    return w
+
+
+def _stem_tokens(text: str) -> list[tuple[str, int, int]]:
+    return [(stem(m.group()), m.start(), m.end()) for m in _TOKEN.finditer(text.lower())]
 
 
 class Vocab:
@@ -53,6 +79,15 @@ class Vocab:
         for phrase, targets in data.get("phrases", {}).items():
             add(phrase, tuple(targets))
         self.entries = entries
+        stem_entries: list[tuple[re.Pattern, tuple[str, ...]]] = []
+        for canon, aliases in data["skills"].items():
+            if canon in cs:                       # case-sensitive single letters are never stemmed
+                continue
+            for a in {canon, *aliases}:
+                toks = " ".join(t for t, _, _ in _stem_tokens(a))
+                if toks:
+                    stem_entries.append((re.compile(r"(?<![^ ])" + re.escape(toks) + r"(?![^ ])"), (canon,)))
+        self.stem_entries = stem_entries
         self.cities = data["cities"]
         self.city_country = data["city_country"]
         self.regions = data["regions"]
@@ -60,6 +95,18 @@ class Vocab:
 
     def find(self, text: str) -> list[Match]:
         cands = [Match(m.start(), m.end(), t) for p, t in self.entries for m in p.finditer(text)]
+        cands.sort(key=lambda m: (-(m.end - m.start), m.start))
+        taken: list[Match] = []
+        for c in cands:
+            if all(c.end <= t.start or c.start >= t.end for t in taken):
+                taken.append(c)
+        return sorted(taken, key=lambda m: m.start)
+
+    def find_stemmed(self, text: str) -> list[Match]:
+        """Like find(), but both text and aliases are stemmed first. Offsets are in the stemmed string.
+        Used only to tag candidate evidence; job-side normalization keeps the exact find()."""
+        st = " ".join(t for t, _, _ in _stem_tokens(text))
+        cands = [Match(m.start(), m.end(), t) for p, t in self.stem_entries for m in p.finditer(st)]
         cands.sort(key=lambda m: (-(m.end - m.start), m.start))
         taken: list[Match] = []
         for c in cands:
@@ -348,30 +395,10 @@ def extract_degree_levels(text: str) -> list[str]:
     return lv
 
 
-# ---------------------------------------------------------------- minimal fixture-based freshness
-_CLOSED = re.compile(r"no longer (?:open|accepting)|position has been filled|posting not present|"
-                     r"might have closed or been removed", re.I)
-_ACTIVE = re.compile(r"apply now|applications are open|open on the official page", re.I)
-
-
+# ---------------------------------------------------------------- freshness (M6, fixture-driven)
 def derive_status(raw: RawPosting, expires_at: Optional[str]) -> tuple[VerificationStatus, Optional[str]]:
-    """Minimal, fixture-driven status so gates can exclude closed/expired postings.
-    The full freshness service (TTL, official-link rules, live checks) is M6 / Phase 3."""
-    now = config.FIXTURE_NOW[:10]
-    fx = raw.freshness_fixture
-    checked = fx.checked_at if fx else None
-    if fx:
-        s = fx.source
-        if s.http_status in (404, 410) or _CLOSED.search(s.page_text):
-            return VerificationStatus.verified_closed, checked
-        if s.error and s.http_status is None:
-            return VerificationStatus.check_error, checked
-    if expires_at and expires_at < now:
-        return VerificationStatus.expired, checked
-    if fx and fx.source.http_status in (None, 200) and _ACTIVE.search(fx.source.page_text) \
-            and raw.title_raw.lower() in fx.source.page_text.lower():
-        return VerificationStatus.verified_active, checked
-    return VerificationStatus.unknown, checked
+    f = freshness.assess(raw, expires_at)
+    return f.status, f.checked_at
 
 
 # ---------------------------------------------------------------- posting -> Job
@@ -385,7 +412,8 @@ def normalize_posting(raw: RawPosting, vocab: Optional[Vocab] = None) -> Job:
     req, groups, pref, span = extract_skills(text, vocab)
     years = extract_grad_years(text)
     levels = extract_degree_levels(text)
-    status, checked = derive_status(raw, dates["expires_at"])
+    fr = freshness.assess(raw, dates["expires_at"])
+    status, checked = fr.status, fr.checked_at
 
     def p(name, span_, method="rule"):
         if span_:
@@ -404,6 +432,8 @@ def normalize_posting(raw: RawPosting, vocab: Optional[Vocab] = None) -> Job:
         eligible_grad_years=years, required_degree_levels=levels, start_window=dates["start_window"],
         duration_months=dates["duration_months"], published_at=dates["published_at"],
         expires_at=dates["expires_at"], verification_status=status, checked_at=checked,
+        check_stale=fr.check_stale, freshness_reason=fr.reason, official_link_status=fr.official_link_status,
+        apply_url=fr.apply_url,
         contradictions=loc["contradictions"], provenance=prov)
 
 

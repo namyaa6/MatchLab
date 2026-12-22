@@ -23,6 +23,9 @@ CREATE TABLE IF NOT EXISTS match_records (
     job_id TEXT NOT NULL, job_revision INTEGER NOT NULL, intent_hash TEXT NOT NULL,
     matcher_version TEXT NOT NULL, stale INTEGER NOT NULL DEFAULT 0, body TEXT NOT NULL,
     UNIQUE (candidate_id, candidate_revision, job_id, job_revision, intent_hash, matcher_version));
+CREATE TABLE IF NOT EXISTS searches (
+    candidate_id TEXT PRIMARY KEY, query TEXT NOT NULL, ordering TEXT NOT NULL, page_size INTEGER NOT NULL,
+    intent_hash TEXT NOT NULL, candidate_revision INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS resumes (
     id TEXT PRIMARY KEY, sha256 TEXT NOT NULL, filename TEXT, content BLOB NOT NULL);
 CREATE TABLE IF NOT EXISTS patches (
@@ -31,7 +34,7 @@ CREATE TABLE IF NOT EXISTS patches (
 
 
 def connect(path: Optional[Path] = None) -> sqlite3.Connection:
-    conn = sqlite3.connect(str(path or config.DB_PATH))
+    conn = sqlite3.connect(str(path or config.DB_PATH), check_same_thread=False)   # FastAPI runs sync handlers in a thread pool
     conn.row_factory = sqlite3.Row
     return conn
 

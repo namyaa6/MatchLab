@@ -1,7 +1,9 @@
-import { useEffect, useState } from "react";
-import { getCandidates, search } from "../api/client";
-import type { Candidate, Constraint, SearchResponse } from "../types/api";
+import { useEffect, useRef, useState } from "react";
+import { getCandidates, getProfile, saveProfile, search, StaleRevisionError } from "../api/client";
+import { ResponseGuard } from "../api/guard";
+import type { Candidate, Constraint, Profile, ProfilePatch, SearchResponse } from "../types/api";
 import JobCard from "../components/JobCard";
+import ProfilePanel from "../components/ProfilePanel";
 
 const ORDERINGS = [["final", "Hybrid + evidence"], ["rrf", "Hybrid (RRF)"], ["bm25", "BM25 only"]] as const;
 
@@ -16,16 +18,50 @@ export default function Discover() {
   const [page, setPage] = useState(1);
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [note, setNote] = useState<string | null>(null);
+  const guard = useRef(new ResponseGuard());
 
   useEffect(() => {
     getCandidates().then((c) => { setCands(c); if (c[0]) setCand(c[0].id); }).catch((e) => setErr(String(e)));
   }, []);
 
+  useEffect(() => {          // switching candidate: new guard, fresh profile, no results from the previous one
+    if (!cand) return;
+    guard.current = new ResponseGuard();
+    setData(null); setNote(null);
+    getProfile(cand).then((p) => { guard.current.seeRevision(p.revision); setProfile(p); }).catch((e) => setErr(String(e)));
+  }, [cand]);
+
   async function run(p = 1) {
+    const id = guard.current.begin();
     setBusy(true); setErr(null);
-    try { setData(await search(cand, query, p, ordering)); setPage(p); }
-    catch (e) { setErr(String(e)); }
-    finally { setBusy(false); }
+    try {
+      const r = await search(cand, query, p, ordering, id, profile?.revision);
+      if (!guard.current.accept(r)) return;           // outdated response: never shown
+      setData(r); setPage(p);
+    } catch (e) {
+      if (e instanceof StaleRevisionError) { setNote("Your profile changed elsewhere; reloaded. Search again."); setProfile(await getProfile(cand)); }
+      else setErr(String(e));
+    } finally { setBusy(false); }
+  }
+
+  async function save(p: Omit<ProfilePatch, "expected_revision" | "request_id">) {
+    if (!profile) return;
+    const id = guard.current.begin();                 // any search still in flight is now outdated
+    setBusy(true); setErr(null);
+    try {
+      const r = await saveProfile(cand, { ...p, expected_revision: profile.revision, request_id: id });
+      guard.current.seeRevision(r.profile.revision);
+      setProfile(r.profile);
+      if (r.search && guard.current.accept(r.search)) {
+        setData(r.search);
+        setNote(`Profile saved as revision ${r.profile.revision}; current search recomputed in ${r.refresh_ms} ms.`);
+      } else if (!r.changed) setNote("No change to save.");
+    } catch (e) {
+      if (e instanceof StaleRevisionError) { setNote("That edit was based on an outdated profile revision and was not saved. Reloaded."); setProfile(await getProfile(cand)); }
+      else setErr(String(e));
+    } finally { setBusy(false); }
   }
 
   return (
@@ -42,6 +78,8 @@ export default function Discover() {
         <button className="rounded bg-indigo-600 px-4 py-2 text-white disabled:opacity-50" disabled={busy || !cand || !query.trim()}>{busy ? "Searching…" : "Search"}</button>
       </form>
       {err && <p className="rounded bg-red-50 p-3 text-sm text-red-700">{err}</p>}
+      {note && <p className="rounded bg-emerald-50 p-3 text-sm text-emerald-800">{note}</p>}
+      {profile && <ProfilePanel key={profile.id + profile.revision} profile={profile} busy={busy} onSave={save} />}
 
       {data && (
         <>

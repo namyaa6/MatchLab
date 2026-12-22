@@ -2,7 +2,7 @@
 
 Independent prototype: turn a natural-language job search into evidence-backed, reproducible recommendations. Not affiliated with, and does not integrate with, any job platform. Full spec: `MatchLab_Project_Specification.md`; build plan: `IMPLEMENTATION_PLAN.md`; status: `PROGRESS.md`.
 
-**Status:** Phase 2 built (M3 hybrid search, M4 evidence matching, bare Discover page). See `PROGRESS.md`.
+**Status:** Phase 3 built (persisted versioned match records, profile refresh, fixture-driven freshness, resume PDF parsing). See `PROGRESS.md`.
 
 ## Setup (Windows PowerShell)
 ```
@@ -22,7 +22,9 @@ cd backend; python -m app.ingest                      # normalize fixtures, stor
 cd backend; python -m app.cli gate --query "paid AI internship" --candidate synth_a --show
 cd backend; uvicorn app.main:app --port 8000   # GET /health, GET /candidates, POST /search
 cd backend; python -m app.cli search --query "Python ML internship" --candidate synth_a --top 5 --explain --orderings
-cd frontend; npm install; npm run dev        # Discover page on :5173 (API on :8000)
+cd backend; python -m app.cli freshness [--now 2026-12-23T00:00:00Z --ttl 24]
+cd backend; python -m app.cli resume --pdf ../data/private/resume.pdf     # parse + unchanged-original hash check
+cd frontend; npm install; npm run dev; npx vitest run        # Discover page on :5173 (API on :8000)
 $env:MATCHLAB_EMBEDDER="real"                # real|fallback|auto; tests force fallback
 python scripts/build_fixtures.py            # regenerate fixtures; label CSVs are created only if missing, never overwritten
 ```

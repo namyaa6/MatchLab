@@ -1,18 +1,64 @@
 {
-  "version": "1",
-  "note": "Directional. If a REQUIRED skill (key) has no direct mention but the candidate has explicit evidence for any listed related skill, the requirement is 'partial' (half credit). Edit deliberately; changes bump the matcher version.",
+  "version": "2",
+  "note": "Directional. If a REQUIRED skill (key) has no direct mention but the candidate has explicit evidence for any listed related skill, the requirement is 'partial' (half credit). Edit deliberately; changes bump the matcher version. 'evidence_patterns' are regexes that tag a span with a pseudo-skill usable only as a related skill.",
   "related": {
-    "pytorch": ["tensorflow", "keras"],
-    "tensorflow": ["pytorch", "keras"],
-    "react": ["vue", "angular", "next.js"],
-    "node.js": ["express", "django", "flask"],
-    "fastapi": ["flask", "django"],
-    "sql": ["postgresql", "mysql", "sqlite"],
-    "docker": ["kubernetes"],
-    "scikit-learn": ["machine learning"],
-    "nlp": ["llm"],
-    "llm": ["nlp"],
-    "computer vision": ["opencv"],
-    "opencv": ["computer vision"]
+    "pytorch": [
+      "tensorflow",
+      "keras"
+    ],
+    "tensorflow": [
+      "pytorch",
+      "keras"
+    ],
+    "react": [
+      "vue",
+      "angular",
+      "next.js"
+    ],
+    "node.js": [
+      "express",
+      "django",
+      "flask"
+    ],
+    "fastapi": [
+      "flask",
+      "django"
+    ],
+    "sql": [
+      "postgresql",
+      "mysql",
+      "sqlite"
+    ],
+    "docker": [
+      "kubernetes"
+    ],
+    "scikit-learn": [
+      "machine learning"
+    ],
+    "nlp": [
+      "llm"
+    ],
+    "llm": [
+      "nlp"
+    ],
+    "computer vision": [
+      "opencv"
+    ],
+    "opencv": [
+      "computer vision"
+    ],
+    "machine learning": [
+      "scikit-learn",
+      "lightgbm",
+      "pytorch",
+      "tensorflow",
+      "keras",
+      "supervised model training"
+    ]
+  },
+  "evidence_patterns": {
+    "supervised model training": [
+      "\\btrain(?:ed|ing|s)?\\b[^.;]{0,80}\\b(?:regress(?:or|ion)s?|classifiers?)\\b"
+    ]
   }
 }

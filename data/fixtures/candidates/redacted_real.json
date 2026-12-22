@@ -148,6 +148,21 @@
       "name": "tesseract ocr",
       "source": "resume",
       "accepted_by_user": true
+    },
+    {
+      "name": "machine learning",
+      "source": "user",
+      "accepted_by_user": true
+    },
+    {
+      "name": "nlp",
+      "source": "user",
+      "accepted_by_user": true
+    },
+    {
+      "name": "llm",
+      "source": "user",
+      "accepted_by_user": true
     }
   ],
   "confirmed_missing_skills": [],

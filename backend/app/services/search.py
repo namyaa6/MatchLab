@@ -61,7 +61,8 @@ def search(cand: Candidate, query: str, page: int = 1, page_size: int = config.S
     if ordering not in ORDERINGS:
         raise ValueError(f"ordering must be one of {ORDERINGS}")
     jobs = jobs if jobs is not None else load_jobs()
-    index = _index(embedder or "") if jobs is load_jobs() else JobIndex(jobs, get_embedder(embedder))
+    same_corpus = [j.id for j in jobs] == [j.id for j in load_jobs()]   # freshness overlays do not change the text index
+    index = _index(embedder or "") if same_corpus else JobIndex(jobs, get_embedder(embedder))
     intent = intent or parse_intent(query)
     gates = {g.job_id: g for g in gate_mod.run_gates(jobs, cand, intent)}      # 1. hard gates FIRST
     summary = gate_mod.summarize(list(gates.values()))

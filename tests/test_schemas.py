@@ -82,7 +82,8 @@ def test_redacted_real_states_only_what_resume_states():
     assert c.availability_from == "2027-01-01"
     assert c.degree_level == "bachelor"
     assert c.confirmed_missing_skills == []     # nothing confirmed by the user
-    assert len(c.skills) == 27 and all(s.accepted_by_user for s in c.skills)
+    assert len(c.skills) == 30 and all(s.accepted_by_user for s in c.skills)
+    assert {s.name for s in c.skills if s.source == "user"} == {"machine learning", "nlp", "llm"}   # user-confirmed additions
     assert {"python", "pytorch", "fastapi", "django"} <= {s.name for s in c.skills}
     assert len(c.experience) == 2 and len(c.projects) == 3
     ids = [b.id for e in c.experience + c.projects for b in e.bullets]

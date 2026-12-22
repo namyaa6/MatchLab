@@ -1,8 +1,8 @@
 """M4 evidence matching and the evidence-only fit score.
 
 States: supported / partial / unknown / missing.
-  supported : the skill is explicitly mentioned in a project or experience entry, or is in the Skills list AND
-              the user accepted it ("self-declared").
+  supported : the skill is explicitly mentioned in a project or experience entry, named in a certification, or is
+              in the Skills list AND the user accepted it ("self-declared"). Matching is alias + light stemming.
   partial   : no direct evidence, but a RELATED skill from data/related_skills.json has direct evidence.
   missing   : ONLY if the user confirmed lacking the skill (Candidate.confirmed_missing_skills).
   unknown   : everything else (including skills listed but not accepted).
@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from dataclasses import dataclass
 from functools import lru_cache
 from typing import Optional
@@ -37,6 +38,20 @@ def matcher_version() -> str:
     return f"{config.MATCHER_VERSION}+rel{load_related()[0]}+alias{alias_v}"
 
 
+@lru_cache(maxsize=1)
+def evidence_patterns() -> tuple[tuple[str, re.Pattern], ...]:
+    """Evidence-only pseudo-skills (e.g. 'trained a regressor') listed in related_skills.json."""
+    d = json.loads((config.DATA_DIR / "related_skills.json").read_text(encoding="utf-8"))
+    return tuple((k, re.compile("|".join(v), re.I)) for k, v in d.get("evidence_patterns", {}).items())
+
+
+def tag_text(text: str, vocab: Vocab) -> list[str]:
+    """Skill tags for an evidence span: exact aliases + stemmed aliases + documented evidence patterns."""
+    found = [x for m in vocab.find(text) for x in m.targets] + [x for m in vocab.find_stemmed(text) for x in m.targets]
+    found += [k for k, p in evidence_patterns() if p.search(text)]
+    return list(dict.fromkeys(found))
+
+
 def canon(name: str, vocab: Vocab) -> str:
     ms = vocab.find(name)
     if len(ms) == 1 and len(ms[0].targets) == 1 and ms[0].start == 0 and ms[0].end == len(name.strip()):
@@ -48,7 +63,7 @@ def canon(name: str, vocab: Vocab) -> str:
 def build_evidence(c: Candidate, vocab: Optional[Vocab] = None) -> list[Evidence]:
     """Candidate profile -> citable evidence spans (every state in M4 points at one of these)."""
     vocab = vocab or load_vocab()
-    tags = lambda t: list(dict.fromkeys(x for m in vocab.find(t) for x in m.targets))  # noqa: E731
+    tags = lambda t: tag_text(t, vocab)  # noqa: E731
     out: list[Evidence] = []
     for s in c.skills:
         k = canon(s.name, vocab)
@@ -68,6 +83,9 @@ def build_evidence(c: Candidate, vocab: Optional[Vocab] = None) -> list[Evidence
             out.append(Evidence(id=f"{c.id}:{e.id}:{b.id}", candidate_id=c.id, revision=c.revision,
                                 section=e.section, parent_id=e.id, bullet_id=b.id, text=b.text,
                                 skill_tags=tags(b.text)))
+    for i, cert in enumerate(c.certifications):
+        out.append(Evidence(id=f"{c.id}:cert:{i}", candidate_id=c.id, revision=c.revision, section="certifications",
+                            text=cert, skill_tags=tags(cert)))
     return out
 
 
@@ -84,7 +102,8 @@ class EvidenceIndex:
         ev = self.by_tag.get(skill, [])
         strong = [e for e in ev if e.section in STRONG_SECTIONS]
         listed = [e for e in ev if e.section == "skills" and e.accepted_by_user]
-        return strong + listed
+        certs = [e for e in ev if e.section == "certifications"]
+        return strong + certs + listed
 
     def unaccepted_listing(self, skill: str) -> bool:
         return any(e.section == "skills" and not e.accepted_by_user for e in self.by_tag.get(skill, []))
@@ -101,7 +120,8 @@ def match_skill(skill: str, idx: EvidenceIndex, missing: set[str], category: str
         ev = ev[:3]
         where = "; ".join(sorted({f"{e.section}" + (f" '{e.parent_id}'" if e.parent_id else "") for e in ev}))
         listed_only = all(e.section == "skills" for e in ev)
-        how = "self-declared in your accepted Skills list" if listed_only else f"mentioned in {where}"
+        how = ("self-declared in your accepted Skills list" if listed_only else
+               "named in a certification" if all(e.section == "certifications" for e in ev) else f"mentioned in {where}")
         return RequirementMatch(requirement_id=rid, category=category, state=RS.supported,
                                 evidence_ids=[e.id for e in ev], snippets=[e.text for e in ev],
                                 explanation=f"{skill}: supported, {how}.")

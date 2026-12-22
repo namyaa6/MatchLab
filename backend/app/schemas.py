@@ -108,6 +108,10 @@ class Job(Base):
     expires_at: Optional[str] = None
     verification_status: VerificationStatus = VerificationStatus.unknown
     checked_at: Optional[str] = None
+    check_stale: bool = False                 # last check older than the TTL
+    freshness_reason: Optional[str] = None
+    official_link_status: str = "none"        # none | unchecked | unconfirmed | confirmed | mismatch
+    apply_url: Optional[str] = None           # official_url only when confirmed to be the same role
     duplicate_ids: list[str] = Field(default_factory=list)   # raw ids merged into this record
     contradictions: list[str] = Field(default_factory=list)  # fields where sources disagree
     provenance: dict[str, FieldProvenance] = Field(default_factory=dict)
@@ -177,7 +181,7 @@ class Evidence(Base):
     id: str
     candidate_id: str
     revision: int
-    section: str                              # skills | projects | experience | education
+    section: str                              # skills | projects | experience | certifications
     parent_id: Optional[str] = None           # project/role entry id
     bullet_id: Optional[str] = None
     start: Optional[int] = None
