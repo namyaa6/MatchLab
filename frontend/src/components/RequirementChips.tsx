@@ -18,6 +18,11 @@ export default function RequirementChips({ matches }: { matches: RequirementMatc
               {name} · {m.state}{m.matched_via ? ` (via ${m.matched_via})` : ""}
             </span>
             <span className="ml-2 text-xs text-slate-500">{m.category}</span>
+            {m.state === "supported" && m.still_supported_by.length > 0 && (
+              <p className="ml-3 mt-1 text-xs text-amber-700">
+                Still shown as supported by {m.still_supported_by.join(" and ")}. Use 'I don't have this' to exclude it.
+              </p>
+            )}
             {m.snippets.slice(0, 2).map((s, i) => (
               <p key={i} className="ml-3 mt-1 border-l-2 border-slate-200 pl-2 text-xs text-slate-600">{s}</p>
             ))}

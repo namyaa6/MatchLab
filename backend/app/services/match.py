@@ -92,6 +92,7 @@ def build_evidence(c: Candidate, vocab: Optional[Vocab] = None) -> list[Evidence
 class EvidenceIndex:
     def __init__(self, evidence: list[Evidence]):
         self.by_id = {e.id: e for e in evidence}
+        self.titles = {e.parent_id: e.text for e in evidence if e.id.endswith(":title") and e.parent_id}
         self.by_tag: dict[str, list[Evidence]] = {}
         for e in evidence:
             for t in e.skill_tags:
@@ -122,7 +123,10 @@ def match_skill(skill: str, idx: EvidenceIndex, missing: set[str], category: str
         listed_only = all(e.section == "skills" for e in ev)
         how = ("self-declared in your accepted Skills list" if listed_only else
                "named in a certification" if all(e.section == "certifications" for e in ev) else f"mentioned in {where}")
-        return RequirementMatch(requirement_id=rid, category=category, state=RS.supported,
+        # listed in Skills but not accepted, yet a project/role still shows it: say so (the user can exclude it)
+        still = (list(dict.fromkeys(idx.titles.get(e.parent_id, e.parent_id) for e in ev if e.section in STRONG_SECTIONS))
+                 if idx.unaccepted_listing(skill) else [])
+        return RequirementMatch(requirement_id=rid, category=category, state=RS.supported, still_supported_by=still,
                                 evidence_ids=[e.id for e in ev], snippets=[e.text for e in ev],
                                 explanation=f"{skill}: supported, {how}.")
     for rel in load_related()[1].get(skill, []):
@@ -152,7 +156,8 @@ def match_group(g: SkillGroup, idx: EvidenceIndex, missing: set[str], vocab: Voc
             + (" All members are confirmed missing." if state == RS.missing else ""))
     return RequirementMatch(requirement_id=rid, category="required", state=state,
                             evidence_ids=best.evidence_ids if via else [], snippets=best.snippets if via else [],
-                            group_members=list(g.skills), matched_via=via, explanation=expl)
+                            group_members=list(g.skills), matched_via=via, explanation=expl,
+                            still_supported_by=best.still_supported_by if via else [])
 
 
 def requirements(job: Job, idx: EvidenceIndex, missing: set[str], vocab: Vocab) -> list[RequirementMatch]:

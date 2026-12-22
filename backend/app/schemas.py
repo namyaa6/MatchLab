@@ -215,6 +215,7 @@ class RequirementMatch(Base):
     evidence_ids: list[str] = Field(default_factory=list)
     snippets: list[str] = Field(default_factory=list)       # text of the cited evidence
     group_members: list[str] = Field(default_factory=list)  # any-of group: all members; the group is ONE requirement
+    still_supported_by: list[str] = Field(default_factory=list)   # skill listed but NOT accepted, yet shown supported by these projects/roles
     matched_via: Optional[str] = None       # member chosen for a group, or the related skill behind a 'partial'
     explanation: str = ""
 
@@ -249,6 +250,18 @@ class ResumePatch(Base):
     supporting_evidence_ids: list[str] = Field(default_factory=list)
     validation_state: str = "pending"         # pending | valid | rejected_<reason>
     decision: str = "undecided"               # undecided | accepted | rejected
+    # M11 additions (all optional so older records stay valid)
+    kind: str = "add_skill"                   # add_skill | alias_term | reorder
+    candidate_id: Optional[str] = None
+    candidate_revision: Optional[int] = None  # profile revision the suggestion was made against
+    job_id: Optional[str] = None
+    entry_id: Optional[str] = None            # project / role the bullet belongs to (= evidence parent_id)
+    added_skills: list[str] = Field(default_factory=list)
+    evidence: list[dict] = Field(default_factory=list)   # {id, section, parent_id, text}: what the edit relies on
+    original_order: list[str] = Field(default_factory=list)   # reorder only: bullet ids before / after
+    proposed_order: list[str] = Field(default_factory=list)
+    rationale: str = ""
+    applied_revision: Optional[int] = None    # profile revision created when accepted
 
 
 class EvalCase(Base):

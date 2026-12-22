@@ -17,7 +17,7 @@ export interface Job {
 }
 export interface RequirementMatch {
   requirement_id: string; category: "required" | "preferred"; state: ReqState; snippets: string[]
-  group_members: string[]; matched_via: string | null; explanation: string
+  group_members: string[]; matched_via: string | null; explanation: string; still_supported_by: string[]
 }
 export interface MatchRecord {
   id: string; fit: number | null; rrf_norm: number | null; score: number | null; fit_label: string
@@ -40,10 +40,35 @@ export interface ProfileSkill { name: string; source: string; accepted_by_user: 
 export interface Profile {
   id: string; revision: number; skills: ProfileSkill[]; confirmed_missing_skills: string[]
   grad_year: number | null; availability_from: string | null; location: string | null; stale_records: number
+  projects: { id: string; title: string; bullets: { id: string; text: string }[] }[]
+  experience: { id: string; title: string; bullets: { id: string; text: string }[] }[]
 }
 export interface ProfilePatch {
   expected_revision: number; request_id?: string
   accept_skills?: string[]; unaccept_skills?: string[]; add_skills?: string[]
   confirm_missing?: string[]; unconfirm_missing?: string[]; fields?: Record<string, unknown>
 }
-export interface PatchResponse { profile: Profile; changed: boolean; refresh_ms: number | null; search: SearchResponse | null }
+export interface PatchResponse { profile: Profile; changed: boolean; refresh_ms: number | null; search: SearchResponse | null; gaps: Gaps | null }
+
+export interface Role { job_id: string; title: string; company: string }
+export interface GapItem {
+  id: string; label: string; kind: "single" | "any_of"; members: string[]; state: "missing" | "unknown" | "partial"
+  matched_via: string | null; explanation: string; snippets: string[]
+  required_in: Role[]; preferred_in: Role[]; required_count: number; preferred_count: number; denominator: number
+}
+export interface Gaps {
+  candidate_id: string; candidate_revision: number; intent_id: string; denominator: number
+  eligible_count: number; needs_verification_count: number; excluded_count: number; insufficient_information_roles: number
+  scope: string; supported_count: number; requirement_count: number
+  missing_confirmed: GapItem[]; unknown: GapItem[]; partial: GapItem[]
+}
+export interface PatchEvidence { id: string; section: string; parent_id: string | null; text: string }
+export interface Patch {
+  id: string; kind: "add_skill" | "alias_term" | "reorder" | "llm_rewrite" | "manual"; job_id: string | null
+  original_bullet_id: string; original_text: string; proposed_text: string; entry_id: string | null
+  added_skills: string[]; evidence: PatchEvidence[]; rationale: string; decision: "undecided" | "accepted" | "rejected"
+  validation_state: string; applies_now: boolean; original_order: string[]; proposed_order: string[]; applied_revision: number | null
+  candidate_revision: number | null
+}
+export interface TailorResponse { candidate_revision: number; job_id: string; patches: Patch[] }
+export interface DecisionResponse { patch: Patch; profile: Profile | null; refresh_ms: number | null; search: SearchResponse | null; gaps: Gaps | null }

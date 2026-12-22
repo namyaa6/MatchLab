@@ -54,15 +54,17 @@ def parse_rules(query: str, today: Optional[date] = None) -> tuple[list[Constrai
             "period": _PERIOD.get(m.group(4)) if m.group(4) else None}))
 
     loc = None
+    low_for_terms = low
     m = re.search(r"(?:(on-?site)\s+)?in\s+([a-z ]+?)\s+or\s+remote(?:\s+within\s+([a-z]+))?", low)
     if m:
         city_opt = {"city": _city(m.group(2)), "work_mode": "onsite" if m.group(1) else None, "region": None}
         remote_opt = {"city": None, "work_mode": "remote", "region": (m.group(3) or "").title() or None}
         loc = [city_opt, remote_opt]
     else:
-        m = re.search(r"remote(?:\s+within\s+([a-z]+))?", low)
-        if m:
-            loc = [{"city": None, "work_mode": "remote", "region": (m.group(1) or "").title() or None}]
+        region, span = _remote_region(low)
+        if span:
+            loc = [{"city": None, "work_mode": "remote", "region": region}]
+            low_for_terms = low[:span[0]] + " " + low[span[1]:]
     if loc:
         hard.append(Constraint(key="location", value={"any_of": loc}))
 
@@ -74,7 +76,7 @@ def parse_rules(query: str, today: Optional[date] = None) -> tuple[list[Constrai
         hard.append(Constraint(key="available_from", value=_next_month(m.group(1), today)))
 
     terms: list[str] = []
-    stripped = re.sub(r"\bremote within [a-z]+\b|\bstipend at least [^,]*", " ", low)
+    stripped = re.sub(r"\bremote within [a-z]+\b|\bstipend at least [^,]*", " ", low_for_terms)
     for mt in load_vocab().find(stripped):
         terms += [t for t in mt.targets if t not in ("go",)]
     for t in _DOMAIN_TERMS:
@@ -86,6 +88,23 @@ def parse_rules(query: str, today: Optional[date] = None) -> tuple[list[Constrai
     if terms:
         soft.append(Constraint(key="role_terms", value=terms, hard=False))
     return hard, soft
+
+
+def _remote_region(low: str):
+    """'remote India' | 'remote in India' | 'India remote' | 'remote within India' -> (region, (start, end)).
+    'remote' alone -> (None, span). No 'remote' word -> (None, None). A region is only taken from the known list
+    (data/aliases.json regions), except after 'within', which accepts any single word."""
+    regions = load_vocab().regions
+    alt = "|".join(re.escape(k) for k in sorted(regions, key=len, reverse=True))
+    m = re.search(rf"\bremote\s+(?:(?:within|in|across|from)\s+)?({alt})\b", low) \
+        or re.search(rf"\b({alt})\s+remote\b", low)
+    if m:
+        return regions[m.group(1)], m.span()
+    m = re.search(r"\bremote\s+within\s+([a-z]+)\b", low)
+    if m:
+        return m.group(1).title(), m.span()
+    m = re.search(r"\bremote\b", low)
+    return (None, m.span()) if m else (None, None)
 
 
 def canonical_hash(hard: list[Constraint], soft: list[Constraint]) -> str:

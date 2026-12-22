@@ -98,3 +98,29 @@ def test_intent_endpoint_works_without_any_key(monkeypatch, tmp_path):
     assert r.status_code == 200 and body["canonical_hash"] == parse_intent(Q["q01"]).canonical_hash
     assert {c["key"] for c in body["hard_constraints"]} == {"type", "pay", "min_pay", "location"}
     assert not any(c["confirmed_by_user"] for c in body["hard_constraints"])
+
+
+# ---------------- remote region phrasings ----------------
+import pytest as _pytest
+
+
+@_pytest.mark.parametrize("q", ["python internship remote India", "python internship remote in India",
+                                "India remote python internship", "python internship remote within India",
+                                "Python Internship, REMOTE   India"])
+def test_all_remote_india_phrasings_set_region_india(q):
+    i = parse_intent(q)
+    loc = next(c for c in i.hard_constraints if c.key == "location")
+    assert loc.value == {"any_of": [{"city": None, "work_mode": "remote", "region": "India"}]}
+    assert i.canonical_hash == parse_intent("python internship remote India").canonical_hash
+
+
+def test_region_words_do_not_leak_into_role_terms_and_bare_remote_has_no_region():
+    i = parse_intent("India remote machine learning internship")
+    assert next(c for c in i.soft_preferences if c.key == "role_terms").value == ["machine learning"]
+    bare = parse_intent("python internship remote")
+    assert next(c for c in bare.hard_constraints if c.key == "location").value["any_of"][0]["region"] is None
+
+
+def test_remote_in_a_city_does_not_invent_a_region():
+    loc = next(c for c in parse_intent("internship remote in Pune").hard_constraints if c.key == "location")
+    assert loc.value["any_of"][0]["region"] is None

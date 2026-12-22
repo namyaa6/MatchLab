@@ -11,7 +11,7 @@ from . import config
 from .db import connect, init_db
 from . import fixtures
 from .schemas import Intent
-from .services import refresh, resume as resume_mod, search as search_mod
+from .services import refresh, resume as resume_mod, search as search_mod, tailor
 from .services.intent import parse_intent
 from .services.llm import default_provider
 
@@ -85,7 +85,8 @@ def patch_profile(cid: str, body: refresh.ProfilePatch, conn=Depends(get_conn)) 
         raise HTTPException(422, str(e))
     sr = refresh.refresh_current(conn, cid, body.request_id) if changed else None
     return {"profile": _profile_view(c, conn), "changed": changed,
-            "refresh_ms": sr["refresh_ms"] if sr else None, "search": _search_view(sr) if sr else None}
+            "refresh_ms": sr["refresh_ms"] if sr else None, "search": _search_view(sr) if sr else None,
+            "gaps": refresh.current_gaps(conn, cid) if changed else None}   # gaps are recomputed with the new revision
 
 
 @app.post("/profiles/upload")
@@ -206,3 +207,86 @@ def get_match(match_id: str, conn=Depends(get_conn)) -> dict:
     return {"record": m["record"].model_dump(mode="json"), "job": _job_view(m["job"]) if m["job"] else None,
             "explanation": explain(m["record"]), "stale": m["stale"], "stale_reasons": m["stale_reasons"],
             "current_candidate_revision": m["current_candidate_revision"]}
+
+
+# ---------------------------------------------------------------- M8 gaps, M11 tailoring
+@app.get("/profiles/{cid}/gaps")
+def profile_gaps(cid: str, intent_id: Optional[str] = None, conn=Depends(get_conn)) -> dict:
+    """Skill gaps across the unique eligible target jobs of the intent (default: the current search's intent)."""
+    try:
+        return refresh.gaps_for(conn, cid, intent_id)
+    except KeyError:
+        raise HTTPException(404, f"unknown profile {cid}")
+    except LookupError as e:
+        raise HTTPException(404, str(e))
+
+
+class TailorRequest(BaseModel):
+    job_id: str
+
+
+class ManualPatchRequest(BaseModel):
+    bullet_id: str
+    proposed_text: str
+    job_id: Optional[str] = None
+
+
+class DecisionRequest(BaseModel):
+    decision: str                       # accept | reject
+    expected_revision: Optional[int] = None
+
+
+def _patch_view(item: dict) -> dict:
+    return {**item["patch"].model_dump(mode="json"), "applies_now": item["applies_now"]}
+
+
+@app.post("/profiles/{cid}/tailor")
+def tailor_for_job(cid: str, req: TailorRequest, conn=Depends(get_conn)) -> dict:
+    """Rule-based suggestions for one job, each with the evidence it relies on. Nothing is applied."""
+    try:
+        refresh.create_suggestions(conn, cid, req.job_id)
+    except KeyError as e:
+        raise HTTPException(404, f"unknown {e.args[0]}")
+    cand = refresh.get_candidate(conn, cid)
+    return {"candidate_revision": cand.revision, "job_id": req.job_id,
+            "patches": [_patch_view(i) for i in refresh.list_patches(conn, cid, req.job_id)]}
+
+
+@app.get("/profiles/{cid}/patches")
+def list_patches(cid: str, job_id: Optional[str] = None, conn=Depends(get_conn)) -> list[dict]:
+    if refresh.get_candidate(conn, cid) is None:
+        raise HTTPException(404, f"unknown profile {cid}")
+    return [_patch_view(i) for i in refresh.list_patches(conn, cid, job_id)]
+
+
+@app.post("/profiles/{cid}/patches")
+def manual_patch(cid: str, req: ManualPatchRequest, conn=Depends(get_conn)) -> dict:
+    """Try your own wording. It is stored only if it passes the same evidence checks; otherwise 422 with the reason."""
+    try:
+        p = refresh.create_manual_patch(conn, cid, req.bullet_id, req.proposed_text, req.job_id)
+    except KeyError:
+        raise HTTPException(404, f"unknown profile {cid}")
+    except tailor.Refused as e:
+        raise HTTPException(422, {"error": "refused", "reason": e.reason, "message": str(e)})
+    return {**p.model_dump(mode="json"), "applies_now": True}
+
+
+@app.post("/patches/{pid}/decision")
+def decide(pid: str, req: DecisionRequest, conn=Depends(get_conn)) -> dict:
+    """Accept or reject ONE suggestion. Accept = new profile revision + recomputed search and gaps."""
+    try:
+        p, new = refresh.decide_patch(conn, pid, req.decision, req.expected_revision)
+    except KeyError:
+        raise HTTPException(404, "unknown patch or profile")
+    except refresh.Conflict as e:
+        raise _conflict(e)
+    except tailor.Refused as e:
+        raise HTTPException(422, {"error": "refused", "reason": e.reason, "message": str(e)})
+    except ValueError as e:
+        raise HTTPException(422, {"error": "bad_decision", "message": str(e)})
+    out = {"patch": p.model_dump(mode="json"), "profile": None, "refresh_ms": None, "search": None, "gaps": None}
+    if new is not None:
+        sr = refresh.refresh_current(conn, new.id)
+        out.update(profile=_profile_view(new, conn), refresh_ms=sr["refresh_ms"] if sr else None,
+                   search=_search_view(sr) if sr else None, gaps=refresh.current_gaps(conn, new.id))
+    return out

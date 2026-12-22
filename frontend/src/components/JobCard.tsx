@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Hit } from "../types/api";
 import RequirementChips from "./RequirementChips";
+import { placeText } from "./format";
 
 const pct = (x: number | null) => (x == null ? "—" : x.toFixed(2));
 
@@ -23,11 +24,11 @@ export default function JobCard({ hit }: { hit: Hit }) {
         <div>
           <h3 className="font-semibold">{j.title} <span className="font-normal text-slate-500">· {j.company}</span></h3>
           <p className="text-sm text-slate-600">
-            {j.type} · {j.work_mode ?? "mode not stated"} · {j.location ?? "location not stated"} · {pay(hit)}
+            {j.type} · {placeText(j)} · {pay(hit)}
           </p>
           <p className="text-xs text-slate-500">
             {j.fixture_type} · freshness: {j.verification_status.replace(/_/g, " ")}{j.checked_at ? ` (checked ${j.checked_at.slice(0, 10)})` : " (never checked)"}{j.check_stale ? " · check older than TTL" : ""}
-            {" · "}grad year: {j.eligible_grad_years.length ? j.eligible_grad_years.join(", ") : "not stated"}
+            {j.eligible_grad_years.length > 0 && ` · graduation year: ${j.eligible_grad_years.join(", ")}`}
           </p>
         </div>
         <div className="text-right">
@@ -37,7 +38,7 @@ export default function JobCard({ hit }: { hit: Hit }) {
       </div>
       <div className="mt-2 flex flex-wrap gap-2 text-xs">
         {r.limited_requirement_info && <span className="rounded bg-amber-50 px-2 py-0.5 text-amber-700 ring-1 ring-amber-200">limited requirement info</span>}
-        {r.unknown_coverage != null && <span className="rounded bg-slate-50 px-2 py-0.5 text-slate-600 ring-1 ring-slate-200">unknown {Math.round(r.unknown_coverage * 100)}%</span>}
+        {r.unknown_coverage != null && <span className="rounded bg-slate-50 px-2 py-0.5 text-slate-600 ring-1 ring-slate-200">{Math.round(r.unknown_coverage * 100)}% of requirements unchecked</span>}
         <span className="text-slate-400">BM25 #{hit.bm25_rank ?? "–"} · semantic #{hit.semantic_rank ?? "–"}</span>
         {hit.verify.map((v) => <span key={v} className="rounded bg-orange-50 px-2 py-0.5 text-orange-700 ring-1 ring-orange-200">verify: {v}</span>)}
       </div>

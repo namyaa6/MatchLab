@@ -9,9 +9,15 @@ class LLMProvider(Protocol):
     def extract_intent(self, query: str) -> Optional[dict]:
         """Return {"hard_constraints": [...], "soft_preferences": [...]} or None."""
 
+    def rewrite_bullet(self, bullet: str, job_skills: list[str]) -> Optional[str]:
+        """Optional: propose a reworded bullet. The tailoring validator checks it exactly like a rule-based edit."""
+
 
 class NullProvider:
     def extract_intent(self, query: str) -> Optional[dict]:
+        return None
+
+    def rewrite_bullet(self, bullet: str, job_skills: list[str]) -> Optional[str]:
         return None
 
 

@@ -189,3 +189,25 @@ def test_closed_expired_wrong_degree_and_wrong_year_never_eligible(qid, cand):
 def test_gates_are_deterministic():
     a, b = run("q01", "synth_a"), run("q01", "synth_a")
     assert {k: (v.state, v.codes) for k, v in a.items()} == {k: (v.state, v.codes) for k, v in b.items()}
+
+
+# ---------------- region India + remote job with no stated region ----------------
+@pytest.mark.parametrize("q", ["internship remote India", "internship remote in India", "internship India remote",
+                               "internship remote within India"])
+def test_remote_job_without_stated_region_needs_verification_when_region_is_india(q):
+    jobs = [j for j in JOBS if j.work_mode == "remote" and j.remote_region is None]
+    assert jobs, "fixtures must contain a remote job with no stated region"
+    res = {g.job_id: g for g in gates.run_gates(jobs, C["synth_a"], parse_intent(q))}
+    for j in jobs:
+        g = res[j.id]
+        if g.has("closed") or g.has("expired"):
+            continue
+        assert g.has("remote_region_unknown")
+        assert g.state.value in ("needs_verification", "excluded")
+        if g.state.value == "needs_verification":
+            assert not any(r.severity == gates.EXCLUDE for r in g.reasons)
+
+
+def test_j08_remote_geo_unknown_is_needs_verification_for_remote_india():
+    res = {g.job_id: g for g in gates.run_gates(JOBS, C["synth_a"], parse_intent("paid internship remote India"))}
+    assert res["j08"].has("remote_region_unknown")

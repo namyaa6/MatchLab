@@ -273,3 +273,26 @@ def test_redacted_real_machine_learning_nlp_llm_user_confirmed():
     _, idx = idx_of()
     for s in ("machine learning", "nlp", "llm", "fine-tuning"):
         assert match_skill(s, idx, set(), "required", V).state == RS.supported
+
+
+# ---------------- unticked skill still supported by a project ----------------
+def test_unaccepted_skill_still_supported_by_a_project_says_which():
+    from app.schemas import CandidateSkill
+    c = C["redacted_real"]
+    skills = [s.model_copy(update={"accepted_by_user": False}) if s.name == "pytorch" else s for s in c.skills]
+    _, idx = idx_of(skills=skills)
+    m = match_skill("pytorch", idx, set(), "required", V)
+    assert m.state == RS.supported and m.still_supported_by == ["MaskWall - Privacy-First LLM Firewall"]
+    # accepted -> no note; not listed at all -> no note; confirmed missing -> missing, no note
+    assert match_skill("pytorch", EvidenceIndex(build_evidence(c)), set(), "required", V).still_supported_by == []
+    assert match_skill("fastapi", idx, set(), "required", V).still_supported_by == []
+    assert match_skill("pytorch", idx, {"pytorch"}, "required", V).state == RS.missing
+
+
+def test_unaccepted_skill_with_no_project_support_has_no_note_and_is_not_supported():
+    from app.schemas import CandidateSkill
+    c = C["synth_a"]
+    skills = [CandidateSkill(name="rust", source="resume", accepted_by_user=False)]
+    _, idx = idx_of("synth_a", skills=skills, projects=[], experience=[], certifications=[])
+    m = match_skill("rust", idx, set(), "required", V)
+    assert m.state == RS.unknown and m.still_supported_by == []

@@ -1,17 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import { getCandidates, getProfile, saveProfile, search, StaleRevisionError } from "../api/client";
 import { ResponseGuard } from "../api/guard";
-import type { Candidate, Constraint, Profile, ProfilePatch, SearchResponse } from "../types/api";
+import type { Candidate, Profile, ProfilePatch, SearchResponse } from "../types/api";
 import JobCard from "../components/JobCard";
 import ProfilePanel from "../components/ProfilePanel";
+import { candidateLabel, chipText } from "../components/format";
 
 const ORDERINGS = [["final", "Hybrid + evidence"], ["rrf", "Hybrid (RRF)"], ["bm25", "BM25 only"]] as const;
 
-const chip = (c: Constraint) => `${c.key}: ${typeof c.value === "object" ? JSON.stringify(c.value) : String(c.value)}`;
 
-export default function Discover() {
+export default function Discover({ cand, setCand }: { cand: string; setCand: (id: string) => void }) {
   const [cands, setCands] = useState<Candidate[]>([]);
-  const [cand, setCand] = useState("");
   const [query, setQuery] = useState("paid AI internship remote India");
   const [ordering, setOrdering] = useState("final");
   const [data, setData] = useState<SearchResponse | null>(null);
@@ -23,7 +22,7 @@ export default function Discover() {
   const guard = useRef(new ResponseGuard());
 
   useEffect(() => {
-    getCandidates().then((c) => { setCands(c); if (c[0]) setCand(c[0].id); }).catch((e) => setErr(String(e)));
+    getCandidates().then((c) => { setCands(c); if (c[0] && !cand) setCand(c[0].id); }).catch((e) => setErr(String(e)));
   }, []);
 
   useEffect(() => {          // switching candidate: new guard, fresh profile, no results from the previous one
@@ -56,7 +55,7 @@ export default function Discover() {
       setProfile(r.profile);
       if (r.search && guard.current.accept(r.search)) {
         setData(r.search);
-        setNote(`Profile saved as revision ${r.profile.revision}; current search recomputed in ${r.refresh_ms} ms.`);
+        setNote(`Changes applied; current search recomputed in ${r.refresh_ms} ms.`);
       } else if (!r.changed) setNote("No change to save.");
     } catch (e) {
       if (e instanceof StaleRevisionError) { setNote("That edit was based on an outdated profile revision and was not saved. Reloaded."); setProfile(await getProfile(cand)); }
@@ -65,12 +64,12 @@ export default function Discover() {
   }
 
   return (
-    <main className="mx-auto max-w-4xl space-y-4 p-6">
+    <main className="space-y-4">
       <h1 className="text-2xl font-bold">MatchLab · Discover</h1>
       <form className="flex flex-wrap gap-2" onSubmit={(e) => { e.preventDefault(); run(1); }}>
         <input className="min-w-64 flex-1 rounded border border-slate-300 px-3 py-2" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Describe the role you want" />
         <select className="rounded border border-slate-300 px-2" value={cand} onChange={(e) => setCand(e.target.value)}>
-          {cands.map((c) => <option key={c.id} value={c.id}>{c.id} ({c.fixture_type}, grad {c.grad_year ?? "not stated"})</option>)}
+          {cands.map((c) => <option key={c.id} value={c.id}>{candidateLabel(c)}</option>)}
         </select>
         <select className="rounded border border-slate-300 px-2" value={ordering} onChange={(e) => setOrdering(e.target.value)}>
           {ORDERINGS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
@@ -79,14 +78,14 @@ export default function Discover() {
       </form>
       {err && <p className="rounded bg-red-50 p-3 text-sm text-red-700">{err}</p>}
       {note && <p className="rounded bg-emerald-50 p-3 text-sm text-emerald-800">{note}</p>}
-      {profile && <ProfilePanel key={profile.id + profile.revision} profile={profile} busy={busy} onSave={save} />}
+      {profile && <ProfilePanel key={profile.id + profile.revision} profile={profile} busy={busy} onApply={save} />}
 
       {data && (
         <>
           <section className="space-y-2 rounded border border-slate-200 bg-slate-50 p-3 text-sm">
             <div className="flex flex-wrap gap-2">
-              {data.intent.hard_constraints.map((c, i) => <span key={"h" + i} className="rounded bg-slate-800 px-2 py-0.5 text-white">hard · {chip(c)}</span>)}
-              {data.intent.soft_preferences.map((c, i) => <span key={"s" + i} className="rounded bg-slate-200 px-2 py-0.5">soft · {chip(c)}</span>)}
+              {data.intent.hard_constraints.map((c, i) => <span key={"h" + i} title="Hard requirement: jobs that fail it are excluded" className="rounded bg-slate-800 px-2 py-0.5 text-white">{chipText(c)}</span>)}
+              {data.intent.soft_preferences.map((c, i) => <span key={"s" + i} title="Soft preference: only affects ranking" className="rounded bg-slate-200 px-2 py-0.5">{chipText(c)}</span>)}
             </div>
             <p>
               <b>{data.eligible_count}</b> eligible · <b>{data.needs_verification_count}</b> need verification · <b>{data.excluded_count}</b> excluded

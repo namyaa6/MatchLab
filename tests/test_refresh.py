@@ -192,3 +192,19 @@ def test_jobs_listing_filters_by_status_and_exposes_apply_url(client):
 def test_init_db_has_searches_table(tmp_path):
     p = tmp_path / "x.db"
     assert "searches" in init_db(p) and init_db(p) == init_db(p)
+
+
+def test_saving_a_new_revision_deletes_records_older_than_the_previous_revision(client):
+    r1 = search(client)
+    id1 = r1["results"][0]["record"]["id"]
+    r2 = patch(client, expected_revision=1, add_skills=["rust"]).json()["search"]
+    id2 = r2["results"][0]["record"]["id"]
+    assert client.get(f"/matches/{id1}").json()["stale"] is True            # previous revision kept, flagged stale
+    r3 = patch(client, expected_revision=2, add_skills=["go"]).json()["search"]
+    id3 = r3["results"][0]["record"]["id"]
+    assert client.get(f"/matches/{id1}").status_code == 404                  # two revisions back: deleted
+    assert client.get(f"/matches/{id2}").json()["stale"] is True
+    assert client.get(f"/matches/{id3}").json()["stale"] is False
+    with connect() as conn:
+        revs = {r["candidate_revision"] for r in conn.execute("SELECT candidate_revision FROM match_records WHERE candidate_id='synth_a'")}
+    assert revs == {2, 3}

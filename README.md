@@ -2,7 +2,7 @@
 
 Independent prototype: turn a natural-language job search into evidence-backed, reproducible recommendations. Not affiliated with, and does not integrate with, any job platform. Full spec: `MatchLab_Project_Specification.md`; build plan: `IMPLEMENTATION_PLAN.md`; status: `PROGRESS.md`.
 
-**Status:** Phase 3 built (persisted versioned match records, profile refresh, fixture-driven freshness, resume PDF parsing). See `PROGRESS.md`.
+**Status:** Phase 4 built (skill gaps, evidence-gated resume tailoring) on top of Phase 3 (persisted match records, profile refresh, freshness, resume parsing). See `PROGRESS.md`.
 
 ## Setup (Windows PowerShell)
 ```
