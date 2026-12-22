@@ -30,8 +30,10 @@ CREATE TABLE IF NOT EXISTS resumes (
     id TEXT PRIMARY KEY, sha256 TEXT NOT NULL, filename TEXT, content BLOB NOT NULL);
 CREATE TABLE IF NOT EXISTS search_prefs (
     candidate_id TEXT PRIMARY KEY, body TEXT NOT NULL, updated_at TEXT NOT NULL);
-CREATE TABLE IF NOT EXISTS patches (
-    id TEXT PRIMARY KEY, resume_id TEXT NOT NULL, body TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS resume_drafts (
+    candidate_id TEXT NOT NULL, job_id TEXT NOT NULL, body TEXT NOT NULL, base TEXT NOT NULL, saved_at TEXT NOT NULL,
+    PRIMARY KEY (candidate_id, job_id));
+CREATE TABLE IF NOT EXISTS resume_headers (candidate_id TEXT PRIMARY KEY, body TEXT NOT NULL);
 """
 
 

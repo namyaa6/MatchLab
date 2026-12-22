@@ -176,7 +176,7 @@ def test_db_init_is_idempotent(tmp_path):
     first = db.init_db(p)
     second = db.init_db(p)
     assert first == second
-    assert {"jobs", "candidates", "evidence", "match_records", "resumes", "patches"} <= set(first)
+    assert {"jobs", "candidates", "evidence", "match_records", "resumes"} <= set(first)
 
 
 def test_health_works_without_any_env(monkeypatch, tmp_path):

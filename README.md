@@ -2,7 +2,7 @@
 
 Independent prototype: turn a natural-language job search into evidence-backed, reproducible recommendations. Not affiliated with, and does not integrate with, any job platform. Full spec: `MatchLab_Project_Specification.md`; build plan: `IMPLEMENTATION_PLAN.md`; status: `PROGRESS.md`.
 
-**Status:** Phase 5 built (editable intent chips, job detail, profile screen, restyle) on top of Phase 4 (skill gaps, evidence-gated resume tailoring) and Phase 3 (persisted match records, profile refresh, freshness, resume parsing). See `PROGRESS.md`.
+**Status:** Phase 5b built. Screens: Discover, Skill gaps, Profile. Tailoring is a single flow: Job detail > Build tailored resume > edit > Save draft > Export PDF or Word. Built on Phase 4 (skill gaps, evidence-gated tailoring checks) and Phase 3 (persisted match records, profile refresh, freshness, resume parsing). See `PROGRESS.md`.
 
 ## Setup (Windows PowerShell)
 ```
@@ -37,3 +37,15 @@ python scripts/build_fixtures.py            # regenerate fixtures; label CSVs ar
 
 ## Evaluation
 Label files live in `data/labels/` (`relevance_to_fill.csv`, `expected_evidence_to_fill.csv`). Gate metrics use `expected_eligibility` from that file, never the system's own output. Query splits (6 dev, 4 held-out) are in `data/labels/queries.json`. Results are produced by `python -m evaluation.run_eval` (Phase 6); small samples are reported as such, and no uplift is claimed.
+
+## Tailoring a resume
+Open a job from Discover, press **Build tailored resume**, edit the page-shaped draft (text, bullets, sections, order), **Save draft**, then **Export PDF** or **Export Word**. The draft is stored apart from your profile (no profile revision) and the original resume file is never changed. There is no separate bullet-by-bullet Tailor page any more.
+
+## Limitations
+- **Prototype, sample data.** The jobs are synthetic or user-verified fixtures. Results say nothing about the wider market and make no promise about interviews or offers.
+- **Contact header is stored only locally.** Your name, email, phone and links for a tailored resume are typed on the draft screen and kept only in the local SQLite database (git-ignored). They are never put in fixtures, tests, logs or the repository. Exported PDF/Word files are written to `data/private/exports/` (git-ignored) and also offered as a browser download.
+- **Resume drafts follow a fixed section order** (skills, education, experience, projects, certifications) and use built-in PDF fonts, so the export looks like your resume's layout but is not a pixel copy of it. The page count in the editor is an estimate; the PDF export reports the real count. Word exports have no page count.
+- **Tailoring never invents.** Every edit in the draft is checked by the tailoring validator (rule-based, language-model or typed by you): no new skills, numbers, employers or dates. Skills only named where the same project or role shows them. Your original resume file is never modified.
+- **Company filters** need `data/fixtures/company_attributes.json`. The values in the sample file are invented for testing the filters.
+- **No browser-level (rendered) tests** of the screens: the frontend tests cover logic and source checks, not pixels.
+

@@ -11,7 +11,7 @@ from . import config
 from .db import connect, init_db
 from . import fixtures
 from .schemas import Constraint, Intent
-from .services import prefs as prefs_mod, refresh, resume as resume_mod, search as search_mod, tailor
+from .services import draft as draft_mod, export as export_mod, prefs as prefs_mod, refresh, resume as resume_mod, search as search_mod
 from .services.intent import build_intent, confirm, parse_intent
 from .services.llm import default_provider
 
@@ -52,6 +52,13 @@ def get_conn():
         yield conn
     finally:
         conn.close()
+
+
+@app.get("/skills/display")
+def skills_display() -> dict:
+    """Proper casing for skill names (display only; stored values stay lowercase)."""
+    from .services.normalize import load_vocab
+    return load_vocab().display_all()
 
 
 @app.get("/preferences/options")
@@ -253,7 +260,7 @@ def get_match(match_id: str, conn=Depends(get_conn)) -> dict:
             "weights": {"fit": config.FIT_WEIGHT, "retrieval": round(1 - config.FIT_WEIGHT, 6)}}
 
 
-# ---------------------------------------------------------------- M8 gaps, M11 tailoring
+# ---------------------------------------------------------------- M8 skill gaps
 @app.get("/profiles/{cid}/gaps")
 def profile_gaps(cid: str, intent_id: Optional[str] = None, conn=Depends(get_conn)) -> dict:
     """Skill gaps across the unique eligible target jobs of the intent (default: the current search's intent)."""
@@ -265,72 +272,80 @@ def profile_gaps(cid: str, intent_id: Optional[str] = None, conn=Depends(get_con
         raise HTTPException(404, str(e))
 
 
-class TailorRequest(BaseModel):
+# ---------------------------------------------------------------- full-resume draft (Build tailored resume)
+class DraftBuildRequest(BaseModel):
     job_id: str
 
 
-class ManualPatchRequest(BaseModel):
-    bullet_id: str
-    proposed_text: str
-    job_id: Optional[str] = None
+class DraftSaveRequest(BaseModel):
+    job_id: str
+    draft: draft_mod.Draft
+    base: draft_mod.Draft              # the draft as first built, so "edited" markers and resets survive a reload
 
 
-class DecisionRequest(BaseModel):
-    decision: str                       # accept | reject
-    expected_revision: Optional[int] = None
-
-
-def _patch_view(item: dict) -> dict:
-    return {**item["patch"].model_dump(mode="json"), "applies_now": item["applies_now"]}
-
-
-@app.post("/profiles/{cid}/tailor")
-def tailor_for_job(cid: str, req: TailorRequest, conn=Depends(get_conn)) -> dict:
-    """Rule-based suggestions for one job, each with the evidence it relies on. Nothing is applied."""
-    try:
-        refresh.create_suggestions(conn, cid, req.job_id)
-    except KeyError as e:
-        raise HTTPException(404, f"unknown {e.args[0]}")
+def _draft_ctx(conn, cid: str, job_id: str):
     cand = refresh.get_candidate(conn, cid)
-    return {"candidate_revision": cand.revision, "job_id": req.job_id,
-            "patches": [_patch_view(i) for i in refresh.list_patches(conn, cid, req.job_id)]}
-
-
-@app.get("/profiles/{cid}/patches")
-def list_patches(cid: str, job_id: Optional[str] = None, conn=Depends(get_conn)) -> list[dict]:
-    if refresh.get_candidate(conn, cid) is None:
+    if cand is None:
         raise HTTPException(404, f"unknown profile {cid}")
-    return [_patch_view(i) for i in refresh.list_patches(conn, cid, job_id)]
+    job = next((j for j in refresh.current_jobs(conn) if j.id == job_id), None)
+    if job is None:
+        raise HTTPException(404, f"unknown job {job_id}")
+    return cand, job
 
 
-@app.post("/profiles/{cid}/patches")
-def manual_patch(cid: str, req: ManualPatchRequest, conn=Depends(get_conn)) -> dict:
-    """Try your own wording. It is stored only if it passes the same evidence checks; otherwise 422 with the reason."""
-    try:
-        p = refresh.create_manual_patch(conn, cid, req.bullet_id, req.proposed_text, req.job_id)
-    except KeyError:
-        raise HTTPException(404, f"unknown profile {cid}")
-    except tailor.Refused as e:
-        raise HTTPException(422, {"error": "refused", "reason": e.reason, "message": str(e)})
-    return {**p.model_dump(mode="json"), "applies_now": True}
+def _draft_view(cand, draft, base, saved_at) -> dict:
+    return {"draft": draft.model_dump(mode="json"), "base": base.model_dump(mode="json"), "saved_at": saved_at,
+            "outdated": draft.candidate_revision != cand.revision}
 
 
-@app.post("/patches/{pid}/decision")
-def decide(pid: str, req: DecisionRequest, conn=Depends(get_conn)) -> dict:
-    """Accept or reject ONE suggestion. Accept = new profile revision + recomputed search and gaps."""
-    try:
-        p, new = refresh.decide_patch(conn, pid, req.decision, req.expected_revision)
-    except KeyError:
-        raise HTTPException(404, "unknown patch or profile")
-    except refresh.Conflict as e:
-        raise _conflict(e)
-    except tailor.Refused as e:
-        raise HTTPException(422, {"error": "refused", "reason": e.reason, "message": str(e)})
-    except ValueError as e:
-        raise HTTPException(422, {"error": "bad_decision", "message": str(e)})
-    out = {"patch": p.model_dump(mode="json"), "profile": None, "refresh_ms": None, "search": None, "gaps": None}
-    if new is not None:
-        sr = refresh.refresh_current(conn, new.id)
-        out.update(profile=_profile_view(new, conn), refresh_ms=sr["refresh_ms"] if sr else None,
-                   search=_search_view(sr) if sr else None, gaps=refresh.current_gaps(conn, new.id))
-    return out
+@app.post("/profiles/{cid}/resume-draft/build")
+def build_resume_draft(cid: str, req: DraftBuildRequest, conn=Depends(get_conn)) -> dict:
+    """A fresh tailored draft for this job. Not stored until the user saves it."""
+    cand, job = _draft_ctx(conn, cid, req.job_id)
+    d = draft_mod.build(cand, job, draft_mod.load_header(conn, cid), default_provider())
+    return _draft_view(cand, d, d, None)
+
+
+@app.get("/profiles/{cid}/resume-draft")
+def get_resume_draft(cid: str, job_id: str, conn=Depends(get_conn)) -> dict:
+    cand, _ = _draft_ctx(conn, cid, job_id)
+    saved = draft_mod.get_saved(conn, cid, job_id)
+    if saved is None:
+        raise HTTPException(404, "no saved draft for this job")
+    return _draft_view(cand, saved["draft"], saved["base"], saved["saved_at"])
+
+
+@app.put("/profiles/{cid}/resume-draft")
+def save_resume_draft(cid: str, req: DraftSaveRequest, conn=Depends(get_conn)) -> dict:
+    """Save the draft (one per profile and job). Every text goes through the tailoring validator first.
+    This never creates a profile revision and never touches the original resume file."""
+    cand, job = _draft_ctx(conn, cid, req.job_id)
+    if req.draft.candidate_id != cid or req.draft.job_id != req.job_id:
+        raise HTTPException(422, "This draft belongs to a different profile or job.")
+    problems = draft_mod.validate(cand, req.draft)
+    if problems:
+        raise HTTPException(422, {"error": "draft_refused", "refusals": problems})
+    at = draft_mod.save(conn, req.draft, req.base)
+    return _draft_view(cand, req.draft, req.base, at)
+
+
+@app.post("/profiles/{cid}/resume-draft/export")
+def export_resume_draft(cid: str, job_id: str, format: str = "pdf", conn=Depends(get_conn)) -> Response:
+    """Export the SAVED draft as PDF or Word. Saved to data/private/exports/ and returned for download."""
+    if format not in ("pdf", "docx"):
+        raise HTTPException(422, "format must be pdf or docx")
+    cand, job = _draft_ctx(conn, cid, job_id)
+    saved = draft_mod.get_saved(conn, cid, job_id)
+    if saved is None:
+        raise HTTPException(404, "Save the draft first, then export it.")
+    problems = draft_mod.validate(cand, saved["draft"])           # the profile may have changed since it was saved
+    if problems:
+        raise HTTPException(422, {"error": "draft_refused", "refusals": problems})
+    path, data = export_mod.write_export(saved["draft"], job.title, format)
+    headers = {"Content-Disposition": f'attachment; filename="{path.name}"', "X-Export-Name": path.name,
+               "Access-Control-Expose-Headers": "Content-Disposition, X-Export-Name, X-Pages"}
+    if format == "pdf":
+        import fitz
+        headers["X-Pages"] = str(len(fitz.open(stream=data, filetype="pdf")))
+    mt = "application/pdf" if format == "pdf" else "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    return Response(content=data, media_type=mt, headers=headers)

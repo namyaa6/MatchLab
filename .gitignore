@@ -16,3 +16,6 @@ frontend/dist/
 
 # private inputs (real resume etc.)
 data/private/
+
+# exported resumes contain personal details
+data/private/exports/

@@ -17,8 +17,8 @@ from typing import Any, Optional
 from pydantic import BaseModel, ConfigDict, Field
 
 from .. import config, fixtures
-from ..schemas import Candidate, CandidateSkill, Intent, Job, MatchRecord, ResumePatch
-from . import freshness, gaps as gaps_mod, search as search_mod, tailor
+from ..schemas import Candidate, CandidateSkill, Intent, Job, MatchRecord
+from . import freshness, gaps as gaps_mod, search as search_mod
 from .match import build_evidence, canon, matcher_version
 from .normalize import load_vocab
 
@@ -249,78 +249,3 @@ def current_gaps(conn: sqlite3.Connection, cid: str) -> Optional[dict]:
         return gaps_for(conn, cid)
     except LookupError:
         return None
-
-
-# ---------------------------------------------------------------- M11 tailoring
-def _save_patch(conn: sqlite3.Connection, p: ResumePatch) -> None:
-    conn.execute("INSERT OR REPLACE INTO patches (id, resume_id, body) VALUES (?,?,?)", (p.id, p.resume_id, p.model_dump_json()))
-
-
-def get_patch(conn: sqlite3.Connection, pid: str) -> Optional[ResumePatch]:
-    row = conn.execute("SELECT body FROM patches WHERE id=?", (pid,)).fetchone()
-    return ResumePatch.model_validate_json(row["body"]) if row else None
-
-
-def list_patches(conn: sqlite3.Connection, cid: str, job_id: Optional[str] = None) -> list[dict]:
-    cand = get_candidate(conn, cid)
-    out = []
-    for r in conn.execute("SELECT body FROM patches ORDER BY rowid"):
-        p = ResumePatch.model_validate_json(r["body"])
-        if p.candidate_id == cid and (job_id is None or p.job_id == job_id):
-            out.append({"patch": p, "applies_now": cand is not None and p.decision == "undecided" and tailor.applies(cand, p) is None})
-    return out
-
-
-def create_suggestions(conn: sqlite3.Connection, cid: str, job_id: str) -> list[ResumePatch]:
-    cand = get_candidate(conn, cid)
-    job = next((j for j in current_jobs(conn) if j.id == job_id), None)
-    if cand is None or job is None:
-        raise KeyError(cid if cand is None else job_id)
-    existing = {p["patch"].id: p["patch"] for p in list_patches(conn, cid, job_id)}
-    res = []
-    for p in tailor.suggest(cand, job):
-        p = existing.get(p.id, p)                       # keep a decision already made on an identical suggestion
-        _save_patch(conn, p)
-        res.append(p)
-    conn.commit()
-    return res
-
-
-def create_manual_patch(conn: sqlite3.Connection, cid: str, bullet_id: str, proposed: str, job_id: Optional[str]) -> ResumePatch:
-    cand = get_candidate(conn, cid)
-    if cand is None:
-        raise KeyError(cid)
-    job = next((j for j in current_jobs(conn) if j.id == job_id), None) if job_id else None
-    p = tailor.make_manual_patch(cand, job, bullet_id, proposed)      # raises tailor.Refused; refused edits are not stored
-    _save_patch(conn, p)
-    conn.commit()
-    return p
-
-
-def decide_patch(conn: sqlite3.Connection, pid: str, decision: str, expected_revision: Optional[int] = None) -> tuple[ResumePatch, Optional[Candidate]]:
-    """Accept or reject ONE suggestion. Accepting creates a NEW profile revision (the original is never overwritten)."""
-    p = get_patch(conn, pid)
-    if p is None:
-        raise KeyError(pid)
-    if decision not in ("accept", "reject"):
-        raise ValueError("decision must be accept or reject")
-    if p.decision != "undecided":
-        raise ValueError(f"already {p.decision}")
-    if decision == "reject":
-        p = p.model_copy(update={"decision": "rejected"})
-        _save_patch(conn, p)
-        conn.commit()
-        return p, None
-    cand = get_candidate(conn, p.candidate_id or "")
-    if cand is None:
-        raise KeyError(p.candidate_id)
-    if expected_revision is not None and expected_revision != cand.revision:
-        raise Conflict(f"profile is at revision {cand.revision}, you reviewed revision {expected_revision}", cand.revision)
-    new = tailor.apply_patch(cand, p).model_copy(update={"revision": cand.revision + 1})   # may raise tailor.Refused
-    save_candidate(conn, new)
-    conn.execute("UPDATE match_records SET stale=1 WHERE candidate_id=? AND candidate_revision<?", (cand.id, new.revision))
-    prune_records(conn, cand.id, new.revision)
-    p = p.model_copy(update={"decision": "accepted", "applied_revision": new.revision})
-    _save_patch(conn, p)
-    conn.commit()
-    return p, new

@@ -1,16 +1,21 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { getSkillDisplay } from "./api/client";
+import { setDisplayNames } from "./lib/display";
 import Discover from "./pages/Discover";
 import Gaps from "./pages/Gaps";
 import Profile from "./pages/Profile";
-import Tailor from "./pages/Tailor";
-
-const TABS = [["discover", "Discover"], ["gaps", "Skill gaps"], ["tailor", "Tailor resume"], ["profile", "Profile"]] as const;
-type Tab = (typeof TABS)[number][0];
+import { resolveTab, TABS, type Tab } from "./lib/nav";
 
 export default function App() {
-  const [tab, setTab] = useState<Tab>("discover");
+  const [tab, setTab] = useState<Tab>(() => {
+    const r = resolveTab(window.location.pathname, window.location.hash);
+    if (r.redirected) window.history.replaceState(null, "", "/");        // the old Tailor address now lands on Discover
+    return r.tab;
+  });
   const [cand, setCand] = useState("");
   const [refreshKey, setRefreshKey] = useState(0);      // bumped when the profile changes on another screen
+  const [, setNamesReady] = useState(false);
+  useEffect(() => { getSkillDisplay().then((m) => { setDisplayNames(m); setNamesReady(true); }).catch(() => undefined); }, []);   // proper casing from the alias data
   const changed = () => setRefreshKey((k) => k + 1);
   return (
     <div className="min-h-screen">
@@ -30,7 +35,6 @@ export default function App() {
         {/* Discover stays mounted so its chips and results survive a visit to another tab */}
         <div hidden={tab !== "discover"}><Discover cand={cand} setCand={setCand} refreshKey={refreshKey} onEditPrefs={() => setTab("profile")} active={tab === "discover"} /></div>
         {tab === "gaps" && <Gaps cand={cand} setCand={setCand} refreshKey={refreshKey} />}
-        {tab === "tailor" && <Tailor cand={cand} setCand={setCand} onChanged={changed} />}
         {tab === "profile" && <Profile cand={cand} setCand={setCand} onChanged={changed} />}
       </main>
     </div>

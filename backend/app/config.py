@@ -7,6 +7,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = REPO_ROOT / "data"
 FIXTURES_DIR = DATA_DIR / "fixtures"
+EXPORTS_DIR = Path(os.environ.get("MATCHLAB_EXPORTS_DIR", DATA_DIR / "private" / "exports"))      # git-ignored; exported resumes contain personal details
 COMPANY_ATTRS_PATH = FIXTURES_DIR / "company_attributes.json"
 ROLE_CATEGORIES_PATH = DATA_DIR / "role_categories.json"
 LABELS_DIR = DATA_DIR / "labels"

@@ -6,8 +6,8 @@ Hard rules (every edit, whether rule-based, LLM-proposed or typed by the user, p
      another project, and skills the user confirmed missing are always refused.
   2. No new numbers (metrics, dates, years) and no new words other than a few filler words, skills that passed
      rule 1, and canonical names of skills the bullet already names (alias -> canonical rewording).
-  3. Reordering and rewording of existing facts is allowed. Nothing is ever applied automatically; the original
-     resume PDF and the stored candidate are never edited in place (accepting creates a new profile revision).
+  3. Reordering and rewording of existing facts is allowed. Nothing is applied to the profile: the resume draft
+     (`services/draft.py`) is stored apart from it, and the original resume PDF is never edited.
 Without an LLM the generator is purely rule-based (add evidenced skill, alias -> canonical term, reorder bullets).
 """
 from __future__ import annotations
@@ -26,12 +26,6 @@ FILLER = frozenset({"using", "and", "with", "in", "the", "a", "an", "of", "for",
 _WORD = re.compile(r"[a-z][a-z0-9+#]*(?:[.\-'][a-z0-9+#]+)*|\d+(?:[.,]\d+)*%?", re.I)
 _NUM = re.compile(r"\d+(?:[.,]\d+)*%?")
 MAX_SUGGESTIONS = 12
-
-
-class Refused(Exception):
-    def __init__(self, reason: str, detail: str = ""):
-        super().__init__(f"{reason}: {detail}" if detail else reason)
-        self.reason, self.detail = reason, detail
 
 
 @dataclass
@@ -156,13 +150,8 @@ def _joined(skills: list[str]) -> str:
 
 
 def _surface(skill: str, parent: str, ev: list[Evidence], vocab: Vocab) -> str:
-    """The skill as the resume itself writes it (e.g. 'PyTorch'), taken from same-entry evidence; else canonical."""
-    for e in ev:
-        if e.parent_id == parent and skill in e.skill_tags and e.section in STRONG_SECTIONS:
-            for m in vocab.find(e.text):
-                if m.targets == (skill,):
-                    return e.text[m.start:m.end]
-    return skill
+    """The skill in its proper casing (PyTorch), from the alias data."""
+    return vocab.display(skill)
 
 
 def _alias_rewrite(text: str, wanted: set[str], vocab: Vocab) -> str:
@@ -171,7 +160,7 @@ def _alias_rewrite(text: str, wanted: set[str], vocab: Vocab) -> str:
         c = m.targets[0]
         surface = text[m.start:m.end]
         if len(m.targets) == 1 and c in wanted and surface.lower() != c and c not in vocab.data.get("case_sensitive", {}):
-            out += [text[last:m.start], c]
+            out += [text[last:m.start], vocab.display(c)]
             last = m.end
     return "".join(out) + text[last:] if out else text
 
@@ -249,60 +238,3 @@ def suggest(cand: Candidate, job: Job, provider: Optional[LLMProvider] = None, m
                (3, 0, entry.id, ""), original_order=[b.id for b in entry.bullets], proposed_order=order)
     out.sort(key=lambda t: t[0])
     return [p for _, p in out[:max_n]]
-
-
-# ---------------------------------------------------------------- manual / stored patches
-def make_manual_patch(cand: Candidate, job: Optional[Job], bullet_id: str, proposed: str) -> ResumePatch:
-    """A user-typed edit. Refused (raises) unless it passes the same validator."""
-    v = validate_edit(cand, bullet_id, proposed)
-    if not v.ok:
-        raise Refused(v.reason, v.detail)
-    entry, i = find_bullet(cand, bullet_id)  # type: ignore[misc]
-    b = entry.bullets[i]
-    key = job.id if job else "manual"
-    pid = hashlib.sha1(f"{cand.id}|{cand.revision}|{key}|manual|{bullet_id}|{proposed}".encode()).hexdigest()[:16]
-    return ResumePatch(id=pid, resume_id=cand.resume_id or f"profile:{cand.id}", original_bullet_id=bullet_id,
-                       original_text=b.text, proposed_text=proposed.strip(), supporting_evidence_ids=[e.id for e in v.evidence],
-                       validation_state="valid", kind="manual", candidate_id=cand.id, candidate_revision=cand.revision,
-                       job_id=job.id if job else None, entry_id=entry.id, added_skills=v.added_skills,
-                       evidence=[{"id": e.id, "section": e.section, "parent_id": e.parent_id, "text": e.text} for e in v.evidence],
-                       rationale="Typed by you; passed the same evidence checks as a suggestion.")
-
-
-def applies(cand: Candidate, p: ResumePatch) -> Optional[str]:
-    """None if the patch still applies to this profile revision, else the reason it does not."""
-    if p.kind == "reorder":
-        e = next((x for x in cand.projects + cand.experience if x.id == p.entry_id), None)
-        if e is None or [b.id for b in e.bullets] != p.original_order:
-            return "stale_original"
-        return None if validate_reorder(cand, p.entry_id or "", p.proposed_order).ok else "reorder_changes_content"
-    found = find_bullet(cand, p.original_bullet_id)
-    if found is None or found[0].bullets[found[1]].text != p.original_text:
-        return "stale_original"
-    return None
-
-
-def apply_patch(cand: Candidate, p: ResumePatch) -> Candidate:
-    """Returns a modified COPY (revision is bumped by the caller). Re-validates against the current profile."""
-    if p.validation_state != "valid":
-        raise Refused("not_valid", p.validation_state)
-    why = applies(cand, p)
-    if why:
-        raise Refused(why, "the bullet changed since this suggestion was made")
-    data = cand.model_dump()
-    if p.kind == "reorder":
-        for sec in ("projects", "experience"):
-            for e in data[sec]:
-                if e["id"] == p.entry_id:
-                    by = {b["id"]: b for b in e["bullets"]}
-                    e["bullets"] = [by[i] for i in p.proposed_order]
-    else:
-        v = validate_edit(cand, p.original_bullet_id, p.proposed_text)       # never trust a stored 'valid'
-        if not v.ok:
-            raise Refused(v.reason, v.detail)
-        for sec in ("projects", "experience"):
-            for e in data[sec]:
-                for b in e["bullets"]:
-                    if b["id"] == p.original_bullet_id:
-                        b["text"] = p.proposed_text
-    return Candidate.model_validate(data)

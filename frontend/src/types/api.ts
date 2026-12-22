@@ -20,7 +20,7 @@ export interface RequirementMatch {
   group_members: string[]; matched_via: string | null; explanation: string; still_supported_by: string[]
 }
 export interface MatchRecord {
-  id: string; component_scores: Record<string, number | null>; fit: number | null; rrf_norm: number | null; score: number | null; fit_label: string
+  id: string; candidate_id: string; component_scores: Record<string, number | null>; fit: number | null; rrf_norm: number | null; score: number | null; fit_label: string
   limited_requirement_info: boolean; unknown_coverage: number | null; eligibility_state: string
   requirement_matches: RequirementMatch[]; matcher_version: string
 }
@@ -72,15 +72,6 @@ export interface Gaps {
   missing_confirmed: GapItem[]; unknown: GapItem[]; partial: GapItem[]
 }
 export interface PatchEvidence { id: string; section: string; parent_id: string | null; text: string }
-export interface Patch {
-  id: string; kind: "add_skill" | "alias_term" | "reorder" | "llm_rewrite" | "manual"; job_id: string | null
-  original_bullet_id: string; original_text: string; proposed_text: string; entry_id: string | null
-  added_skills: string[]; evidence: PatchEvidence[]; rationale: string; decision: "undecided" | "accepted" | "rejected"
-  validation_state: string; applies_now: boolean; original_order: string[]; proposed_order: string[]; applied_revision: number | null
-  candidate_revision: number | null
-}
-export interface TailorResponse { candidate_revision: number; job_id: string; patches: Patch[] }
-export interface DecisionResponse { patch: Patch; profile: Profile | null; refresh_ms: number | null; search: SearchResponse | null; gaps: Gaps | null }
 
 export interface UploadResult { resume_id: string; sha256: string; candidate_id: string; unparsed: string[]; dropped_contact_lines: number; note: string }
 export interface ResumeCheck { resume_id: string; found: boolean; recorded_sha256: string; recomputed_sha256: string; unchanged: boolean }
@@ -96,3 +87,11 @@ export interface PrefOptions {
   categories: { id: string; label: string; roles: string[] }[]; job_types: Opt[]; workplaces: Opt[]
   company: Record<"size" | "funding" | "business_model" | "customers", Opt[]>; company_attributes_available: boolean
 }
+
+export interface DBullet { id: string; text: string; source_id: string | null }
+export interface DItem { id: string; heading: string; sub: string; entry_id: string | null; bullets: DBullet[] }
+export interface DSection { id: string; kind: "skills" | "education" | "experience" | "projects" | "certifications" | "custom"; title: string; items: DItem[] }
+export interface DHeader { name: string; email: string; phone: string; links: string[] }
+export interface ResumeDraft { candidate_id: string; job_id: string; candidate_revision: number; header: DHeader; sections: DSection[] }
+export interface DraftView { draft: ResumeDraft; base: ResumeDraft; saved_at: string | null; outdated: boolean }
+export interface DraftRefusal { section_id: string; item_id: string | null; bullet_id: string | null; field: string; reason: string; message: string }

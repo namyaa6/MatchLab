@@ -93,6 +93,13 @@ class Vocab:
         self.regions = data["regions"]
         self.regions_with_india = set(data["regions_including_india"])
 
+    def display(self, skill: str) -> str:
+        """Proper casing for people to read (PyTorch, not pytorch). Stored values stay lowercase."""
+        return self.data.get("display", {}).get(skill, skill)
+
+    def display_all(self) -> dict[str, str]:
+        return dict(self.data.get("display", {}))
+
     def find(self, text: str) -> list[Match]:
         cands = [Match(m.start(), m.end(), t) for p, t in self.entries for m in p.finditer(text)]
         cands.sort(key=lambda m: (-(m.end - m.start), m.start))

@@ -28,7 +28,8 @@ def _free_port() -> int:
 @pytest.fixture(scope="module")
 def api(tmp_path_factory):
     port = _free_port()
-    env = {**os.environ, "MATCHLAB_DB": str(tmp_path_factory.mktemp("e2e") / "e2e.db"), "MATCHLAB_EMBEDDER": "fallback"}
+    env = {**os.environ, "MATCHLAB_DB": str(tmp_path_factory.mktemp("e2e") / "e2e.db"), "MATCHLAB_EMBEDDER": "fallback",
+           "MATCHLAB_EXPORTS_DIR": str(tmp_path_factory.mktemp("exports"))}
     env.pop("GEMINI_API_KEY", None)
     proc = subprocess.Popen([sys.executable, "-W", "ignore", "-m", "uvicorn", "app.main:app", "--port", str(port), "--log-level", "warning"],
                             cwd=BACKEND, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
@@ -66,7 +67,7 @@ def test_frontend_api_paths_all_exist_on_the_server(api):
     calls = set()
     for m in re.finditer(r"fetch\(`\$\{BASE\}(/[^`?]*)", src):
         calls.add(("GET", m.group(1)))
-    for m in re.finditer(r'post\(\s*[`"](/[^`"]*)[`"]\s*,\s*"(\w+)"', src):
+    for m in re.finditer(r'post\(\s*[`"](/[^`"?]*)[^`"]*[`"]\s*,\s*"(\w+)"', src):
         calls.add((m.group(2), m.group(1)))
     assert len(calls) >= 10
     routes = [(re.compile("^" + re.sub(r"\{[^}]+\}", "[^/]+", r.path) + "$"), r.methods) for r in app.routes if hasattr(r, "methods")]
@@ -139,6 +140,29 @@ def test_full_user_journey_against_the_real_app(api):
     assert api.put("/profiles/redacted_real/preferences", json={"job_types": ["part_time"]}).status_code == 422
     ok(api.put("/profiles/redacted_real/preferences", json={}))                                   # clear again: later steps see no preferences
 
+    # --- skill casing and the full-resume draft (Build tailored resume): build, edit, save, export both formats
+    disp = ok(api.get("/skills/display"))
+    assert disp["pytorch"] == "PyTorch" and disp["fastapi"] == "FastAPI" and disp["node.js"] == "Node.js"
+    rev0 = ok(api.get("/profiles/redacted_real"))["revision"]
+    built = ok(api.post("/profiles/redacted_real/resume-draft/build", json={"job_id": "j44"}))
+    assert [s["kind"] for s in built["draft"]["sections"]] == ["skills", "education", "experience", "projects", "certifications"]
+    assert api.get("/profiles/redacted_real/resume-draft", params={"job_id": "j44"}).status_code == 404
+    dr = built["draft"]
+    dr["header"] = {"name": "Sample Person", "email": "sample@example.invalid", "phone": "", "links": []}
+    proj = next(s for s in dr["sections"] if s["kind"] == "projects")
+    proj["items"][0]["bullets"].append({"id": "mine", "text": "Wrote the project documentation.", "source_id": None})
+    bad = api.put("/profiles/redacted_real/resume-draft", json={"job_id": "j44", "draft": {**dr, "sections": [
+        {**sec, "items": [{**it, "bullets": [*it["bullets"], {"id": "x", "text": "Built the UI with React.", "source_id": None}]} for it in sec["items"][:1]] + sec["items"][1:]}
+        if sec["kind"] == "projects" else sec for sec in dr["sections"]]}, "base": built["base"]})
+    assert bad.status_code == 422 and bad.json()["detail"]["refusals"][0]["message"]
+    sv = ok(api.put("/profiles/redacted_real/resume-draft", json={"job_id": "j44", "draft": dr, "base": built["base"]}))
+    assert sv["saved_at"] and ok(api.get("/profiles/redacted_real/resume-draft", params={"job_id": "j44"}))["draft"] == dr
+    assert ok(api.get("/profiles/redacted_real"))["revision"] == rev0
+    pdf = api.post("/profiles/redacted_real/resume-draft/export", params={"job_id": "j44", "format": "pdf"})
+    assert pdf.status_code == 200 and pdf.content[:5] == b"%PDF-" and "X-Export-Name" in pdf.headers
+    dx = api.post("/profiles/redacted_real/resume-draft/export", params={"job_id": "j44", "format": "docx"})
+    assert dx.status_code == 200 and dx.content[:2] == b"PK"
+
     # --- jobs and freshness
     jobs = ok(api.get("/jobs"))
     assert len(jobs) >= 50 and {"apply_url", "official_link_status", "check_stale"} <= set(jobs[0])
@@ -167,24 +191,7 @@ def test_full_user_journey_against_the_real_app(api):
     notes = [mm["still_supported_by"] for h in s3["results"] + s3["needs_verification"] for mm in h["record"]["requirement_matches"] if mm["requirement_id"] == "pytorch"]
     assert notes and all(n == ["MaskWall - Privacy-First LLM Firewall"] for n in notes)
 
-    # --- tailoring: suggest, refuse a trick, accept one, reject one
-    t = ok(api.post("/profiles/redacted_real/tailor", json={"job_id": "j44"}))
-    patches = t["patches"]
-    assert len(patches) >= 2 and all(p["evidence"] and p["applies_now"] for p in patches)
-    assert ok(api.get("/profiles/redacted_real/patches", params={"job_id": "j44"})) and len(ok(api.get("/profiles/redacted_real/patches"))) >= 2
-    bad = api.post("/profiles/redacted_real/patches", json={"bullet_id": "p1b1", "proposed_text": "Built it, using Java.", "job_id": "j44"})
-    assert bad.status_code == 422 and bad.json()["detail"]["reason"]
-    texts = [p for p in patches if p["kind"] != "reorder"]
-    acc, rej = texts[0], next(p for p in patches if p["id"] != texts[0]["id"])
-    rev_before = ok(api.get("/profiles/redacted_real"))["revision"]
-    d = ok(api.post(f"/patches/{acc['id']}/decision", json={"decision": "accept", "expected_revision": rev_before}))
-    assert d["profile"]["revision"] == rev_before + 1 and d["patch"]["decision"] == "accepted"
-    assert d["search"]["candidate_revision"] == rev_before + 1 and d["gaps"]["candidate_revision"] == rev_before + 1
-    r = ok(api.post(f"/patches/{rej['id']}/decision", json={"decision": "reject"}))
-    assert r["patch"]["decision"] == "rejected" and r["profile"] is None
-    assert api.post(f"/patches/{acc['id']}/decision", json={"decision": "accept"}).status_code == 422
-
-    # --- resume upload: original kept byte-for-byte; a tailoring edit on it never changes the file
+    # --- resume upload: original kept byte-for-byte; building and exporting a tailored resume never changes the file
     up = ok(api.post("/profiles/upload", content=PDF, headers={"content-type": "application/pdf"}))
     cid, rid = up["candidate_id"], up["resume_id"]
     assert ok(api.get(f"/profiles/{cid}"))["skills"]

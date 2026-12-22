@@ -104,9 +104,9 @@ export default function PreferencesPanel({ cand }: { cand: string }) {
                 <input type="number" min={0} step={1000} aria-label="Minimum stipend per month, number" className="w-32" value={p.min_stipend_inr_month ?? ""}
                   onChange={(e) => set({ min_stipend_inr_month: e.target.value === "" ? null : Math.max(0, Number(e.target.value)) || null })} />
               </span></label>
-            <p className="muted text-sm" aria-live="polite">{yearlyText(p.min_stipend_inr_month)} <span className="text-xs">(shown for reference only)</span></p>
+            <p className="muted text-sm" aria-live="polite">{p.min_stipend_inr_month ? `That is ${yearlyText(p.min_stipend_inr_month)}.` : "No minimum set."} <span className="text-xs">The yearly number is only there to help you read it; roles are filtered on the monthly amount.</span></p>
             <label className="flex items-center gap-2"><input type="checkbox" checked={p.paid_only} onChange={(e) => set({ paid_only: e.target.checked })} />Paid roles only</label>
-            <p className="muted text-xs">Amounts are in INR per month. Roles paid in another currency or period go to “Needs a check”. MatchLab never converts.</p>
+            <p className="muted text-xs">On Discover this becomes a “From your profile” filter that rules out roles paying less than this per month. Roles paid in another currency or period go to “Needs a check”. MatchLab never converts.</p>
           </div>
 
           <div className="space-y-4">

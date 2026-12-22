@@ -113,9 +113,10 @@ class EvidenceIndex:
 # ---------------------------------------------------------------- requirement matching
 def match_skill(skill: str, idx: EvidenceIndex, missing: set[str], category: str, vocab: Vocab) -> RequirementMatch:
     rid = skill
+    nm = vocab.display(skill)
     if skill in missing:
         return RequirementMatch(requirement_id=rid, category=category, state=RS.missing,
-                                explanation=f"{skill}: you confirmed you do not have this skill.")
+                                explanation=f"{nm}: you confirmed you do not have this skill.")
     ev = idx.direct(skill)
     if ev:
         ev = ev[:3]
@@ -128,17 +129,17 @@ def match_skill(skill: str, idx: EvidenceIndex, missing: set[str], category: str
                  if idx.unaccepted_listing(skill) else [])
         return RequirementMatch(requirement_id=rid, category=category, state=RS.supported, still_supported_by=still,
                                 evidence_ids=[e.id for e in ev], snippets=[e.text for e in ev],
-                                explanation=f"{skill}: supported, {how}.")
+                                explanation=f"{nm}: supported, {how}.")
     for rel in load_related()[1].get(skill, []):
         ev = idx.direct(rel)[:2]
         if ev:
             return RequirementMatch(requirement_id=rid, category=category, state=RS.partial,
                                     evidence_ids=[e.id for e in ev], snippets=[e.text for e in ev], matched_via=rel,
-                                    explanation=f"{skill}: partial, related skill '{rel}' is evidenced "
-                                                f"(related_skills.json); '{skill}' itself is not.")
+                                    explanation=f"{nm}: partial, related skill '{vocab.display(rel)}' is evidenced "
+                                                f"(related_skills.json); '{nm}' itself is not.")
     note = " It appears in your Skills list but you have not accepted it." if idx.unaccepted_listing(skill) else ""
     return RequirementMatch(requirement_id=rid, category=category, state=RS.unknown,
-                            explanation=f"{skill}: unknown, no evidence in your profile.{note}")
+                            explanation=f"{nm}: unknown, no evidence in your profile.{note}")
 
 
 def match_group(g: SkillGroup, idx: EvidenceIndex, missing: set[str], vocab: Vocab) -> RequirementMatch:
@@ -151,8 +152,8 @@ def match_group(g: SkillGroup, idx: EvidenceIndex, missing: set[str], vocab: Voc
         state, via = RS.unknown, None
     else:
         state, via = best.state, best.requirement_id
-    label = f"Any one of {', '.join(g.skills)}"
-    expl = (f"{label}: {state.value}" + (f" via {via}." if via else ".")
+    label = f"Any one of {', '.join(vocab.display(x) for x in g.skills)}"
+    expl = (f"{label}: {state.value}" + (f" via {vocab.display(via)}." if via else ".")
             + (" All members are confirmed missing." if state == RS.missing else ""))
     return RequirementMatch(requirement_id=rid, category="required", state=state,
                             evidence_ids=best.evidence_ids if via else [], snippets=best.snippets if via else [],

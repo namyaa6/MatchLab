@@ -4,6 +4,7 @@ import { ResponseGuard } from "../api/guard";
 import IntentChips from "../components/IntentChips";
 import JobCard from "../components/JobCard";
 import JobDetail from "../components/JobDetail";
+import ResumeBuilder from "./ResumeBuilder";
 import { Btn, Empty, ErrorBox, Heading, Loading, Notice, Section } from "../components/ui";
 import { chipLabel, confirmAll, countSuggested } from "../lib/chips";
 import { appliedChips, chipSig, syncProfileChips } from "../lib/syncChips";
@@ -30,6 +31,7 @@ export default function Discover({ cand, setCand, refreshKey, onEditPrefs, activ
   const [reading, setReading] = useState(false);
   const [revision, setRevision] = useState<number | undefined>(undefined);
   const [open, setOpen] = useState<string | null>(null);
+  const [building, setBuilding] = useState<{ jobId: string; title: string; candId: string } | null>(null);
   const guard = useRef(new ResponseGuard());
   const dismissed = useRef<string[]>([]);       // profile chips the user removed (until the saved value changes)
   const understoodRef = useRef<HTMLHeadingElement>(null);
@@ -109,7 +111,8 @@ export default function Discover({ cand, setCand, refreshKey, onEditPrefs, activ
   }
 
   const suggested = hard ? countSuggested(hard) : 0;
-  if (open) return <JobDetail matchId={open} onBack={() => setOpen(null)} />;
+  if (building) return <ResumeBuilder cand={building.candId} jobId={building.jobId} jobTitle={building.title} onBack={() => setBuilding(null)} />;
+  if (open) return <JobDetail matchId={open} onBack={() => setOpen(null)} onBuild={(jobId, title, candId) => setBuilding({ jobId, title, candId })} />;
 
   return (
     <div className="space-y-8">

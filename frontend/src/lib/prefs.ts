@@ -12,7 +12,7 @@ export function addUnique(list: string[], raw: string): string[] {
   return !v || list.some((x) => x.toLowerCase() === v.toLowerCase()) ? list : [...list, v];
 }
 
-/** Display only: INR per month -> per year. Never sent to the server. */
+/** Display only: INR per month -> per year. Never sent to the server; the filter uses the monthly amount. */
 export const yearlyText = (perMonth: number | null): string =>
   perMonth ? `about ₹${(perMonth * 12).toLocaleString("en-IN")} a year` : "no minimum";
 

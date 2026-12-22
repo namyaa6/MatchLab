@@ -33,7 +33,7 @@ function Breakdown({ m }: { m: MatchDetail }) {
   );
 }
 
-export default function JobDetail({ matchId, onBack }: { matchId: string; onBack: () => void }) {
+export default function JobDetail({ matchId, onBack, onBuild }: { matchId: string; onBack: () => void; onBuild?: (jobId: string, title: string, candId: string) => void }) {
   const [m, setM] = useState<MatchDetail | null>(null);
   const [err, setErr] = useState<unknown>(null);
   const load = () => { setM(null); setErr(null); getMatch(matchId).then(setM).catch(setErr); };
@@ -51,6 +51,8 @@ export default function JobDetail({ matchId, onBack }: { matchId: string; onBack
             <h2 className="text-3xl leading-tight">{m.job.title}</h2>
             <p className="muted text-sm">{placeText(m.job)} · {payText(m.job)} · {m.job.type.replace("_", "-")}</p>
           </header>
+          {onBuild && <div className="flex flex-wrap items-center gap-3"><Btn onClick={() => onBuild(m.job!.id, m.job!.title, m.record.candidate_id)}>Build tailored resume</Btn>
+            <span className="muted text-sm">A full draft resume for this role, built from your profile. You can edit it and export it as PDF or Word.</span></div>}
           {m.stale && <Notice>This was worked out for an earlier version of your profile. Search again to refresh it.</Notice>}
 
           <Section title="Fit">

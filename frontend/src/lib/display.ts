@@ -13,6 +13,11 @@ const NAMES: Record<string, string> = {
   "github actions": "GitHub Actions", "tesseract ocr": "Tesseract OCR", "reciprocal rank fusion": "Reciprocal rank fusion",
 };
 
+/** The server's alias data is the source of truth for casing; this merges it over the built-in fallback list. */
+export function setDisplayNames(map: Record<string, string>): void {
+  for (const [k, v] of Object.entries(map)) NAMES[k.toLowerCase()] = v;
+}
+
 export function displayName(skill: string): string {
   return NAMES[skill.trim().toLowerCase()] ?? skill;
 }
