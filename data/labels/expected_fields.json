@@ -25,6 +25,7 @@
     ],
     "eligible_grad_years": [],
     "required_degree_levels": [],
+    "required_skill_groups": [],
     "start_window": null,
     "duration_months": null,
     "verification_status": "verified_active",
@@ -49,7 +50,6 @@
       "data structures",
       "algorithms",
       "api",
-      "llm",
       "embeddings",
       "vector databases",
       "rag",
@@ -68,12 +68,22 @@
     ],
     "other_requirements": [
       "B.Tech/B.E. in CS or AI",
-      "backend concepts",
-      "projects with chatbots or agents"
+      "backend concepts"
     ],
     "eligible_grad_years": [],
     "required_degree_levels": [
       "bachelor"
+    ],
+    "required_skill_groups": [
+      {
+        "kind": "any_of",
+        "skills": [
+          "llm",
+          "chatbots",
+          "agents"
+        ],
+        "min_required": 1
+      }
     ],
     "start_window": null,
     "duration_months": null,
@@ -94,19 +104,12 @@
     "pay_max": null,
     "currency": null,
     "period": null,
-    "required_skills": [
-      "java",
-      "c",
-      "c++",
-      "scala",
-      "python"
-    ],
+    "required_skills": [],
     "preferred_skills": [],
     "other_requirements": [
       "CGPA 8 and above",
       "circuital branches only",
-      "preferably CS",
-      "any one of the listed languages"
+      "preferably CS"
     ],
     "eligible_grad_years": [
       2027
@@ -114,6 +117,19 @@
     "required_degree_levels": [
       "bachelor",
       "master"
+    ],
+    "required_skill_groups": [
+      {
+        "kind": "any_of",
+        "skills": [
+          "java",
+          "c",
+          "c++",
+          "scala",
+          "python"
+        ],
+        "min_required": 1
+      }
     ],
     "start_window": "2027-01",
     "duration_months": 5,
@@ -143,6 +159,7 @@
     "required_degree_levels": [
       "mba"
     ],
+    "required_skill_groups": [],
     "start_window": null,
     "duration_months": null,
     "verification_status": "verified_active",
@@ -169,10 +186,6 @@
       "metasploit",
       "nmap",
       "postman",
-      "python",
-      "go",
-      "java",
-      "javascript",
       "scripting"
     ],
     "preferred_skills": [
@@ -182,12 +195,23 @@
     "other_requirements": [
       "CTFs or bug bounties",
       "communication",
-      "any one of the listed languages",
       "bug bounty hall of fame preferred",
       "open source security work preferred"
     ],
     "eligible_grad_years": [],
     "required_degree_levels": [],
+    "required_skill_groups": [
+      {
+        "kind": "any_of",
+        "skills": [
+          "python",
+          "go",
+          "java",
+          "javascript"
+        ],
+        "min_required": 1
+      }
+    ],
     "start_window": null,
     "duration_months": null,
     "verification_status": "verified_active",
@@ -210,11 +234,6 @@
     "required_skills": [
       "python",
       "llm",
-      "prompting",
-      "fine-tuning",
-      "retrieval",
-      "agents",
-      "evaluation",
       "testing",
       "debugging"
     ],
@@ -223,11 +242,23 @@
       "AI/ML project depth with LLMs and rigorous evaluation",
       "one end-to-end project",
       "systems thinking",
-      "full-time onsite",
-      "any one of prompting, fine-tuning, retrieval, agents or evaluation"
+      "full-time onsite"
     ],
     "eligible_grad_years": [],
     "required_degree_levels": [],
+    "required_skill_groups": [
+      {
+        "kind": "any_of",
+        "skills": [
+          "prompting",
+          "fine-tuning",
+          "retrieval",
+          "agents",
+          "evaluation"
+        ],
+        "min_required": 1
+      }
+    ],
     "start_window": null,
     "duration_months": null,
     "verification_status": "verified_active",
@@ -247,18 +278,21 @@
     "pay_max": null,
     "currency": null,
     "period": null,
-    "required_skills": [],
+    "required_skills": [
+      "debugging"
+    ],
     "preferred_skills": [],
     "other_requirements": [
       "CS or Engineering degree from a Tier 1 college",
       "programming fundamentals in any modern language",
       "at least one prior backend or AI internship",
       "interest in distributed systems and serverless",
-      "problem solving and debugging",
+      "problem solving",
       "open source or backend/AI projects preferred"
     ],
     "eligible_grad_years": [],
     "required_degree_levels": [],
+    "required_skill_groups": [],
     "start_window": null,
     "duration_months": null,
     "verification_status": "verified_active",
@@ -300,6 +334,7 @@
     ],
     "eligible_grad_years": [],
     "required_degree_levels": [],
+    "required_skill_groups": [],
     "start_window": null,
     "duration_months": null,
     "verification_status": "verified_active",
@@ -337,6 +372,7 @@
     "required_degree_levels": [
       "bachelor"
     ],
+    "required_skill_groups": [],
     "start_window": null,
     "duration_months": null,
     "verification_status": "verified_active",
@@ -369,6 +405,7 @@
     "other_requirements": [],
     "eligible_grad_years": [],
     "required_degree_levels": [],
+    "required_skill_groups": [],
     "start_window": null,
     "duration_months": null,
     "verification_status": "verified_active",
@@ -392,8 +429,6 @@
     "period": null,
     "required_skills": [
       "sql",
-      "python",
-      "r",
       "statistics",
       "experimentation",
       "a/b testing"
@@ -405,13 +440,22 @@
     ],
     "other_requirements": [
       "MS or PhD degree",
-      "any one of python or r",
       "analytics or internship experience preferred"
     ],
     "eligible_grad_years": [],
     "required_degree_levels": [
       "master",
       "phd"
+    ],
+    "required_skill_groups": [
+      {
+        "kind": "any_of",
+        "skills": [
+          "python",
+          "r"
+        ],
+        "min_required": 1
+      }
     ],
     "start_window": null,
     "duration_months": null,
@@ -453,6 +497,7 @@
       "bachelor",
       "master"
     ],
+    "required_skill_groups": [],
     "start_window": null,
     "duration_months": null,
     "verification_status": "verified_active",
@@ -494,6 +539,7 @@
     ],
     "eligible_grad_years": [],
     "required_degree_levels": [],
+    "required_skill_groups": [],
     "start_window": null,
     "duration_months": null,
     "verification_status": "verified_active",
@@ -520,6 +566,7 @@
     ],
     "eligible_grad_years": [],
     "required_degree_levels": [],
+    "required_skill_groups": [],
     "start_window": "2027-06",
     "duration_months": null,
     "verification_status": "verified_active",
@@ -546,6 +593,7 @@
     ],
     "eligible_grad_years": [],
     "required_degree_levels": [],
+    "required_skill_groups": [],
     "start_window": "2027-06",
     "duration_months": null,
     "verification_status": "verified_active",
@@ -567,8 +615,6 @@
     "period": null,
     "required_skills": [
       "python",
-      "c++",
-      "java",
       "llm fine-tuning",
       "nlp",
       "deep learning"
@@ -578,13 +624,22 @@
       "google cloud"
     ],
     "other_requirements": [
-      "master's or PhD students",
-      "any one of c++ or java"
+      "master's or PhD students"
     ],
     "eligible_grad_years": [],
     "required_degree_levels": [
       "master",
       "phd"
+    ],
+    "required_skill_groups": [
+      {
+        "kind": "any_of",
+        "skills": [
+          "c++",
+          "java"
+        ],
+        "min_required": 1
+      }
     ],
     "start_window": null,
     "duration_months": null,
@@ -610,6 +665,7 @@
     "other_requirements": [],
     "eligible_grad_years": [],
     "required_degree_levels": [],
+    "required_skill_groups": [],
     "start_window": null,
     "duration_months": null,
     "verification_status": "verified_closed",
@@ -637,6 +693,7 @@
       2029
     ],
     "required_degree_levels": [],
+    "required_skill_groups": [],
     "start_window": null,
     "duration_months": null,
     "verification_status": "verified_closed",
@@ -661,6 +718,7 @@
     "other_requirements": [],
     "eligible_grad_years": [],
     "required_degree_levels": [],
+    "required_skill_groups": [],
     "start_window": null,
     "duration_months": null,
     "verification_status": "verified_closed",
@@ -685,6 +743,7 @@
     "other_requirements": [],
     "eligible_grad_years": [],
     "required_degree_levels": [],
+    "required_skill_groups": [],
     "start_window": "2027-01",
     "duration_months": 6,
     "verification_status": "verified_closed",
@@ -709,6 +768,7 @@
     "other_requirements": [],
     "eligible_grad_years": [],
     "required_degree_levels": [],
+    "required_skill_groups": [],
     "start_window": null,
     "duration_months": null,
     "verification_status": "verified_closed",
@@ -733,6 +793,7 @@
     "other_requirements": [],
     "eligible_grad_years": [],
     "required_degree_levels": [],
+    "required_skill_groups": [],
     "start_window": null,
     "duration_months": 6,
     "verification_status": "expired",
@@ -766,6 +827,7 @@
       2027
     ],
     "required_degree_levels": [],
+    "required_skill_groups": [],
     "start_window": "2027-01",
     "duration_months": 3,
     "verification_status": "verified_active",
@@ -793,6 +855,7 @@
     "other_requirements": [],
     "eligible_grad_years": [],
     "required_degree_levels": [],
+    "required_skill_groups": [],
     "start_window": null,
     "duration_months": null,
     "verification_status": "verified_active",
@@ -820,6 +883,7 @@
     "other_requirements": [],
     "eligible_grad_years": [],
     "required_degree_levels": [],
+    "required_skill_groups": [],
     "start_window": null,
     "duration_months": null,
     "verification_status": "unknown",
@@ -849,6 +913,7 @@
       2026
     ],
     "required_degree_levels": [],
+    "required_skill_groups": [],
     "start_window": null,
     "duration_months": null,
     "verification_status": "unknown",
@@ -878,6 +943,7 @@
     "other_requirements": [],
     "eligible_grad_years": [],
     "required_degree_levels": [],
+    "required_skill_groups": [],
     "start_window": null,
     "duration_months": null,
     "verification_status": "unknown",
@@ -908,6 +974,7 @@
       2027
     ],
     "required_degree_levels": [],
+    "required_skill_groups": [],
     "start_window": null,
     "duration_months": null,
     "verification_status": "unknown",
@@ -935,6 +1002,7 @@
     "other_requirements": [],
     "eligible_grad_years": [],
     "required_degree_levels": [],
+    "required_skill_groups": [],
     "start_window": null,
     "duration_months": null,
     "verification_status": "unknown",
@@ -966,6 +1034,7 @@
     ],
     "eligible_grad_years": [],
     "required_degree_levels": [],
+    "required_skill_groups": [],
     "start_window": null,
     "duration_months": null,
     "verification_status": "unknown",
@@ -998,6 +1067,7 @@
       2027
     ],
     "required_degree_levels": [],
+    "required_skill_groups": [],
     "start_window": "2027-01",
     "duration_months": 3,
     "verification_status": "unknown",
@@ -1025,6 +1095,7 @@
     "other_requirements": [],
     "eligible_grad_years": [],
     "required_degree_levels": [],
+    "required_skill_groups": [],
     "start_window": null,
     "duration_months": null,
     "verification_status": "expired",
@@ -1052,6 +1123,7 @@
     "other_requirements": [],
     "eligible_grad_years": [],
     "required_degree_levels": [],
+    "required_skill_groups": [],
     "start_window": null,
     "duration_months": null,
     "verification_status": "verified_closed",
@@ -1079,6 +1151,7 @@
     "other_requirements": [],
     "eligible_grad_years": [],
     "required_degree_levels": [],
+    "required_skill_groups": [],
     "start_window": null,
     "duration_months": null,
     "verification_status": "check_error",
@@ -1106,6 +1179,7 @@
     "other_requirements": [],
     "eligible_grad_years": [],
     "required_degree_levels": [],
+    "required_skill_groups": [],
     "start_window": null,
     "duration_months": null,
     "verification_status": "verified_active",
@@ -1133,6 +1207,7 @@
     "other_requirements": [],
     "eligible_grad_years": [],
     "required_degree_levels": [],
+    "required_skill_groups": [],
     "start_window": null,
     "duration_months": null,
     "verification_status": "verified_active",
@@ -1162,6 +1237,7 @@
       2025
     ],
     "required_degree_levels": [],
+    "required_skill_groups": [],
     "start_window": null,
     "duration_months": null,
     "verification_status": "unknown",
@@ -1187,6 +1263,7 @@
     "other_requirements": [],
     "eligible_grad_years": [],
     "required_degree_levels": [],
+    "required_skill_groups": [],
     "start_window": null,
     "duration_months": null,
     "verification_status": "unknown",
@@ -1215,6 +1292,7 @@
     "other_requirements": [],
     "eligible_grad_years": [],
     "required_degree_levels": [],
+    "required_skill_groups": [],
     "start_window": "2026-12",
     "duration_months": null,
     "verification_status": "unknown",
@@ -1244,6 +1322,7 @@
     ],
     "eligible_grad_years": [],
     "required_degree_levels": [],
+    "required_skill_groups": [],
     "start_window": null,
     "duration_months": 6,
     "verification_status": "unknown",
@@ -1251,5 +1330,409 @@
     "expires_at": null,
     "canonical_group": "j39",
     "official_url_confirmed": null
+  },
+  "j41": {
+    "required_skill_groups": [],
+    "type": "internship",
+    "location": null,
+    "work_mode": "remote",
+    "remote_region": "India",
+    "pay_status": "paid",
+    "pay_min": 22000,
+    "pay_max": 22000,
+    "currency": "INR",
+    "period": "month",
+    "required_skills": [
+      "python",
+      "machine learning",
+      "scikit-learn"
+    ],
+    "preferred_skills": [
+      "pandas"
+    ],
+    "other_requirements": [],
+    "eligible_grad_years": [],
+    "required_degree_levels": [],
+    "start_window": null,
+    "duration_months": null,
+    "verification_status": "unknown",
+    "published_at": null,
+    "expires_at": null,
+    "official_url_confirmed": null,
+    "canonical_group": "j41"
+  },
+  "j42": {
+    "required_skill_groups": [],
+    "type": "internship",
+    "location": null,
+    "work_mode": "remote",
+    "remote_region": "India",
+    "pay_status": "paid",
+    "pay_min": 30000,
+    "pay_max": 30000,
+    "currency": "INR",
+    "period": "month",
+    "required_skills": [
+      "python",
+      "pytorch",
+      "hugging face transformers",
+      "nlp"
+    ],
+    "preferred_skills": [],
+    "other_requirements": [],
+    "eligible_grad_years": [],
+    "required_degree_levels": [],
+    "start_window": null,
+    "duration_months": null,
+    "verification_status": "unknown",
+    "published_at": null,
+    "expires_at": null,
+    "official_url_confirmed": null,
+    "canonical_group": "j42"
+  },
+  "j43": {
+    "required_skill_groups": [],
+    "type": "internship",
+    "location": null,
+    "work_mode": "remote",
+    "remote_region": "India",
+    "pay_status": "paid",
+    "pay_min": 25000,
+    "pay_max": 25000,
+    "currency": "INR",
+    "period": "month",
+    "required_skills": [
+      "python",
+      "opencv",
+      "pytorch"
+    ],
+    "preferred_skills": [],
+    "other_requirements": [],
+    "eligible_grad_years": [],
+    "required_degree_levels": [],
+    "start_window": null,
+    "duration_months": null,
+    "verification_status": "unknown",
+    "published_at": null,
+    "expires_at": null,
+    "official_url_confirmed": null,
+    "canonical_group": "j43"
+  },
+  "j44": {
+    "required_skill_groups": [],
+    "type": "internship",
+    "location": null,
+    "work_mode": "remote",
+    "remote_region": "India",
+    "pay_status": "paid",
+    "pay_min": 28000,
+    "pay_max": 28000,
+    "currency": "INR",
+    "period": "month",
+    "required_skills": [
+      "python",
+      "fastapi",
+      "llm",
+      "rag"
+    ],
+    "preferred_skills": [],
+    "other_requirements": [],
+    "eligible_grad_years": [],
+    "required_degree_levels": [],
+    "start_window": "2027-01",
+    "duration_months": null,
+    "verification_status": "unknown",
+    "published_at": null,
+    "expires_at": null,
+    "official_url_confirmed": null,
+    "canonical_group": "j44"
+  },
+  "j45": {
+    "required_skill_groups": [],
+    "type": "internship",
+    "location": null,
+    "work_mode": "remote",
+    "remote_region": "India",
+    "pay_status": "paid",
+    "pay_min": 18000,
+    "pay_max": 18000,
+    "currency": "INR",
+    "period": "month",
+    "required_skills": [
+      "react",
+      "javascript",
+      "html",
+      "css"
+    ],
+    "preferred_skills": [],
+    "other_requirements": [],
+    "eligible_grad_years": [],
+    "required_degree_levels": [],
+    "start_window": null,
+    "duration_months": null,
+    "verification_status": "unknown",
+    "published_at": null,
+    "expires_at": null,
+    "official_url_confirmed": null,
+    "canonical_group": "j45"
+  },
+  "j46": {
+    "required_skill_groups": [],
+    "type": "internship",
+    "location": null,
+    "work_mode": "remote",
+    "remote_region": "India",
+    "pay_status": "paid",
+    "pay_min": 20000,
+    "pay_max": 20000,
+    "currency": "INR",
+    "period": "month",
+    "required_skills": [
+      "typescript",
+      "node.js",
+      "react",
+      "postgresql"
+    ],
+    "preferred_skills": [],
+    "other_requirements": [],
+    "eligible_grad_years": [],
+    "required_degree_levels": [],
+    "start_window": null,
+    "duration_months": null,
+    "verification_status": "unknown",
+    "published_at": null,
+    "expires_at": null,
+    "official_url_confirmed": null,
+    "canonical_group": "j46"
+  },
+  "j47": {
+    "required_skill_groups": [],
+    "type": "internship",
+    "location": null,
+    "work_mode": "remote",
+    "remote_region": "India",
+    "pay_status": "paid",
+    "pay_min": 16000,
+    "pay_max": 16000,
+    "currency": "INR",
+    "period": "month",
+    "required_skills": [
+      "typescript",
+      "express",
+      "mongodb"
+    ],
+    "preferred_skills": [],
+    "other_requirements": [],
+    "eligible_grad_years": [],
+    "required_degree_levels": [],
+    "start_window": null,
+    "duration_months": null,
+    "verification_status": "unknown",
+    "published_at": null,
+    "expires_at": null,
+    "official_url_confirmed": null,
+    "canonical_group": "j47"
+  },
+  "j48": {
+    "required_skill_groups": [],
+    "type": "internship",
+    "location": "Pune",
+    "work_mode": "onsite",
+    "remote_region": null,
+    "pay_status": "paid",
+    "pay_min": 20000,
+    "pay_max": 20000,
+    "currency": "INR",
+    "period": "month",
+    "required_skills": [
+      "java",
+      "spring boot",
+      "sql"
+    ],
+    "preferred_skills": [],
+    "other_requirements": [],
+    "eligible_grad_years": [],
+    "required_degree_levels": [],
+    "start_window": null,
+    "duration_months": null,
+    "verification_status": "unknown",
+    "published_at": null,
+    "expires_at": null,
+    "official_url_confirmed": null,
+    "canonical_group": "j48"
+  },
+  "j49": {
+    "required_skill_groups": [],
+    "type": "internship",
+    "location": null,
+    "work_mode": "remote",
+    "remote_region": "India",
+    "pay_status": "paid",
+    "pay_min": 25000,
+    "pay_max": 25000,
+    "currency": "INR",
+    "period": "month",
+    "required_skills": [
+      "python",
+      "django",
+      "rest api",
+      "git",
+      "sql"
+    ],
+    "preferred_skills": [],
+    "other_requirements": [],
+    "eligible_grad_years": [],
+    "required_degree_levels": [],
+    "start_window": "2027-06",
+    "duration_months": null,
+    "verification_status": "unknown",
+    "published_at": null,
+    "expires_at": null,
+    "official_url_confirmed": null,
+    "canonical_group": "j49"
+  },
+  "j50": {
+    "required_skill_groups": [],
+    "type": "internship",
+    "location": null,
+    "work_mode": "remote",
+    "remote_region": "India",
+    "pay_status": "paid",
+    "pay_min": 24000,
+    "pay_max": 24000,
+    "currency": "INR",
+    "period": "month",
+    "required_skills": [
+      "python",
+      "fastapi",
+      "postgresql",
+      "docker"
+    ],
+    "preferred_skills": [],
+    "other_requirements": [],
+    "eligible_grad_years": [],
+    "required_degree_levels": [],
+    "start_window": "2027-01",
+    "duration_months": null,
+    "verification_status": "unknown",
+    "published_at": null,
+    "expires_at": null,
+    "official_url_confirmed": null,
+    "canonical_group": "j50"
+  },
+  "j51": {
+    "required_skill_groups": [],
+    "type": "internship",
+    "location": "Bengaluru",
+    "work_mode": "onsite",
+    "remote_region": null,
+    "pay_status": "paid",
+    "pay_min": 26000,
+    "pay_max": 26000,
+    "currency": "INR",
+    "period": "month",
+    "required_skills": [
+      "python",
+      "sql",
+      "statistics",
+      "pandas",
+      "scikit-learn"
+    ],
+    "preferred_skills": [],
+    "other_requirements": [],
+    "eligible_grad_years": [],
+    "required_degree_levels": [],
+    "start_window": null,
+    "duration_months": null,
+    "verification_status": "unknown",
+    "published_at": null,
+    "expires_at": null,
+    "official_url_confirmed": null,
+    "canonical_group": "j51"
+  },
+  "j52": {
+    "required_skill_groups": [],
+    "type": "internship",
+    "location": null,
+    "work_mode": "remote",
+    "remote_region": "India",
+    "pay_status": "paid",
+    "pay_min": 12000,
+    "pay_max": 18000,
+    "currency": "INR",
+    "period": "month",
+    "required_skills": [
+      "python",
+      "machine learning"
+    ],
+    "preferred_skills": [],
+    "other_requirements": [],
+    "eligible_grad_years": [],
+    "required_degree_levels": [],
+    "start_window": null,
+    "duration_months": null,
+    "verification_status": "unknown",
+    "published_at": null,
+    "expires_at": null,
+    "official_url_confirmed": null,
+    "canonical_group": "j52"
+  },
+  "j53": {
+    "required_skill_groups": [],
+    "type": "internship",
+    "location": null,
+    "work_mode": "remote",
+    "remote_region": "India",
+    "pay_status": "unknown",
+    "pay_min": null,
+    "pay_max": null,
+    "currency": null,
+    "period": null,
+    "required_skills": [
+      "python",
+      "flask",
+      "sql"
+    ],
+    "preferred_skills": [],
+    "other_requirements": [],
+    "eligible_grad_years": [],
+    "required_degree_levels": [],
+    "start_window": null,
+    "duration_months": null,
+    "verification_status": "unknown",
+    "published_at": null,
+    "expires_at": null,
+    "official_url_confirmed": null,
+    "canonical_group": "j53"
+  },
+  "j54": {
+    "required_skill_groups": [],
+    "type": "internship",
+    "location": null,
+    "work_mode": "remote",
+    "remote_region": "India",
+    "pay_status": "paid",
+    "pay_min": 27000,
+    "pay_max": 27000,
+    "currency": "INR",
+    "period": "month",
+    "required_skills": [
+      "python",
+      "machine learning",
+      "pytorch"
+    ],
+    "preferred_skills": [],
+    "other_requirements": [],
+    "eligible_grad_years": [
+      2027
+    ],
+    "required_degree_levels": [],
+    "start_window": null,
+    "duration_months": null,
+    "verification_status": "unknown",
+    "published_at": null,
+    "expires_at": null,
+    "official_url_confirmed": null,
+    "canonical_group": "j54"
   }
 }

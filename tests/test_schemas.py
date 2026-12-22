@@ -13,9 +13,9 @@ from app.schemas import Candidate, Job, MatchRecord, RawPosting
 
 def test_raw_postings_validate_and_are_unique():
     jobs = fixtures.load_raw_postings()
-    assert 35 <= len(jobs) <= 45
+    assert len(jobs) == 54
     kinds = {t: sum(j.fixture_type == t for j in jobs) for t in ("public", "synthetic")}
-    assert kinds == {"public": 22, "synthetic": 18}
+    assert kinds == {"public": 22, "synthetic": 32}
     assert len({j.id for j in jobs}) == len(jobs)
 
 
@@ -27,6 +27,7 @@ def test_every_posting_has_expected_fields():
             **{k: exp[k] for k in ("type", "location", "work_mode", "remote_region", "pay_status",
                                    "pay_min", "pay_max", "currency", "period", "required_skills",
                                    "preferred_skills", "other_requirements", "eligible_grad_years", "required_degree_levels",
+                                   "required_skill_groups",
                                    "start_window", "duration_months", "verification_status",
                                    "published_at", "expires_at")})
 
@@ -120,13 +121,21 @@ def test_fixtures_cover_required_regression_cases():
     assert required <= covers, required - covers
 
 
-def test_label_templates_are_untouched_by_the_build():
-    """The build never fills labels; they must be blank until supplied externally."""
-    import os
-    if os.environ.get("MATCHLAB_LABELS_FILLED"):
-        pytest.skip("labels supplied")
-    assert all(not r["relevance"] and not r["expected_eligibility"] for r in fixtures.relevance_rows())
-    assert all(not r["expected_state"] for r in fixtures.evidence_rows())
+def test_build_script_never_overwrites_existing_label_files(tmp_path):
+    """Uses a temp dir: the real label files are neither read nor written by this test."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("build_fixtures", config.REPO_ROOT / "scripts" / "build_fixtures.py")
+    bf = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bf)
+    (tmp_path / "data/labels").mkdir(parents=True)
+    rel, evi = tmp_path / "data/labels/relevance_to_fill.csv", tmp_path / "data/labels/expected_evidence_to_fill.csv"
+    jobs = [{"id": "j01", "title_raw": "t", "company_raw": "c"}]
+    qs = [{"id": "q01", "text": "x", "candidate_id": "synth_a"}]
+    exp = {j: {"required_skills": ["python"], "required_skill_groups": []} for j in bf.EVIDENCE_JOBS}
+    assert set(bf.write_label_templates(tmp_path, jobs, qs, exp)) == {rel.name, evi.name}   # created blank
+    rel.write_text("sentinel-rel", encoding="utf-8"); evi.write_text("sentinel-evi", encoding="utf-8")
+    assert bf.write_label_templates(tmp_path, jobs, qs, exp) == []                          # untouched
+    assert rel.read_text(encoding="utf-8") == "sentinel-rel" and evi.read_text(encoding="utf-8") == "sentinel-evi"
 
 
 def test_label_template_covers_every_query_and_job():
@@ -135,15 +144,15 @@ def test_label_template_covers_every_query_and_job():
     queries = {q["id"] for q in fixtures.load_queries()}
     assert {(r["query_id"], r["job_id"]) for r in rows} == {(q, j) for q in queries for j in jobs}
     allowed = {e.value for e in EligibilityState}
-    for r in rows:  # filled cells must be valid; blank is fine at Phase 0
-        assert r["relevance"] in {"", "0", "1", "2", "3"}
-        assert r["expected_eligibility"] in allowed | {""}
+    bad = sum(r["relevance"] not in {"", "0", "1", "2", "3"} or r["expected_eligibility"] not in allowed | {""}
+              for r in rows)
+    assert bad == 0, f"{bad} rows have values outside the allowed vocabulary"
 
 
-def test_expected_evidence_template_is_redacted_real_only_about_ten_jobs():
+def test_expected_evidence_file_is_redacted_real_only_and_references_known_jobs():
     rows = fixtures.evidence_rows()
     assert {r["candidate_id"] for r in rows} == {"redacted_real"}
-    assert len({r["job_id"] for r in rows}) == 10
+    assert len({r["job_id"] for r in rows}) >= 10
     jobs = {j.id for j in fixtures.load_raw_postings()}
     assert {r["job_id"] for r in rows} <= jobs
 

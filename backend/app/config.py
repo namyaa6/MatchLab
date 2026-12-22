@@ -24,4 +24,15 @@ FEW_REQUIREMENTS_MIN = 3      # fewer required skills than this => fit capped
 FEW_REQUIREMENTS_FIT_CAP = 0.79
 FIT_WEIGHT = 0.7              # final_score = FIT_WEIGHT*fit + (1-FIT_WEIGHT)*rrf_norm; frozen after dev tuning
 RRF_K = 60
+RRF_POOL_SIZE = 50            # top-N of each retrieval list that enter fusion (pool is usually smaller)
+EMBEDDER_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
+MATCHER_VERSION = "m4-1"
+FIT_WEIGHTS = {"required": 0.45, "preferred": 0.15, "project_alignment": 0.25, "soft_preference": 0.15}
+PARTIAL_CREDIT = 0.5
+SEARCH_PAGE_SIZE = 10
 FIT_LABEL_THRESHOLDS = {"Strong": 0.8, "Good": 0.6, "Fair": 0.4}  # below Fair => Limited
+
+# Query about the JOB's start date ("starting January"): a job that states no start date goes to
+# needs_verification. This does NOT apply to "available from January" (the candidate's availability):
+# there an unstated job start stays eligible. "allow" would keep unstated starts eligible for both.
+UNSTATED_START_POLICY = "needs_verification"

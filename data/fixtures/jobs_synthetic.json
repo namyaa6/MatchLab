@@ -368,5 +368,243 @@
       "contract_type",
       "alias_ml"
     ]
+  },
+  {
+    "id": "j41",
+    "fixture_type": "synthetic",
+    "source_kind": "company",
+    "source_url": "https://example.invalid/jobs/j41",
+    "retrieved_date": null,
+    "verified_by_user": false,
+    "official_url": null,
+    "title_raw": "Machine Learning Intern",
+    "company_raw": "Cedar Analytics",
+    "location_raw": "Remote (India only)",
+    "text": "Stipend INR 22,000 per month. Build and evaluate classical ML models on tabular data. Requirements: Python, machine learning, scikit-learn. Nice to have: pandas.",
+    "freshness_fixture": null,
+    "covers": [
+      "baseline"
+    ]
+  },
+  {
+    "id": "j42",
+    "fixture_type": "synthetic",
+    "source_kind": "company",
+    "source_url": "https://example.invalid/jobs/j42",
+    "retrieved_date": null,
+    "verified_by_user": false,
+    "official_url": null,
+    "title_raw": "NLP Research Intern",
+    "company_raw": "Lumen Language Labs",
+    "location_raw": "Remote India",
+    "text": "INR 30,000 per month. Work on text classification and summarisation research. Requirements: Python, PyTorch, Hugging Face Transformers, NLP.",
+    "freshness_fixture": null,
+    "covers": [
+      "baseline"
+    ]
+  },
+  {
+    "id": "j43",
+    "fixture_type": "synthetic",
+    "source_kind": "company",
+    "source_url": "https://example.invalid/jobs/j43",
+    "retrieved_date": null,
+    "verified_by_user": false,
+    "official_url": null,
+    "title_raw": "Computer Vision Research Intern",
+    "company_raw": "Optic Forge",
+    "location_raw": "Remote India",
+    "text": "INR 25,000 per month. Research on image detection and segmentation. Requirements: Python, OpenCV, PyTorch.",
+    "freshness_fixture": null,
+    "covers": [
+      "baseline"
+    ]
+  },
+  {
+    "id": "j44",
+    "fixture_type": "synthetic",
+    "source_kind": "company",
+    "source_url": "https://example.invalid/jobs/j44",
+    "retrieved_date": null,
+    "verified_by_user": false,
+    "official_url": null,
+    "title_raw": "AI Intern, LLM Applications",
+    "company_raw": "Sable Intelligence",
+    "location_raw": "Remote India",
+    "text": "Stipend INR 28,000 per month. Starts January 2027. Build retrieval-augmented chat features. Requirements: Python, FastAPI, LLMs, RAG.",
+    "freshness_fixture": null,
+    "covers": [
+      "start_window_stated"
+    ]
+  },
+  {
+    "id": "j45",
+    "fixture_type": "synthetic",
+    "source_kind": "company",
+    "source_url": "https://example.invalid/jobs/j45",
+    "retrieved_date": null,
+    "verified_by_user": false,
+    "official_url": null,
+    "title_raw": "Frontend Developer Intern",
+    "company_raw": "Brightpath Web",
+    "location_raw": "Remote India",
+    "text": "INR 18,000 per month. Build responsive interfaces. Requirements: React, JavaScript, HTML, CSS.",
+    "freshness_fixture": null,
+    "covers": [
+      "baseline"
+    ]
+  },
+  {
+    "id": "j46",
+    "fixture_type": "synthetic",
+    "source_kind": "company",
+    "source_url": "https://example.invalid/jobs/j46",
+    "retrieved_date": null,
+    "verified_by_user": false,
+    "official_url": null,
+    "title_raw": "Full-Stack Intern (TypeScript, Node.js)",
+    "company_raw": "Harbor Commerce",
+    "location_raw": "Remote India",
+    "text": "INR 20,000 per month. Work across a React front end and a Node.js API. Requirements: TypeScript, Node.js, React, PostgreSQL.",
+    "freshness_fixture": null,
+    "covers": [
+      "baseline"
+    ]
+  },
+  {
+    "id": "j47",
+    "fixture_type": "synthetic",
+    "source_kind": "company",
+    "source_url": "https://example.invalid/jobs/j47",
+    "retrieved_date": null,
+    "verified_by_user": false,
+    "official_url": null,
+    "title_raw": "Full-Stack Developer Intern",
+    "company_raw": "Quillbyte",
+    "location_raw": "Remote India",
+    "text": "INR 16,000 per month. Requirements: TypeScript, Express, MongoDB.",
+    "freshness_fixture": null,
+    "covers": [
+      "baseline"
+    ]
+  },
+  {
+    "id": "j48",
+    "fixture_type": "synthetic",
+    "source_kind": "company",
+    "source_url": "https://example.invalid/jobs/j48",
+    "retrieved_date": null,
+    "verified_by_user": false,
+    "official_url": null,
+    "title_raw": "Software Engineering Intern",
+    "company_raw": "Kestrel Systems",
+    "location_raw": "Pune, on-site",
+    "text": "INR 20,000 per month. On-site in Pune. Requirements: Java, Spring Boot, SQL.",
+    "freshness_fixture": null,
+    "covers": [
+      "baseline"
+    ]
+  },
+  {
+    "id": "j49",
+    "fixture_type": "synthetic",
+    "source_kind": "company",
+    "source_url": "https://example.invalid/jobs/j49",
+    "retrieved_date": null,
+    "verified_by_user": false,
+    "official_url": null,
+    "title_raw": "Software Engineering Intern (Python)",
+    "company_raw": "Maple Cloud",
+    "location_raw": "Remote India",
+    "text": "INR 25,000 per month. Starts June 2027. Requirements: Python, Django, REST APIs, Git, SQL.",
+    "freshness_fixture": null,
+    "covers": [
+      "start_window_stated"
+    ]
+  },
+  {
+    "id": "j50",
+    "fixture_type": "synthetic",
+    "source_kind": "company",
+    "source_url": "https://example.invalid/jobs/j50",
+    "retrieved_date": null,
+    "verified_by_user": false,
+    "official_url": null,
+    "title_raw": "Backend Intern",
+    "company_raw": "Tidewater Data",
+    "location_raw": "Remote India",
+    "text": "INR 24,000 per month. Starts January 2027. Requirements: Python, FastAPI, PostgreSQL, Docker.",
+    "freshness_fixture": null,
+    "covers": [
+      "start_window_stated"
+    ]
+  },
+  {
+    "id": "j51",
+    "fixture_type": "synthetic",
+    "source_kind": "company",
+    "source_url": "https://example.invalid/jobs/j51",
+    "retrieved_date": null,
+    "verified_by_user": false,
+    "official_url": null,
+    "title_raw": "Data Science Intern",
+    "company_raw": "Granite Insights",
+    "location_raw": "Bengaluru, on-site",
+    "text": "INR 26,000 per month. On-site in Bengaluru. Requirements: Python, SQL, statistics, pandas, scikit-learn.",
+    "freshness_fixture": null,
+    "covers": [
+      "baseline"
+    ]
+  },
+  {
+    "id": "j52",
+    "fixture_type": "synthetic",
+    "source_kind": "company",
+    "source_url": "https://example.invalid/jobs/j52",
+    "retrieved_date": null,
+    "verified_by_user": false,
+    "official_url": null,
+    "title_raw": "Machine Learning Intern",
+    "company_raw": "Ivory Metrics",
+    "location_raw": "Remote India",
+    "text": "Stipend INR 12,000 to 18,000 per month. Requirements: Python, machine learning.",
+    "freshness_fixture": null,
+    "covers": [
+      "range_below_min"
+    ]
+  },
+  {
+    "id": "j53",
+    "fixture_type": "synthetic",
+    "source_kind": "company",
+    "source_url": "https://example.invalid/jobs/j53",
+    "retrieved_date": null,
+    "verified_by_user": false,
+    "official_url": null,
+    "title_raw": "Backend Developer Intern",
+    "company_raw": "Nimbus Labs",
+    "location_raw": "Remote India",
+    "text": "Stipend to be discussed after the interview. Requirements: Python, Flask, SQL.",
+    "freshness_fixture": null,
+    "covers": [
+      "undisclosed_pay"
+    ]
+  },
+  {
+    "id": "j54",
+    "fixture_type": "synthetic",
+    "source_kind": "company",
+    "source_url": "https://example.invalid/jobs/j54",
+    "retrieved_date": null,
+    "verified_by_user": false,
+    "official_url": null,
+    "title_raw": "Machine Learning Intern",
+    "company_raw": "Orbit Retail Tech",
+    "location_raw": "Remote India",
+    "text": "INR 27,000 per month. Open to 2027 graduates only. Requirements: Python, machine learning, PyTorch.",
+    "freshness_fixture": null,
+    "covers": [
+      "grad_year_stated"
+    ]
   }
 ]

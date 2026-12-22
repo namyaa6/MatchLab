@@ -241,3 +241,87 @@ INR 25,000 per month. Start date: 1 December 2026. Requirements: Python, Docker,
 *Source:* company
 
 Contract, 6 months. INR 80,000 per month. Requirements: Python, ML, AWS.
+
+## j41 [synthetic] - Machine Learning Intern @ Cedar Analytics
+*Location:* Remote (India only)  
+*Source:* company
+
+Stipend INR 22,000 per month. Build and evaluate classical ML models on tabular data. Requirements: Python, machine learning, scikit-learn. Nice to have: pandas.
+
+## j42 [synthetic] - NLP Research Intern @ Lumen Language Labs
+*Location:* Remote India  
+*Source:* company
+
+INR 30,000 per month. Work on text classification and summarisation research. Requirements: Python, PyTorch, Hugging Face Transformers, NLP.
+
+## j43 [synthetic] - Computer Vision Research Intern @ Optic Forge
+*Location:* Remote India  
+*Source:* company
+
+INR 25,000 per month. Research on image detection and segmentation. Requirements: Python, OpenCV, PyTorch.
+
+## j44 [synthetic] - AI Intern, LLM Applications @ Sable Intelligence
+*Location:* Remote India  
+*Source:* company
+
+Stipend INR 28,000 per month. Starts January 2027. Build retrieval-augmented chat features. Requirements: Python, FastAPI, LLMs, RAG.
+
+## j45 [synthetic] - Frontend Developer Intern @ Brightpath Web
+*Location:* Remote India  
+*Source:* company
+
+INR 18,000 per month. Build responsive interfaces. Requirements: React, JavaScript, HTML, CSS.
+
+## j46 [synthetic] - Full-Stack Intern (TypeScript, Node.js) @ Harbor Commerce
+*Location:* Remote India  
+*Source:* company
+
+INR 20,000 per month. Work across a React front end and a Node.js API. Requirements: TypeScript, Node.js, React, PostgreSQL.
+
+## j47 [synthetic] - Full-Stack Developer Intern @ Quillbyte
+*Location:* Remote India  
+*Source:* company
+
+INR 16,000 per month. Requirements: TypeScript, Express, MongoDB.
+
+## j48 [synthetic] - Software Engineering Intern @ Kestrel Systems
+*Location:* Pune, on-site  
+*Source:* company
+
+INR 20,000 per month. On-site in Pune. Requirements: Java, Spring Boot, SQL.
+
+## j49 [synthetic] - Software Engineering Intern (Python) @ Maple Cloud
+*Location:* Remote India  
+*Source:* company
+
+INR 25,000 per month. Starts June 2027. Requirements: Python, Django, REST APIs, Git, SQL.
+
+## j50 [synthetic] - Backend Intern @ Tidewater Data
+*Location:* Remote India  
+*Source:* company
+
+INR 24,000 per month. Starts January 2027. Requirements: Python, FastAPI, PostgreSQL, Docker.
+
+## j51 [synthetic] - Data Science Intern @ Granite Insights
+*Location:* Bengaluru, on-site  
+*Source:* company
+
+INR 26,000 per month. On-site in Bengaluru. Requirements: Python, SQL, statistics, pandas, scikit-learn.
+
+## j52 [synthetic] - Machine Learning Intern @ Ivory Metrics
+*Location:* Remote India  
+*Source:* company
+
+Stipend INR 12,000 to 18,000 per month. Requirements: Python, machine learning.
+
+## j53 [synthetic] - Backend Developer Intern @ Nimbus Labs
+*Location:* Remote India  
+*Source:* company
+
+Stipend to be discussed after the interview. Requirements: Python, Flask, SQL.
+
+## j54 [synthetic] - Machine Learning Intern @ Orbit Retail Tech
+*Location:* Remote India  
+*Source:* company
+
+INR 27,000 per month. Open to 2027 graduates only. Requirements: Python, machine learning, PyTorch.

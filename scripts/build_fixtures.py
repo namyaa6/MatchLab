@@ -8,7 +8,7 @@ Outputs (all committed):
   data/labels/relevance_to_fill.csv      BLANK: relevance + expected_eligibility (filled externally)
   data/labels/expected_evidence_to_fill.csv  BLANK: expected evidence (redacted_real only)
   data/labels/jobs_for_labelling.md      readable dump of postings
-This script never fills label cells.
+This script never fills label cells and never touches an existing label CSV.
 
 Run:  python scripts/build_fixtures.py
 Re-running overwrites the *_to_fill.csv files, so do not re-run after you start labelling
@@ -39,8 +39,8 @@ def J(id, title, company, loc_raw, text, covers, *, fresh=None, kind="company",
     exp = dict(type="internship", location=None, work_mode=None, remote_region=None,
                pay_status="unknown", pay_min=None, pay_max=None, currency=None, period=None,
                required_skills=[], preferred_skills=[], other_requirements=[],
-               eligible_grad_years=[], required_degree_levels=[], start_window=None,
-               duration_months=None, verification_status="unknown", published_at=None, expires_at=None,
+               eligible_grad_years=[], required_degree_levels=[], required_skill_groups=[],
+               start_window=None, duration_months=None, verification_status="unknown", published_at=None, expires_at=None,
                canonical_group=id, official_url_confirmed=None)
     exp.update(e)
     EXPECTED[id] = exp
@@ -266,45 +266,45 @@ SYN_EXP = {k: v for k, v in EXPECTED.items() if k in KEEP}
 PUB_DEFAULT = dict(type="internship", location=None, work_mode=None, remote_region=None,
                    pay_status="unknown", pay_min=None, pay_max=None, currency=None, period=None,
                    required_skills=[], preferred_skills=[], other_requirements=[],
-                   eligible_grad_years=[], required_degree_levels=[], start_window=None,
-                   duration_months=None, verification_status="verified_active", published_at=None, expires_at=None,
+                   eligible_grad_years=[], required_degree_levels=[], required_skill_groups=[],
+                   start_window=None, duration_months=None, verification_status="verified_active", published_at=None, expires_at=None,
                    official_url_confirmed=True)
 PUB_EXP_RAW = {
  "p01": dict(work_mode="remote", remote_region="India",
              required_skills=["python", "django", "git", "sql"], preferred_skills=["next.js", "jquery"],
              other_requirements=["pursuing or recently completed CS or related degree", "easy DSA"]),
  "p02": dict(work_mode="remote", remote_region="India", required_degree_levels=["bachelor"],
-             required_skills=["python", "data structures", "algorithms", "api", "llm", "embeddings",
+             required_skills=["python", "data structures", "algorithms", "api", "embeddings",
                               "vector databases", "rag", "prompt engineering", "tool calling", "git",
                               "rest api", "json"],
+             required_skill_groups=[{"kind": "any_of", "skills": ["llm", "chatbots", "agents"], "min_required": 1}],
              preferred_skills=["langchain", "langgraph", "llamaindex", "crewai", "autogen"],
-             other_requirements=["B.Tech/B.E. in CS or AI", "backend concepts",
-                                 "projects with chatbots or agents"]),
+             other_requirements=["B.Tech/B.E. in CS or AI", "backend concepts"]),
  "p03": dict(location="Bengaluru", work_mode="onsite", eligible_grad_years=[2027],
              required_degree_levels=["bachelor", "master"],
-             required_skills=["java", "c", "c++", "scala", "python"], start_window="2027-01",
-             duration_months=5, other_requirements=["CGPA 8 and above", "circuital branches only",
-             "preferably CS", "any one of the listed languages"]),
+             required_skills=[], required_skill_groups=[{"kind": "any_of", "skills": ["java", "c", "c++", "scala", "python"], "min_required": 1}],
+             start_window="2027-01", duration_months=5,
+             other_requirements=["CGPA 8 and above", "circuital branches only", "preferably CS"]),
  "p04": dict(location="Bengaluru", required_degree_levels=["mba"],
              other_requirements=["currently enrolled in an MBA or management programme (IIM, ISB or equivalent)"]),
  "p05": dict(location="Bengaluru", pay_status="paid",
              required_skills=["owasp top 10", "penetration testing", "burp suite", "metasploit", "nmap",
-                              "postman", "python", "go", "java", "javascript", "scripting"],
+                              "postman", "scripting"],
+             required_skill_groups=[{"kind": "any_of", "skills": ["python", "go", "java", "javascript"], "min_required": 1}],
              preferred_skills=["aws", "gcp"],
-             other_requirements=["CTFs or bug bounties", "communication", "any one of the listed languages",
+             other_requirements=["CTFs or bug bounties", "communication",
                                  "bug bounty hall of fame preferred", "open source security work preferred"]),
  "p06": dict(location="Bengaluru", work_mode="onsite", pay_status="paid",
-             required_skills=["python", "llm", "prompting", "fine-tuning", "retrieval", "agents",
-                              "evaluation", "testing", "debugging"],
+             required_skills=["python", "llm", "testing", "debugging"],
+             required_skill_groups=[{"kind": "any_of", "skills": ["prompting", "fine-tuning", "retrieval", "agents", "evaluation"], "min_required": 1}],
              other_requirements=["AI/ML project depth with LLMs and rigorous evaluation",
-                                 "one end-to-end project", "systems thinking", "full-time onsite",
-                                 "any one of prompting, fine-tuning, retrieval, agents or evaluation"]),
- "p07": dict(location="Bengaluru", work_mode="onsite",
+                                 "one end-to-end project", "systems thinking", "full-time onsite"]),
+ "p07": dict(location="Bengaluru", work_mode="onsite", required_skills=["debugging"],
              other_requirements=["CS or Engineering degree from a Tier 1 college",
                                  "programming fundamentals in any modern language",
                                  "at least one prior backend or AI internship",
                                  "interest in distributed systems and serverless",
-                                 "problem solving and debugging", "open source or backend/AI projects preferred"]),
+                                 "problem solving", "open source or backend/AI projects preferred"]),
  "p08": dict(work_mode="remote", remote_region="India",
              required_skills=["data structures", "algorithms", "system design", "rag", "agentic ai", "llm"],
              preferred_skills=["gen ai", "ai frameworks", "cloud platforms", "api integration"],
@@ -318,9 +318,10 @@ PUB_EXP_RAW = {
  "p10": dict(location="Bengaluru", required_skills=["java", "spring", "html", "css", "javascript", "react", "struts"],
              contradictions=["work_mode"]),
  "p11": dict(location="Chennai", required_degree_levels=["master", "phd"],
-             required_skills=["sql", "python", "r", "statistics", "experimentation", "a/b testing"],
+             required_skills=["sql", "statistics", "experimentation", "a/b testing"],
+             required_skill_groups=[{"kind": "any_of", "skills": ["python", "r"], "min_required": 1}],
              preferred_skills=["tableau", "data modelling", "machine learning"],
-             other_requirements=["MS or PhD degree", "any one of python or r",
+             other_requirements=["MS or PhD degree",
                                  "analytics or internship experience preferred"]),
  "p12": dict(location="Bengaluru", required_degree_levels=["bachelor", "master"],
              required_skills=["user research", "design thinking", "service design", "journey mapping",
@@ -339,9 +340,10 @@ PUB_EXP_RAW = {
              currency="USD", period="hour", start_window="2027-06", expires_at="2027-02-14",
              other_requirements=["current student or recent graduate"]),
  "p16": dict(work_mode="remote", remote_region="United States", required_degree_levels=["master", "phd"],
-             required_skills=["python", "c++", "java", "llm fine-tuning", "nlp", "deep learning"],
+             required_skills=["python", "llm fine-tuning", "nlp", "deep learning"],
+             required_skill_groups=[{"kind": "any_of", "skills": ["c++", "java"], "min_required": 1}],
              preferred_skills=["aws", "google cloud"],
-             other_requirements=["master's or PhD students", "any one of c++ or java"]),
+             other_requirements=["master's or PhD students"]),
  "p17": dict(location="Bengaluru", verification_status="verified_closed"),
  "p18": dict(work_mode="remote", remote_region="US and Canada", pay_status="paid", pay_min=46.15,
              pay_max=46.15, currency="USD", period="hour", eligible_grad_years=[2028, 2029],
@@ -411,47 +413,57 @@ QUERIES = json.loads((ROOT / "data/labels/queries.json").read_text(encoding="utf
 EVIDENCE_JOBS = ["j01", "j02", "j06", "j16", "j17", "p01", "p02", "p06", "p08", "p10"]
 
 
-def has_filled(path: Path, cols: list[str]) -> bool:
-    if not path.exists():
-        return False
-    with path.open(encoding="utf-8", newline="") as f:
-        return any((row.get(c) or "").strip() for row in csv.DictReader(f) for c in cols)
-
-
 def dump(path: Path, obj) -> None:
     path.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+def write_label_templates(root: Path, jobs: list[dict], queries: list[dict], expected: dict) -> list[str]:
+    """Create BLANK label templates only if absent. Existing files are never opened or overwritten."""
+    rel = root / "data/labels/relevance_to_fill.csv"
+    evi = root / "data/labels/expected_evidence_to_fill.csv"
+    created = []
+    title = {j["id"]: f'{j["title_raw"]} - {j["company_raw"]}' for j in jobs}
+    if not rel.exists():
+        with rel.open("w", encoding="utf-8", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(["query_id", "query_text", "candidate_id", "job_id", "job_title",
+                        "relevance", "expected_eligibility", "notes"])
+            for q in queries:
+                for j in jobs:
+                    w.writerow([q["id"], q["text"], q["candidate_id"], j["id"], title[j["id"]], "", "", ""])
+        created.append(rel.name)
+    if not evi.exists():
+        with evi.open("w", encoding="utf-8", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(["candidate_id", "job_id", "requirement", "expected_state",
+                        "evidence_quote_or_bullet_id"])
+            for jid in EVIDENCE_JOBS:
+                e = expected[jid]
+                reqs = e["required_skills"] + [x for g in e.get("required_skill_groups", []) for x in g["skills"]]
+                for skill in reqs:
+                    w.writerow(["redacted_real", jid, skill, "", ""])
+        created.append(evi.name)
+    return created
+
+
 def main() -> None:
-    force = "--force" in sys.argv
-    rel = ROOT / "data/labels/relevance_to_fill.csv"
-    evi = ROOT / "data/labels/expected_evidence_to_fill.csv"
-    if not force and (has_filled(rel, ["relevance", "expected_eligibility"]) or
-                      has_filled(evi, ["expected_state", "evidence_quote_or_bullet_id"])):
-        sys.exit("Label files already contain answers. Refusing to overwrite (use --force).")
+    fx = ROOT / "data/fixtures/jobs_synthetic.json"
+    ex = ROOT / "data/labels/expected_fields.json"
+    # synthetic records beyond the generated KEEP set (e.g. j41-j54) live only in the fixture files
+    old_syn = json.loads(fx.read_text(encoding="utf-8")) if fx.exists() else []
+    old_exp = json.loads(ex.read_text(encoding="utf-8")) if ex.exists() else {}
+    keep_ids = {j["id"] for j in SYN}
+    extras = [j for j in old_syn if j["id"] not in keep_ids]
+    extra_exp = {j["id"]: {"required_skill_groups": [], **old_exp[j["id"]]} for j in extras}
 
     pub, pub_exp = build_public()
-    allj = pub + SYN
-    allexp = {**pub_exp, **SYN_EXP}
+    syn_all = sorted(SYN + extras, key=lambda j: int(j["id"][1:]))
+    allj = pub + syn_all
+    allexp = {**pub_exp, **SYN_EXP, **extra_exp}
     dump(ROOT / "data/fixtures/jobs_public.json", pub)
-    dump(ROOT / "data/fixtures/jobs_synthetic.json", SYN)
-    dump(ROOT / "data/labels/expected_fields.json", allexp)
-
-    title = {j["id"]: f'{j["title_raw"]} - {j["company_raw"]}' for j in allj}
-    with rel.open("w", encoding="utf-8", newline="") as f:  # BLANK on purpose
-        w = csv.writer(f)
-        w.writerow(["query_id", "query_text", "candidate_id", "job_id", "job_title",
-                    "relevance", "expected_eligibility", "notes"])
-        for q in QUERIES:
-            for j in allj:
-                w.writerow([q["id"], q["text"], q["candidate_id"], j["id"], title[j["id"]], "", "", ""])
-    with evi.open("w", encoding="utf-8", newline="") as f:  # BLANK on purpose
-        w = csv.writer(f)
-        w.writerow(["candidate_id", "job_id", "requirement", "expected_state",
-                    "evidence_quote_or_bullet_id"])
-        for jid in EVIDENCE_JOBS:
-            for skill in allexp[jid]["required_skills"]:
-                w.writerow(["redacted_real", jid, skill, "", ""])
+    dump(fx, syn_all)
+    dump(ex, allexp)
+    created = write_label_templates(ROOT, allj, QUERIES, allexp)
 
     lines = ["# Jobs for labelling (generated)\n",
              "Records p01-p22 are public (condensed excerpts, not word for word). Records j* are synthetic.\n"]
@@ -460,7 +472,7 @@ def main() -> None:
         lines.append(f'## {j["id"]} [{j["fixture_type"]}] - {j["title_raw"]} @ {j["company_raw"]}\n'
                      f'*Location:* {j["location_raw"]}  \n*Source:* {j["source_kind"]}{extra}\n\n{j["text"]}\n')
     (ROOT / "data/labels/jobs_for_labelling.md").write_text("\n".join(lines), encoding="utf-8")
-    print(f"wrote {len(pub)} public + {len(SYN)} synthetic jobs; {len(QUERIES)} queries x {len(allj)} blank rows")
+    print(f"wrote {len(pub)} public + {len(syn_all)} synthetic jobs; label files created: {created or 'none (existing files untouched)'}")
 
 
 if __name__ == "__main__":

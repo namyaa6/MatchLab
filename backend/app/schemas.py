@@ -65,6 +65,19 @@ class FieldProvenance(Base):
     method: str = "rule"                # rule | llm | fixture | unknown
 
 
+class SkillGroup(Base):
+    """Structured "any one of" requirement, e.g. Java, C/C++, Scala or Python."""
+    kind: str = "any_of"
+    skills: list[str]
+    min_required: int = 1
+
+    @model_validator(mode="after")
+    def _ok(self) -> "SkillGroup":
+        if self.kind != "any_of" or len(set(self.skills)) < 2 or not 1 <= self.min_required <= len(self.skills):
+            raise ValueError("any_of group needs >=2 distinct skills and a valid min_required")
+        return self
+
+
 class Job(Base):
     id: str
     revision: int = 1
@@ -83,7 +96,8 @@ class Job(Base):
     pay_max: Optional[float] = None
     currency: Optional[str] = None
     period: Optional[str] = None              # month | week | year | hour
-    required_skills: list[str] = Field(default_factory=list)
+    required_skills: list[str] = Field(default_factory=list)          # individually mandatory
+    required_skill_groups: list[SkillGroup] = Field(default_factory=list)  # each group counts as ONE requirement
     preferred_skills: list[str] = Field(default_factory=list)
     other_requirements: list[str] = Field(default_factory=list)
     eligible_grad_years: list[int] = Field(default_factory=list)   # empty = not stated
@@ -94,6 +108,8 @@ class Job(Base):
     expires_at: Optional[str] = None
     verification_status: VerificationStatus = VerificationStatus.unknown
     checked_at: Optional[str] = None
+    duplicate_ids: list[str] = Field(default_factory=list)   # raw ids merged into this record
+    contradictions: list[str] = Field(default_factory=list)  # fields where sources disagree
     provenance: dict[str, FieldProvenance] = Field(default_factory=dict)
 
     @model_validator(mode="after")
@@ -193,6 +209,9 @@ class RequirementMatch(Base):
     category: str                             # required | preferred
     state: RequirementState
     evidence_ids: list[str] = Field(default_factory=list)
+    snippets: list[str] = Field(default_factory=list)       # text of the cited evidence
+    group_members: list[str] = Field(default_factory=list)  # any-of group: all members; the group is ONE requirement
+    matched_via: Optional[str] = None       # member chosen for a group, or the related skill behind a 'partial'
     explanation: str = ""
 
 

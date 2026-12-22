@@ -1,0 +1,259 @@
+{
+ "version": "1",
+ "note": "Curated aliases. Every canonical name is also its own alias. Edit deliberately.",
+ "skills": {
+  "python": [],
+  "r": [],
+  "c": [],
+  "c++": [],
+  "go": [],
+  "java": [],
+  "javascript": [],
+  "typescript": [],
+  "scala": [],
+  "sql": [],
+  "scripting": [],
+  "html": [],
+  "css": [],
+  "json": [],
+  "git": [],
+  "linux": [],
+  "docker": [],
+  "aws": [
+   "amazon web services"
+  ],
+  "gcp": [],
+  "google cloud": [],
+  "machine learning": [
+   "ml",
+   "machine-learning"
+  ],
+  "deep learning": [],
+  "nlp": [
+   "natural language processing"
+  ],
+  "computer vision": [],
+  "opencv": [
+   "open cv"
+  ],
+  "pytorch": [],
+  "tensorflow": [],
+  "scikit-learn": [
+   "scikit learn",
+   "sklearn"
+  ],
+  "pandas": [],
+  "hugging face transformers": [
+   "huggingface transformers",
+   "hugging face"
+  ],
+  "llm": [
+   "llms"
+  ],
+  "llm fine-tuning": [
+   "fine-tuning generative llms",
+   "fine-tuning generative llm"
+  ],
+  "fine-tuning": [
+   "finetuning",
+   "fine tuning",
+   "fine-tuned",
+   "fine-tune"
+  ],
+  "prompting": [],
+  "prompt engineering": [],
+  "rag": [
+   "retrieval-augmented generation"
+  ],
+  "retrieval": [],
+  "agents": [
+   "agent"
+  ],
+  "agentic ai": [],
+  "chatbots": [
+   "chatbot"
+  ],
+  "embeddings": [
+   "embedding"
+  ],
+  "vector databases": [
+   "vector database",
+   "vector dbs"
+  ],
+  "tool calling": [
+   "function calling",
+   "tool-calling"
+  ],
+  "langchain": [],
+  "langgraph": [],
+  "llamaindex": [],
+  "crewai": [],
+  "autogen": [],
+  "gen ai": [
+   "genai",
+   "generative ai"
+  ],
+  "ai frameworks": [],
+  "cloud platforms": [],
+  "api integration": [],
+  "evaluation": [
+   "evaluations"
+  ],
+  "statistics": [],
+  "experimentation": [],
+  "a/b testing": [
+   "ab testing"
+  ],
+  "data analysis": [],
+  "data visualisation": [
+   "data visualization"
+  ],
+  "data modelling": [
+   "data modeling"
+  ],
+  "tableau": [],
+  "fastapi": [],
+  "django": [
+   "drf",
+   "django rest framework"
+  ],
+  "flask": [],
+  "express": [
+   "express.js"
+  ],
+  "node.js": [
+   "nodejs",
+   "node"
+  ],
+  "react": [
+   "react.js",
+   "reactjs"
+  ],
+  "react native": [],
+  "next.js": [
+   "nextjs"
+  ],
+  "jquery": [],
+  "spring": [],
+  "spring boot": [],
+  "struts": [],
+  "postgresql": [
+   "postgres"
+  ],
+  "mongodb": [
+   "mongo db"
+  ],
+  "spark": [
+   "apache spark"
+  ],
+  "rest api": [
+   "rest apis",
+   "restful api",
+   "restful apis"
+  ],
+  "api": [
+   "apis"
+  ],
+  "data structures": [],
+  "algorithms": [],
+  "system design": [],
+  "debugging": [],
+  "testing": [],
+  "software testing": [],
+  "test automation": [
+   "automated test scripts"
+  ],
+  "test automation frameworks": [],
+  "browser developer tools": [],
+  "owasp top 10": [],
+  "penetration testing": [
+   "pen testing"
+  ],
+  "burp suite": [],
+  "metasploit": [],
+  "nmap": [],
+  "postman": [],
+  "user research": [],
+  "design thinking": [],
+  "service design": [],
+  "journey mapping": [],
+  "information architecture": [],
+  "product interface design": [],
+  "human-computer interaction": [
+   "hci"
+  ],
+  "accessibility": [],
+  "lightgbm": [],
+  "numpy": [],
+  "model evaluation": [],
+  "peft": [],
+  "lora/qlora": [
+   "lora",
+   "qlora"
+  ],
+  "bm25": [],
+  "tf-idf": [],
+  "reciprocal rank fusion": [],
+  "llm evaluation": [],
+  "onnx runtime": [],
+  "github actions": [],
+  "tesseract ocr": []
+ },
+ "case_sensitive": {
+  "r": [
+   "R"
+  ],
+  "c": [
+   "C"
+  ],
+  "go": [
+   "Go"
+  ]
+ },
+ "no_adjacent_slash": [
+  "ml"
+ ],
+ "phrases": {
+  "data structures and algorithms": [
+   "data structures",
+   "algorithms"
+  ],
+  "llm prompting": [
+   "prompting"
+  ]
+ },
+ "cities": {
+  "bangalore": "Bengaluru",
+  "bengaluru": "Bengaluru",
+  "pune": "Pune",
+  "gurugram": "Gurugram",
+  "gurgaon": "Gurugram",
+  "chennai": "Chennai",
+  "hyderabad": "Hyderabad",
+  "new delhi": "New Delhi",
+  "delhi": "New Delhi",
+  "mumbai": "Mumbai"
+ },
+ "city_country": {
+  "Bengaluru": "India",
+  "Pune": "India",
+  "Gurugram": "India",
+  "Chennai": "India",
+  "Hyderabad": "India",
+  "New Delhi": "India",
+  "Mumbai": "India"
+ },
+ "regions": {
+  "india": "India",
+  "united states": "United States",
+  "us": "United States",
+  "us and canada": "US and Canada",
+  "us/canada": "US and Canada",
+  "ireland": "Ireland",
+  "worldwide": "Worldwide"
+ },
+ "regions_including_india": [
+  "India",
+  "Worldwide"
+ ]
+}

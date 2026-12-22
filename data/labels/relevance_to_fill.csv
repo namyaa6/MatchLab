@@ -1,401 +1,541 @@
 query_id,query_text,candidate_id,job_id,job_title,relevance,expected_eligibility,notes
-q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,p01,Intern - Software Development Engineer (Backend) - Interview Kickstart,,,
-q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,p02,Intern - Agentic AI - Interview Kickstart,,,
-q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,p03,Software Engineer (CPD) - Winter Intern - Rubrik,,,
-q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,p04,Product Management Intern - Rubrik,,,
-q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,p05,Security Engineer Intern - FamPay,,,
-q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,p06,Machine Learning Intern - Enterpret,,,
-q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,p07,"Software Engineering Intern (Backend, Onsite) - Enterpret",,,
-q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,p08,Engineering Intern - Gen AI for FP&A Platform - Drivetrain,,,
-q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,p09,Quality Assurance Engineering (QAE) Intern - Drivetrain,,,
-q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,p10,Software Engineer Intern - TOMIA,,,
-q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,p11,Data Science Intern - PayPal,,,
-q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,p12,AI Native Experience Design Intern - Motorola Solutions,,,
-q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,p13,Engineering Intern - Gen AI for FP&A Platform - Drivetrain,,,
-q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,p14,AI Internship - Summer 2027 - OpenSesame,,,
-q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,p15,Software Engineering Internship - Summer 2027 - OpenSesame,,,
-q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,p16,Summer 2027 AI Engineer Intern - Datacor,,,
-q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,p17,Backend Engineering Intern - FamPay,,,
-q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,p18,Software Engineer Intern (Summer 2027) - Khan Academy,,,
-q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,p19,Software Engineering Intern - Spring 2027 - Mercury,,,
-q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,p20,Software Engineering Intern (January-June 2027) - G-P,,,
-q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,p21,GenAI & Machine Learning Intern - Motorola Solutions,,,
-q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,p22,2027 (6 Month) Internship - Software Engineering - Zebra Technologies,,,
-q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j01,Machine Learning Intern - Northwind Labs,,,
-q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j02,ML Engineer Intern - Orchid Analytics,,,
-q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j04,Data Science Intern - Quartz Health,,,
-q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j05,Software Engineering Intern - Banyan Systems,,,
-q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j06,AI Intern - Helix AI,,,
-q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j07,Backend Intern - Cobalt Payments,,,
-q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j08,Frontend Developer Intern - Pixelgrain,,,
-q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j10,Machine Learning Engineer - Vertex Mobility,,,
-q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j11,Machine Learning Intern - Northwind Labs,,,
-q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j12,Data Analyst Intern - Marigold Retail,,,
-q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j14,Computer Vision Intern - Aperture Vision,,,
-q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j15,DevOps Intern - Stratus Infra,,,
-q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j16,Data Engineer Intern - Delta Streams,,,
-q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j17,ML Intern - Delta Streams,,,
-q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j18,Research Intern - Prism Labs,,,
-q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j20,Python Developer Intern - Oakridge Software,,,
-q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j34,MLOps Intern - Foxglove Systems,,,
-q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j39,ML Consultant (6-month contract) - Mosaic Advisory,,,
-q02,"Python machine learning internship starting January, paid",synth_a,p01,Intern - Software Development Engineer (Backend) - Interview Kickstart,,,
-q02,"Python machine learning internship starting January, paid",synth_a,p02,Intern - Agentic AI - Interview Kickstart,,,
-q02,"Python machine learning internship starting January, paid",synth_a,p03,Software Engineer (CPD) - Winter Intern - Rubrik,,,
-q02,"Python machine learning internship starting January, paid",synth_a,p04,Product Management Intern - Rubrik,,,
-q02,"Python machine learning internship starting January, paid",synth_a,p05,Security Engineer Intern - FamPay,,,
-q02,"Python machine learning internship starting January, paid",synth_a,p06,Machine Learning Intern - Enterpret,,,
-q02,"Python machine learning internship starting January, paid",synth_a,p07,"Software Engineering Intern (Backend, Onsite) - Enterpret",,,
-q02,"Python machine learning internship starting January, paid",synth_a,p08,Engineering Intern - Gen AI for FP&A Platform - Drivetrain,,,
-q02,"Python machine learning internship starting January, paid",synth_a,p09,Quality Assurance Engineering (QAE) Intern - Drivetrain,,,
-q02,"Python machine learning internship starting January, paid",synth_a,p10,Software Engineer Intern - TOMIA,,,
-q02,"Python machine learning internship starting January, paid",synth_a,p11,Data Science Intern - PayPal,,,
-q02,"Python machine learning internship starting January, paid",synth_a,p12,AI Native Experience Design Intern - Motorola Solutions,,,
-q02,"Python machine learning internship starting January, paid",synth_a,p13,Engineering Intern - Gen AI for FP&A Platform - Drivetrain,,,
-q02,"Python machine learning internship starting January, paid",synth_a,p14,AI Internship - Summer 2027 - OpenSesame,,,
-q02,"Python machine learning internship starting January, paid",synth_a,p15,Software Engineering Internship - Summer 2027 - OpenSesame,,,
-q02,"Python machine learning internship starting January, paid",synth_a,p16,Summer 2027 AI Engineer Intern - Datacor,,,
-q02,"Python machine learning internship starting January, paid",synth_a,p17,Backend Engineering Intern - FamPay,,,
-q02,"Python machine learning internship starting January, paid",synth_a,p18,Software Engineer Intern (Summer 2027) - Khan Academy,,,
-q02,"Python machine learning internship starting January, paid",synth_a,p19,Software Engineering Intern - Spring 2027 - Mercury,,,
-q02,"Python machine learning internship starting January, paid",synth_a,p20,Software Engineering Intern (January-June 2027) - G-P,,,
-q02,"Python machine learning internship starting January, paid",synth_a,p21,GenAI & Machine Learning Intern - Motorola Solutions,,,
-q02,"Python machine learning internship starting January, paid",synth_a,p22,2027 (6 Month) Internship - Software Engineering - Zebra Technologies,,,
-q02,"Python machine learning internship starting January, paid",synth_a,j01,Machine Learning Intern - Northwind Labs,,,
-q02,"Python machine learning internship starting January, paid",synth_a,j02,ML Engineer Intern - Orchid Analytics,,,
-q02,"Python machine learning internship starting January, paid",synth_a,j04,Data Science Intern - Quartz Health,,,
-q02,"Python machine learning internship starting January, paid",synth_a,j05,Software Engineering Intern - Banyan Systems,,,
-q02,"Python machine learning internship starting January, paid",synth_a,j06,AI Intern - Helix AI,,,
-q02,"Python machine learning internship starting January, paid",synth_a,j07,Backend Intern - Cobalt Payments,,,
-q02,"Python machine learning internship starting January, paid",synth_a,j08,Frontend Developer Intern - Pixelgrain,,,
-q02,"Python machine learning internship starting January, paid",synth_a,j10,Machine Learning Engineer - Vertex Mobility,,,
-q02,"Python machine learning internship starting January, paid",synth_a,j11,Machine Learning Intern - Northwind Labs,,,
-q02,"Python machine learning internship starting January, paid",synth_a,j12,Data Analyst Intern - Marigold Retail,,,
-q02,"Python machine learning internship starting January, paid",synth_a,j14,Computer Vision Intern - Aperture Vision,,,
-q02,"Python machine learning internship starting January, paid",synth_a,j15,DevOps Intern - Stratus Infra,,,
-q02,"Python machine learning internship starting January, paid",synth_a,j16,Data Engineer Intern - Delta Streams,,,
-q02,"Python machine learning internship starting January, paid",synth_a,j17,ML Intern - Delta Streams,,,
-q02,"Python machine learning internship starting January, paid",synth_a,j18,Research Intern - Prism Labs,,,
-q02,"Python machine learning internship starting January, paid",synth_a,j20,Python Developer Intern - Oakridge Software,,,
-q02,"Python machine learning internship starting January, paid",synth_a,j34,MLOps Intern - Foxglove Systems,,,
-q02,"Python machine learning internship starting January, paid",synth_a,j39,ML Consultant (6-month contract) - Mosaic Advisory,,,
-q03,data science internship in Bengaluru or remote within India,synth_a,p01,Intern - Software Development Engineer (Backend) - Interview Kickstart,,,
-q03,data science internship in Bengaluru or remote within India,synth_a,p02,Intern - Agentic AI - Interview Kickstart,,,
-q03,data science internship in Bengaluru or remote within India,synth_a,p03,Software Engineer (CPD) - Winter Intern - Rubrik,,,
-q03,data science internship in Bengaluru or remote within India,synth_a,p04,Product Management Intern - Rubrik,,,
-q03,data science internship in Bengaluru or remote within India,synth_a,p05,Security Engineer Intern - FamPay,,,
-q03,data science internship in Bengaluru or remote within India,synth_a,p06,Machine Learning Intern - Enterpret,,,
-q03,data science internship in Bengaluru or remote within India,synth_a,p07,"Software Engineering Intern (Backend, Onsite) - Enterpret",,,
-q03,data science internship in Bengaluru or remote within India,synth_a,p08,Engineering Intern - Gen AI for FP&A Platform - Drivetrain,,,
-q03,data science internship in Bengaluru or remote within India,synth_a,p09,Quality Assurance Engineering (QAE) Intern - Drivetrain,,,
-q03,data science internship in Bengaluru or remote within India,synth_a,p10,Software Engineer Intern - TOMIA,,,
-q03,data science internship in Bengaluru or remote within India,synth_a,p11,Data Science Intern - PayPal,,,
-q03,data science internship in Bengaluru or remote within India,synth_a,p12,AI Native Experience Design Intern - Motorola Solutions,,,
-q03,data science internship in Bengaluru or remote within India,synth_a,p13,Engineering Intern - Gen AI for FP&A Platform - Drivetrain,,,
-q03,data science internship in Bengaluru or remote within India,synth_a,p14,AI Internship - Summer 2027 - OpenSesame,,,
-q03,data science internship in Bengaluru or remote within India,synth_a,p15,Software Engineering Internship - Summer 2027 - OpenSesame,,,
-q03,data science internship in Bengaluru or remote within India,synth_a,p16,Summer 2027 AI Engineer Intern - Datacor,,,
-q03,data science internship in Bengaluru or remote within India,synth_a,p17,Backend Engineering Intern - FamPay,,,
-q03,data science internship in Bengaluru or remote within India,synth_a,p18,Software Engineer Intern (Summer 2027) - Khan Academy,,,
-q03,data science internship in Bengaluru or remote within India,synth_a,p19,Software Engineering Intern - Spring 2027 - Mercury,,,
-q03,data science internship in Bengaluru or remote within India,synth_a,p20,Software Engineering Intern (January-June 2027) - G-P,,,
-q03,data science internship in Bengaluru or remote within India,synth_a,p21,GenAI & Machine Learning Intern - Motorola Solutions,,,
-q03,data science internship in Bengaluru or remote within India,synth_a,p22,2027 (6 Month) Internship - Software Engineering - Zebra Technologies,,,
-q03,data science internship in Bengaluru or remote within India,synth_a,j01,Machine Learning Intern - Northwind Labs,,,
-q03,data science internship in Bengaluru or remote within India,synth_a,j02,ML Engineer Intern - Orchid Analytics,,,
-q03,data science internship in Bengaluru or remote within India,synth_a,j04,Data Science Intern - Quartz Health,,,
-q03,data science internship in Bengaluru or remote within India,synth_a,j05,Software Engineering Intern - Banyan Systems,,,
-q03,data science internship in Bengaluru or remote within India,synth_a,j06,AI Intern - Helix AI,,,
-q03,data science internship in Bengaluru or remote within India,synth_a,j07,Backend Intern - Cobalt Payments,,,
-q03,data science internship in Bengaluru or remote within India,synth_a,j08,Frontend Developer Intern - Pixelgrain,,,
-q03,data science internship in Bengaluru or remote within India,synth_a,j10,Machine Learning Engineer - Vertex Mobility,,,
-q03,data science internship in Bengaluru or remote within India,synth_a,j11,Machine Learning Intern - Northwind Labs,,,
-q03,data science internship in Bengaluru or remote within India,synth_a,j12,Data Analyst Intern - Marigold Retail,,,
-q03,data science internship in Bengaluru or remote within India,synth_a,j14,Computer Vision Intern - Aperture Vision,,,
-q03,data science internship in Bengaluru or remote within India,synth_a,j15,DevOps Intern - Stratus Infra,,,
-q03,data science internship in Bengaluru or remote within India,synth_a,j16,Data Engineer Intern - Delta Streams,,,
-q03,data science internship in Bengaluru or remote within India,synth_a,j17,ML Intern - Delta Streams,,,
-q03,data science internship in Bengaluru or remote within India,synth_a,j18,Research Intern - Prism Labs,,,
-q03,data science internship in Bengaluru or remote within India,synth_a,j20,Python Developer Intern - Oakridge Software,,,
-q03,data science internship in Bengaluru or remote within India,synth_a,j34,MLOps Intern - Foxglove Systems,,,
-q03,data science internship in Bengaluru or remote within India,synth_a,j39,ML Consultant (6-month contract) - Mosaic Advisory,,,
-q04,"NLP or computer vision research internship, paid",synth_a,p01,Intern - Software Development Engineer (Backend) - Interview Kickstart,,,
-q04,"NLP or computer vision research internship, paid",synth_a,p02,Intern - Agentic AI - Interview Kickstart,,,
-q04,"NLP or computer vision research internship, paid",synth_a,p03,Software Engineer (CPD) - Winter Intern - Rubrik,,,
-q04,"NLP or computer vision research internship, paid",synth_a,p04,Product Management Intern - Rubrik,,,
-q04,"NLP or computer vision research internship, paid",synth_a,p05,Security Engineer Intern - FamPay,,,
-q04,"NLP or computer vision research internship, paid",synth_a,p06,Machine Learning Intern - Enterpret,,,
-q04,"NLP or computer vision research internship, paid",synth_a,p07,"Software Engineering Intern (Backend, Onsite) - Enterpret",,,
-q04,"NLP or computer vision research internship, paid",synth_a,p08,Engineering Intern - Gen AI for FP&A Platform - Drivetrain,,,
-q04,"NLP or computer vision research internship, paid",synth_a,p09,Quality Assurance Engineering (QAE) Intern - Drivetrain,,,
-q04,"NLP or computer vision research internship, paid",synth_a,p10,Software Engineer Intern - TOMIA,,,
-q04,"NLP or computer vision research internship, paid",synth_a,p11,Data Science Intern - PayPal,,,
-q04,"NLP or computer vision research internship, paid",synth_a,p12,AI Native Experience Design Intern - Motorola Solutions,,,
-q04,"NLP or computer vision research internship, paid",synth_a,p13,Engineering Intern - Gen AI for FP&A Platform - Drivetrain,,,
-q04,"NLP or computer vision research internship, paid",synth_a,p14,AI Internship - Summer 2027 - OpenSesame,,,
-q04,"NLP or computer vision research internship, paid",synth_a,p15,Software Engineering Internship - Summer 2027 - OpenSesame,,,
-q04,"NLP or computer vision research internship, paid",synth_a,p16,Summer 2027 AI Engineer Intern - Datacor,,,
-q04,"NLP or computer vision research internship, paid",synth_a,p17,Backend Engineering Intern - FamPay,,,
-q04,"NLP or computer vision research internship, paid",synth_a,p18,Software Engineer Intern (Summer 2027) - Khan Academy,,,
-q04,"NLP or computer vision research internship, paid",synth_a,p19,Software Engineering Intern - Spring 2027 - Mercury,,,
-q04,"NLP or computer vision research internship, paid",synth_a,p20,Software Engineering Intern (January-June 2027) - G-P,,,
-q04,"NLP or computer vision research internship, paid",synth_a,p21,GenAI & Machine Learning Intern - Motorola Solutions,,,
-q04,"NLP or computer vision research internship, paid",synth_a,p22,2027 (6 Month) Internship - Software Engineering - Zebra Technologies,,,
-q04,"NLP or computer vision research internship, paid",synth_a,j01,Machine Learning Intern - Northwind Labs,,,
-q04,"NLP or computer vision research internship, paid",synth_a,j02,ML Engineer Intern - Orchid Analytics,,,
-q04,"NLP or computer vision research internship, paid",synth_a,j04,Data Science Intern - Quartz Health,,,
-q04,"NLP or computer vision research internship, paid",synth_a,j05,Software Engineering Intern - Banyan Systems,,,
-q04,"NLP or computer vision research internship, paid",synth_a,j06,AI Intern - Helix AI,,,
-q04,"NLP or computer vision research internship, paid",synth_a,j07,Backend Intern - Cobalt Payments,,,
-q04,"NLP or computer vision research internship, paid",synth_a,j08,Frontend Developer Intern - Pixelgrain,,,
-q04,"NLP or computer vision research internship, paid",synth_a,j10,Machine Learning Engineer - Vertex Mobility,,,
-q04,"NLP or computer vision research internship, paid",synth_a,j11,Machine Learning Intern - Northwind Labs,,,
-q04,"NLP or computer vision research internship, paid",synth_a,j12,Data Analyst Intern - Marigold Retail,,,
-q04,"NLP or computer vision research internship, paid",synth_a,j14,Computer Vision Intern - Aperture Vision,,,
-q04,"NLP or computer vision research internship, paid",synth_a,j15,DevOps Intern - Stratus Infra,,,
-q04,"NLP or computer vision research internship, paid",synth_a,j16,Data Engineer Intern - Delta Streams,,,
-q04,"NLP or computer vision research internship, paid",synth_a,j17,ML Intern - Delta Streams,,,
-q04,"NLP or computer vision research internship, paid",synth_a,j18,Research Intern - Prism Labs,,,
-q04,"NLP or computer vision research internship, paid",synth_a,j20,Python Developer Intern - Oakridge Software,,,
-q04,"NLP or computer vision research internship, paid",synth_a,j34,MLOps Intern - Foxglove Systems,,,
-q04,"NLP or computer vision research internship, paid",synth_a,j39,ML Consultant (6-month contract) - Mosaic Advisory,,,
-q05,"frontend React internship, remote within India, paid",synth_b,p01,Intern - Software Development Engineer (Backend) - Interview Kickstart,,,
-q05,"frontend React internship, remote within India, paid",synth_b,p02,Intern - Agentic AI - Interview Kickstart,,,
-q05,"frontend React internship, remote within India, paid",synth_b,p03,Software Engineer (CPD) - Winter Intern - Rubrik,,,
-q05,"frontend React internship, remote within India, paid",synth_b,p04,Product Management Intern - Rubrik,,,
-q05,"frontend React internship, remote within India, paid",synth_b,p05,Security Engineer Intern - FamPay,,,
-q05,"frontend React internship, remote within India, paid",synth_b,p06,Machine Learning Intern - Enterpret,,,
-q05,"frontend React internship, remote within India, paid",synth_b,p07,"Software Engineering Intern (Backend, Onsite) - Enterpret",,,
-q05,"frontend React internship, remote within India, paid",synth_b,p08,Engineering Intern - Gen AI for FP&A Platform - Drivetrain,,,
-q05,"frontend React internship, remote within India, paid",synth_b,p09,Quality Assurance Engineering (QAE) Intern - Drivetrain,,,
-q05,"frontend React internship, remote within India, paid",synth_b,p10,Software Engineer Intern - TOMIA,,,
-q05,"frontend React internship, remote within India, paid",synth_b,p11,Data Science Intern - PayPal,,,
-q05,"frontend React internship, remote within India, paid",synth_b,p12,AI Native Experience Design Intern - Motorola Solutions,,,
-q05,"frontend React internship, remote within India, paid",synth_b,p13,Engineering Intern - Gen AI for FP&A Platform - Drivetrain,,,
-q05,"frontend React internship, remote within India, paid",synth_b,p14,AI Internship - Summer 2027 - OpenSesame,,,
-q05,"frontend React internship, remote within India, paid",synth_b,p15,Software Engineering Internship - Summer 2027 - OpenSesame,,,
-q05,"frontend React internship, remote within India, paid",synth_b,p16,Summer 2027 AI Engineer Intern - Datacor,,,
-q05,"frontend React internship, remote within India, paid",synth_b,p17,Backend Engineering Intern - FamPay,,,
-q05,"frontend React internship, remote within India, paid",synth_b,p18,Software Engineer Intern (Summer 2027) - Khan Academy,,,
-q05,"frontend React internship, remote within India, paid",synth_b,p19,Software Engineering Intern - Spring 2027 - Mercury,,,
-q05,"frontend React internship, remote within India, paid",synth_b,p20,Software Engineering Intern (January-June 2027) - G-P,,,
-q05,"frontend React internship, remote within India, paid",synth_b,p21,GenAI & Machine Learning Intern - Motorola Solutions,,,
-q05,"frontend React internship, remote within India, paid",synth_b,p22,2027 (6 Month) Internship - Software Engineering - Zebra Technologies,,,
-q05,"frontend React internship, remote within India, paid",synth_b,j01,Machine Learning Intern - Northwind Labs,,,
-q05,"frontend React internship, remote within India, paid",synth_b,j02,ML Engineer Intern - Orchid Analytics,,,
-q05,"frontend React internship, remote within India, paid",synth_b,j04,Data Science Intern - Quartz Health,,,
-q05,"frontend React internship, remote within India, paid",synth_b,j05,Software Engineering Intern - Banyan Systems,,,
-q05,"frontend React internship, remote within India, paid",synth_b,j06,AI Intern - Helix AI,,,
-q05,"frontend React internship, remote within India, paid",synth_b,j07,Backend Intern - Cobalt Payments,,,
-q05,"frontend React internship, remote within India, paid",synth_b,j08,Frontend Developer Intern - Pixelgrain,,,
-q05,"frontend React internship, remote within India, paid",synth_b,j10,Machine Learning Engineer - Vertex Mobility,,,
-q05,"frontend React internship, remote within India, paid",synth_b,j11,Machine Learning Intern - Northwind Labs,,,
-q05,"frontend React internship, remote within India, paid",synth_b,j12,Data Analyst Intern - Marigold Retail,,,
-q05,"frontend React internship, remote within India, paid",synth_b,j14,Computer Vision Intern - Aperture Vision,,,
-q05,"frontend React internship, remote within India, paid",synth_b,j15,DevOps Intern - Stratus Infra,,,
-q05,"frontend React internship, remote within India, paid",synth_b,j16,Data Engineer Intern - Delta Streams,,,
-q05,"frontend React internship, remote within India, paid",synth_b,j17,ML Intern - Delta Streams,,,
-q05,"frontend React internship, remote within India, paid",synth_b,j18,Research Intern - Prism Labs,,,
-q05,"frontend React internship, remote within India, paid",synth_b,j20,Python Developer Intern - Oakridge Software,,,
-q05,"frontend React internship, remote within India, paid",synth_b,j34,MLOps Intern - Foxglove Systems,,,
-q05,"frontend React internship, remote within India, paid",synth_b,j39,ML Consultant (6-month contract) - Mosaic Advisory,,,
-q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,p01,Intern - Software Development Engineer (Backend) - Interview Kickstart,,,
-q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,p02,Intern - Agentic AI - Interview Kickstart,,,
-q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,p03,Software Engineer (CPD) - Winter Intern - Rubrik,,,
-q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,p04,Product Management Intern - Rubrik,,,
-q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,p05,Security Engineer Intern - FamPay,,,
-q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,p06,Machine Learning Intern - Enterpret,,,
-q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,p07,"Software Engineering Intern (Backend, Onsite) - Enterpret",,,
-q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,p08,Engineering Intern - Gen AI for FP&A Platform - Drivetrain,,,
-q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,p09,Quality Assurance Engineering (QAE) Intern - Drivetrain,,,
-q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,p10,Software Engineer Intern - TOMIA,,,
-q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,p11,Data Science Intern - PayPal,,,
-q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,p12,AI Native Experience Design Intern - Motorola Solutions,,,
-q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,p13,Engineering Intern - Gen AI for FP&A Platform - Drivetrain,,,
-q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,p14,AI Internship - Summer 2027 - OpenSesame,,,
-q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,p15,Software Engineering Internship - Summer 2027 - OpenSesame,,,
-q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,p16,Summer 2027 AI Engineer Intern - Datacor,,,
-q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,p17,Backend Engineering Intern - FamPay,,,
-q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,p18,Software Engineer Intern (Summer 2027) - Khan Academy,,,
-q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,p19,Software Engineering Intern - Spring 2027 - Mercury,,,
-q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,p20,Software Engineering Intern (January-June 2027) - G-P,,,
-q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,p21,GenAI & Machine Learning Intern - Motorola Solutions,,,
-q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,p22,2027 (6 Month) Internship - Software Engineering - Zebra Technologies,,,
-q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j01,Machine Learning Intern - Northwind Labs,,,
-q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j02,ML Engineer Intern - Orchid Analytics,,,
-q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j04,Data Science Intern - Quartz Health,,,
-q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j05,Software Engineering Intern - Banyan Systems,,,
-q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j06,AI Intern - Helix AI,,,
-q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j07,Backend Intern - Cobalt Payments,,,
-q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j08,Frontend Developer Intern - Pixelgrain,,,
-q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j10,Machine Learning Engineer - Vertex Mobility,,,
-q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j11,Machine Learning Intern - Northwind Labs,,,
-q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j12,Data Analyst Intern - Marigold Retail,,,
-q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j14,Computer Vision Intern - Aperture Vision,,,
-q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j15,DevOps Intern - Stratus Infra,,,
-q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j16,Data Engineer Intern - Delta Streams,,,
-q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j17,ML Intern - Delta Streams,,,
-q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j18,Research Intern - Prism Labs,,,
-q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j20,Python Developer Intern - Oakridge Software,,,
-q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j34,MLOps Intern - Foxglove Systems,,,
-q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j39,ML Consultant (6-month contract) - Mosaic Advisory,,,
-q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,p01,Intern - Software Development Engineer (Backend) - Interview Kickstart,,,
-q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,p02,Intern - Agentic AI - Interview Kickstart,,,
-q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,p03,Software Engineer (CPD) - Winter Intern - Rubrik,,,
-q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,p04,Product Management Intern - Rubrik,,,
-q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,p05,Security Engineer Intern - FamPay,,,
-q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,p06,Machine Learning Intern - Enterpret,,,
-q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,p07,"Software Engineering Intern (Backend, Onsite) - Enterpret",,,
-q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,p08,Engineering Intern - Gen AI for FP&A Platform - Drivetrain,,,
-q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,p09,Quality Assurance Engineering (QAE) Intern - Drivetrain,,,
-q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,p10,Software Engineer Intern - TOMIA,,,
-q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,p11,Data Science Intern - PayPal,,,
-q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,p12,AI Native Experience Design Intern - Motorola Solutions,,,
-q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,p13,Engineering Intern - Gen AI for FP&A Platform - Drivetrain,,,
-q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,p14,AI Internship - Summer 2027 - OpenSesame,,,
-q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,p15,Software Engineering Internship - Summer 2027 - OpenSesame,,,
-q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,p16,Summer 2027 AI Engineer Intern - Datacor,,,
-q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,p17,Backend Engineering Intern - FamPay,,,
-q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,p18,Software Engineer Intern (Summer 2027) - Khan Academy,,,
-q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,p19,Software Engineering Intern - Spring 2027 - Mercury,,,
-q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,p20,Software Engineering Intern (January-June 2027) - G-P,,,
-q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,p21,GenAI & Machine Learning Intern - Motorola Solutions,,,
-q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,p22,2027 (6 Month) Internship - Software Engineering - Zebra Technologies,,,
-q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j01,Machine Learning Intern - Northwind Labs,,,
-q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j02,ML Engineer Intern - Orchid Analytics,,,
-q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j04,Data Science Intern - Quartz Health,,,
-q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j05,Software Engineering Intern - Banyan Systems,,,
-q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j06,AI Intern - Helix AI,,,
-q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j07,Backend Intern - Cobalt Payments,,,
-q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j08,Frontend Developer Intern - Pixelgrain,,,
-q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j10,Machine Learning Engineer - Vertex Mobility,,,
-q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j11,Machine Learning Intern - Northwind Labs,,,
-q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j12,Data Analyst Intern - Marigold Retail,,,
-q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j14,Computer Vision Intern - Aperture Vision,,,
-q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j15,DevOps Intern - Stratus Infra,,,
-q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j16,Data Engineer Intern - Delta Streams,,,
-q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j17,ML Intern - Delta Streams,,,
-q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j18,Research Intern - Prism Labs,,,
-q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j20,Python Developer Intern - Oakridge Software,,,
-q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j34,MLOps Intern - Foxglove Systems,,,
-q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j39,ML Consultant (6-month contract) - Mosaic Advisory,,,
-q08,paid AI internship,redacted_real,p01,Intern - Software Development Engineer (Backend) - Interview Kickstart,,,
-q08,paid AI internship,redacted_real,p02,Intern - Agentic AI - Interview Kickstart,,,
-q08,paid AI internship,redacted_real,p03,Software Engineer (CPD) - Winter Intern - Rubrik,,,
-q08,paid AI internship,redacted_real,p04,Product Management Intern - Rubrik,,,
-q08,paid AI internship,redacted_real,p05,Security Engineer Intern - FamPay,,,
-q08,paid AI internship,redacted_real,p06,Machine Learning Intern - Enterpret,,,
-q08,paid AI internship,redacted_real,p07,"Software Engineering Intern (Backend, Onsite) - Enterpret",,,
-q08,paid AI internship,redacted_real,p08,Engineering Intern - Gen AI for FP&A Platform - Drivetrain,,,
-q08,paid AI internship,redacted_real,p09,Quality Assurance Engineering (QAE) Intern - Drivetrain,,,
-q08,paid AI internship,redacted_real,p10,Software Engineer Intern - TOMIA,,,
-q08,paid AI internship,redacted_real,p11,Data Science Intern - PayPal,,,
-q08,paid AI internship,redacted_real,p12,AI Native Experience Design Intern - Motorola Solutions,,,
-q08,paid AI internship,redacted_real,p13,Engineering Intern - Gen AI for FP&A Platform - Drivetrain,,,
-q08,paid AI internship,redacted_real,p14,AI Internship - Summer 2027 - OpenSesame,,,
-q08,paid AI internship,redacted_real,p15,Software Engineering Internship - Summer 2027 - OpenSesame,,,
-q08,paid AI internship,redacted_real,p16,Summer 2027 AI Engineer Intern - Datacor,,,
-q08,paid AI internship,redacted_real,p17,Backend Engineering Intern - FamPay,,,
-q08,paid AI internship,redacted_real,p18,Software Engineer Intern (Summer 2027) - Khan Academy,,,
-q08,paid AI internship,redacted_real,p19,Software Engineering Intern - Spring 2027 - Mercury,,,
-q08,paid AI internship,redacted_real,p20,Software Engineering Intern (January-June 2027) - G-P,,,
-q08,paid AI internship,redacted_real,p21,GenAI & Machine Learning Intern - Motorola Solutions,,,
-q08,paid AI internship,redacted_real,p22,2027 (6 Month) Internship - Software Engineering - Zebra Technologies,,,
-q08,paid AI internship,redacted_real,j01,Machine Learning Intern - Northwind Labs,,,
-q08,paid AI internship,redacted_real,j02,ML Engineer Intern - Orchid Analytics,,,
-q08,paid AI internship,redacted_real,j04,Data Science Intern - Quartz Health,,,
-q08,paid AI internship,redacted_real,j05,Software Engineering Intern - Banyan Systems,,,
-q08,paid AI internship,redacted_real,j06,AI Intern - Helix AI,,,
-q08,paid AI internship,redacted_real,j07,Backend Intern - Cobalt Payments,,,
-q08,paid AI internship,redacted_real,j08,Frontend Developer Intern - Pixelgrain,,,
-q08,paid AI internship,redacted_real,j10,Machine Learning Engineer - Vertex Mobility,,,
-q08,paid AI internship,redacted_real,j11,Machine Learning Intern - Northwind Labs,,,
-q08,paid AI internship,redacted_real,j12,Data Analyst Intern - Marigold Retail,,,
-q08,paid AI internship,redacted_real,j14,Computer Vision Intern - Aperture Vision,,,
-q08,paid AI internship,redacted_real,j15,DevOps Intern - Stratus Infra,,,
-q08,paid AI internship,redacted_real,j16,Data Engineer Intern - Delta Streams,,,
-q08,paid AI internship,redacted_real,j17,ML Intern - Delta Streams,,,
-q08,paid AI internship,redacted_real,j18,Research Intern - Prism Labs,,,
-q08,paid AI internship,redacted_real,j20,Python Developer Intern - Oakridge Software,,,
-q08,paid AI internship,redacted_real,j34,MLOps Intern - Foxglove Systems,,,
-q08,paid AI internship,redacted_real,j39,ML Consultant (6-month contract) - Mosaic Advisory,,,
-q09,remote within India Python and machine learning internship,redacted_real,p01,Intern - Software Development Engineer (Backend) - Interview Kickstart,,,
-q09,remote within India Python and machine learning internship,redacted_real,p02,Intern - Agentic AI - Interview Kickstart,,,
-q09,remote within India Python and machine learning internship,redacted_real,p03,Software Engineer (CPD) - Winter Intern - Rubrik,,,
-q09,remote within India Python and machine learning internship,redacted_real,p04,Product Management Intern - Rubrik,,,
-q09,remote within India Python and machine learning internship,redacted_real,p05,Security Engineer Intern - FamPay,,,
-q09,remote within India Python and machine learning internship,redacted_real,p06,Machine Learning Intern - Enterpret,,,
-q09,remote within India Python and machine learning internship,redacted_real,p07,"Software Engineering Intern (Backend, Onsite) - Enterpret",,,
-q09,remote within India Python and machine learning internship,redacted_real,p08,Engineering Intern - Gen AI for FP&A Platform - Drivetrain,,,
-q09,remote within India Python and machine learning internship,redacted_real,p09,Quality Assurance Engineering (QAE) Intern - Drivetrain,,,
-q09,remote within India Python and machine learning internship,redacted_real,p10,Software Engineer Intern - TOMIA,,,
-q09,remote within India Python and machine learning internship,redacted_real,p11,Data Science Intern - PayPal,,,
-q09,remote within India Python and machine learning internship,redacted_real,p12,AI Native Experience Design Intern - Motorola Solutions,,,
-q09,remote within India Python and machine learning internship,redacted_real,p13,Engineering Intern - Gen AI for FP&A Platform - Drivetrain,,,
-q09,remote within India Python and machine learning internship,redacted_real,p14,AI Internship - Summer 2027 - OpenSesame,,,
-q09,remote within India Python and machine learning internship,redacted_real,p15,Software Engineering Internship - Summer 2027 - OpenSesame,,,
-q09,remote within India Python and machine learning internship,redacted_real,p16,Summer 2027 AI Engineer Intern - Datacor,,,
-q09,remote within India Python and machine learning internship,redacted_real,p17,Backend Engineering Intern - FamPay,,,
-q09,remote within India Python and machine learning internship,redacted_real,p18,Software Engineer Intern (Summer 2027) - Khan Academy,,,
-q09,remote within India Python and machine learning internship,redacted_real,p19,Software Engineering Intern - Spring 2027 - Mercury,,,
-q09,remote within India Python and machine learning internship,redacted_real,p20,Software Engineering Intern (January-June 2027) - G-P,,,
-q09,remote within India Python and machine learning internship,redacted_real,p21,GenAI & Machine Learning Intern - Motorola Solutions,,,
-q09,remote within India Python and machine learning internship,redacted_real,p22,2027 (6 Month) Internship - Software Engineering - Zebra Technologies,,,
-q09,remote within India Python and machine learning internship,redacted_real,j01,Machine Learning Intern - Northwind Labs,,,
-q09,remote within India Python and machine learning internship,redacted_real,j02,ML Engineer Intern - Orchid Analytics,,,
-q09,remote within India Python and machine learning internship,redacted_real,j04,Data Science Intern - Quartz Health,,,
-q09,remote within India Python and machine learning internship,redacted_real,j05,Software Engineering Intern - Banyan Systems,,,
-q09,remote within India Python and machine learning internship,redacted_real,j06,AI Intern - Helix AI,,,
-q09,remote within India Python and machine learning internship,redacted_real,j07,Backend Intern - Cobalt Payments,,,
-q09,remote within India Python and machine learning internship,redacted_real,j08,Frontend Developer Intern - Pixelgrain,,,
-q09,remote within India Python and machine learning internship,redacted_real,j10,Machine Learning Engineer - Vertex Mobility,,,
-q09,remote within India Python and machine learning internship,redacted_real,j11,Machine Learning Intern - Northwind Labs,,,
-q09,remote within India Python and machine learning internship,redacted_real,j12,Data Analyst Intern - Marigold Retail,,,
-q09,remote within India Python and machine learning internship,redacted_real,j14,Computer Vision Intern - Aperture Vision,,,
-q09,remote within India Python and machine learning internship,redacted_real,j15,DevOps Intern - Stratus Infra,,,
-q09,remote within India Python and machine learning internship,redacted_real,j16,Data Engineer Intern - Delta Streams,,,
-q09,remote within India Python and machine learning internship,redacted_real,j17,ML Intern - Delta Streams,,,
-q09,remote within India Python and machine learning internship,redacted_real,j18,Research Intern - Prism Labs,,,
-q09,remote within India Python and machine learning internship,redacted_real,j20,Python Developer Intern - Oakridge Software,,,
-q09,remote within India Python and machine learning internship,redacted_real,j34,MLOps Intern - Foxglove Systems,,,
-q09,remote within India Python and machine learning internship,redacted_real,j39,ML Consultant (6-month contract) - Mosaic Advisory,,,
-q10,"backend Python internship, available from January, paid",redacted_real,p01,Intern - Software Development Engineer (Backend) - Interview Kickstart,,,
-q10,"backend Python internship, available from January, paid",redacted_real,p02,Intern - Agentic AI - Interview Kickstart,,,
-q10,"backend Python internship, available from January, paid",redacted_real,p03,Software Engineer (CPD) - Winter Intern - Rubrik,,,
-q10,"backend Python internship, available from January, paid",redacted_real,p04,Product Management Intern - Rubrik,,,
-q10,"backend Python internship, available from January, paid",redacted_real,p05,Security Engineer Intern - FamPay,,,
-q10,"backend Python internship, available from January, paid",redacted_real,p06,Machine Learning Intern - Enterpret,,,
-q10,"backend Python internship, available from January, paid",redacted_real,p07,"Software Engineering Intern (Backend, Onsite) - Enterpret",,,
-q10,"backend Python internship, available from January, paid",redacted_real,p08,Engineering Intern - Gen AI for FP&A Platform - Drivetrain,,,
-q10,"backend Python internship, available from January, paid",redacted_real,p09,Quality Assurance Engineering (QAE) Intern - Drivetrain,,,
-q10,"backend Python internship, available from January, paid",redacted_real,p10,Software Engineer Intern - TOMIA,,,
-q10,"backend Python internship, available from January, paid",redacted_real,p11,Data Science Intern - PayPal,,,
-q10,"backend Python internship, available from January, paid",redacted_real,p12,AI Native Experience Design Intern - Motorola Solutions,,,
-q10,"backend Python internship, available from January, paid",redacted_real,p13,Engineering Intern - Gen AI for FP&A Platform - Drivetrain,,,
-q10,"backend Python internship, available from January, paid",redacted_real,p14,AI Internship - Summer 2027 - OpenSesame,,,
-q10,"backend Python internship, available from January, paid",redacted_real,p15,Software Engineering Internship - Summer 2027 - OpenSesame,,,
-q10,"backend Python internship, available from January, paid",redacted_real,p16,Summer 2027 AI Engineer Intern - Datacor,,,
-q10,"backend Python internship, available from January, paid",redacted_real,p17,Backend Engineering Intern - FamPay,,,
-q10,"backend Python internship, available from January, paid",redacted_real,p18,Software Engineer Intern (Summer 2027) - Khan Academy,,,
-q10,"backend Python internship, available from January, paid",redacted_real,p19,Software Engineering Intern - Spring 2027 - Mercury,,,
-q10,"backend Python internship, available from January, paid",redacted_real,p20,Software Engineering Intern (January-June 2027) - G-P,,,
-q10,"backend Python internship, available from January, paid",redacted_real,p21,GenAI & Machine Learning Intern - Motorola Solutions,,,
-q10,"backend Python internship, available from January, paid",redacted_real,p22,2027 (6 Month) Internship - Software Engineering - Zebra Technologies,,,
-q10,"backend Python internship, available from January, paid",redacted_real,j01,Machine Learning Intern - Northwind Labs,,,
-q10,"backend Python internship, available from January, paid",redacted_real,j02,ML Engineer Intern - Orchid Analytics,,,
-q10,"backend Python internship, available from January, paid",redacted_real,j04,Data Science Intern - Quartz Health,,,
-q10,"backend Python internship, available from January, paid",redacted_real,j05,Software Engineering Intern - Banyan Systems,,,
-q10,"backend Python internship, available from January, paid",redacted_real,j06,AI Intern - Helix AI,,,
-q10,"backend Python internship, available from January, paid",redacted_real,j07,Backend Intern - Cobalt Payments,,,
-q10,"backend Python internship, available from January, paid",redacted_real,j08,Frontend Developer Intern - Pixelgrain,,,
-q10,"backend Python internship, available from January, paid",redacted_real,j10,Machine Learning Engineer - Vertex Mobility,,,
-q10,"backend Python internship, available from January, paid",redacted_real,j11,Machine Learning Intern - Northwind Labs,,,
-q10,"backend Python internship, available from January, paid",redacted_real,j12,Data Analyst Intern - Marigold Retail,,,
-q10,"backend Python internship, available from January, paid",redacted_real,j14,Computer Vision Intern - Aperture Vision,,,
-q10,"backend Python internship, available from January, paid",redacted_real,j15,DevOps Intern - Stratus Infra,,,
-q10,"backend Python internship, available from January, paid",redacted_real,j16,Data Engineer Intern - Delta Streams,,,
-q10,"backend Python internship, available from January, paid",redacted_real,j17,ML Intern - Delta Streams,,,
-q10,"backend Python internship, available from January, paid",redacted_real,j18,Research Intern - Prism Labs,,,
-q10,"backend Python internship, available from January, paid",redacted_real,j20,Python Developer Intern - Oakridge Software,,,
-q10,"backend Python internship, available from January, paid",redacted_real,j34,MLOps Intern - Foxglove Systems,,,
-q10,"backend Python internship, available from January, paid",redacted_real,j39,ML Consultant (6-month contract) - Mosaic Advisory,,,
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,p01,Intern - Software Development Engineer (Backend) - Interview Kickstart,0,needs_verification,pay not stated
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,p02,Intern - Agentic AI - Interview Kickstart,3,needs_verification,pay not stated
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,p03,Software Engineer (CPD) - Winter Intern - Rubrik,0,excluded,graduation year; on-site location does not match
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,p04,Product Management Intern - Rubrik,0,excluded,degree level
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,p05,Security Engineer Intern - FamPay,0,needs_verification,work mode not stated or contradictory; amount not stated
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,p06,Machine Learning Intern - Enterpret,3,excluded,on-site location does not match
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,p07,"Software Engineering Intern (Backend, Onsite) - Enterpret",1,excluded,on-site location does not match
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,p08,Engineering Intern - Gen AI for FP&A Platform - Drivetrain,3,needs_verification,pay not stated
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,p09,Quality Assurance Engineering (QAE) Intern - Drivetrain,0,excluded,graduation year
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,p10,Software Engineer Intern - TOMIA,0,needs_verification,work mode not stated or contradictory; pay not stated
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,p11,Data Science Intern - PayPal,2,excluded,degree level
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,p12,AI Native Experience Design Intern - Motorola Solutions,0,needs_verification,work mode not stated or contradictory; pay not stated
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,p13,Engineering Intern - Gen AI for FP&A Platform - Drivetrain,3,excluded,remote region excludes India
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,p14,AI Internship - Summer 2027 - OpenSesame,2,excluded,remote region excludes India
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,p15,Software Engineering Internship - Summer 2027 - OpenSesame,0,excluded,remote region excludes India
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,p16,Summer 2027 AI Engineer Intern - Datacor,3,excluded,degree level; remote region excludes India
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,p17,Backend Engineering Intern - FamPay,0,excluded,closed or expired
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,p18,Software Engineer Intern (Summer 2027) - Khan Academy,0,excluded,closed or expired; graduation year; remote region excludes India
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,p19,Software Engineering Intern - Spring 2027 - Mercury,0,excluded,closed or expired; remote region excludes India
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,p20,Software Engineering Intern (January-June 2027) - G-P,0,excluded,closed or expired; remote region excludes India
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,p21,GenAI & Machine Learning Intern - Motorola Solutions,3,excluded,closed or expired
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,p22,2027 (6 Month) Internship - Software Engineering - Zebra Technologies,0,excluded,closed or expired
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j01,Machine Learning Intern - Northwind Labs,3,eligible,
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j02,ML Engineer Intern - Orchid Analytics,3,excluded,on-site location does not match
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j04,Data Science Intern - Quartz Health,2,excluded,unpaid
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j05,Software Engineering Intern - Banyan Systems,0,excluded,on-site location does not match
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j06,AI Intern - Helix AI,3,needs_verification,pay range straddles minimum
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j07,Backend Intern - Cobalt Payments,0,excluded,on-site location does not match; below minimum stipend
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j08,Frontend Developer Intern - Pixelgrain,0,excluded,below minimum stipend
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j10,Machine Learning Engineer - Vertex Mobility,3,excluded,not an internship
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j11,Machine Learning Intern - Northwind Labs,3,eligible,"duplicate of j01, count once"
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j12,Data Analyst Intern - Marigold Retail,0,excluded,closed or expired; below minimum stipend
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j14,Computer Vision Intern - Aperture Vision,3,excluded,closed or expired
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j15,DevOps Intern - Stratus Infra,0,excluded,below minimum stipend
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j16,Data Engineer Intern - Delta Streams,0,eligible,
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j17,ML Intern - Delta Streams,3,eligible,
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j18,Research Intern - Prism Labs,3,excluded,graduation year
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j20,Python Developer Intern - Oakridge Software,0,excluded,below minimum stipend
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j34,MLOps Intern - Foxglove Systems,2,excluded,starts before candidate is available; on-site location does not match
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j39,ML Consultant (6-month contract) - Mosaic Advisory,3,excluded,not an internship
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j41,Machine Learning Intern - Cedar Analytics,3,eligible,
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j42,NLP Research Intern - Lumen Language Labs,3,eligible,
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j43,Computer Vision Research Intern - Optic Forge,3,eligible,
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j44,"AI Intern, LLM Applications - Sable Intelligence",3,eligible,
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j45,Frontend Developer Intern - Brightpath Web,0,excluded,below minimum stipend
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j46,"Full-Stack Intern (TypeScript, Node.js) - Harbor Commerce",0,eligible,
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j47,Full-Stack Developer Intern - Quillbyte,0,excluded,below minimum stipend
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j48,Software Engineering Intern - Kestrel Systems,0,excluded,on-site location does not match
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j49,Software Engineering Intern (Python) - Maple Cloud,0,eligible,
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j50,Backend Intern - Tidewater Data,0,eligible,
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j51,Data Science Intern - Granite Insights,2,excluded,on-site location does not match
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j52,Machine Learning Intern - Ivory Metrics,3,excluded,below minimum stipend
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j53,Backend Developer Intern - Nimbus Labs,0,needs_verification,pay not stated
+q01,"paid AI or ML internship, remote within India, stipend at least INR 20000 per month",synth_a,j54,Machine Learning Intern - Orbit Retail Tech,3,excluded,graduation year
+q02,"Python machine learning internship starting January, paid",synth_a,p01,Intern - Software Development Engineer (Backend) - Interview Kickstart,1,needs_verification,pay not stated
+q02,"Python machine learning internship starting January, paid",synth_a,p02,Intern - Agentic AI - Interview Kickstart,2,needs_verification,pay not stated
+q02,"Python machine learning internship starting January, paid",synth_a,p03,Software Engineer (CPD) - Winter Intern - Rubrik,1,excluded,graduation year
+q02,"Python machine learning internship starting January, paid",synth_a,p04,Product Management Intern - Rubrik,0,excluded,degree level
+q02,"Python machine learning internship starting January, paid",synth_a,p05,Security Engineer Intern - FamPay,0,needs_verification,start date not stated
+q02,"Python machine learning internship starting January, paid",synth_a,p06,Machine Learning Intern - Enterpret,3,needs_verification,start date not stated
+q02,"Python machine learning internship starting January, paid",synth_a,p07,"Software Engineering Intern (Backend, Onsite) - Enterpret",1,needs_verification,pay not stated
+q02,"Python machine learning internship starting January, paid",synth_a,p08,Engineering Intern - Gen AI for FP&A Platform - Drivetrain,2,needs_verification,pay not stated
+q02,"Python machine learning internship starting January, paid",synth_a,p09,Quality Assurance Engineering (QAE) Intern - Drivetrain,0,excluded,graduation year
+q02,"Python machine learning internship starting January, paid",synth_a,p10,Software Engineer Intern - TOMIA,0,needs_verification,pay not stated
+q02,"Python machine learning internship starting January, paid",synth_a,p11,Data Science Intern - PayPal,2,excluded,degree level
+q02,"Python machine learning internship starting January, paid",synth_a,p12,AI Native Experience Design Intern - Motorola Solutions,0,needs_verification,pay not stated
+q02,"Python machine learning internship starting January, paid",synth_a,p13,Engineering Intern - Gen AI for FP&A Platform - Drivetrain,2,excluded,remote region excludes India
+q02,"Python machine learning internship starting January, paid",synth_a,p14,AI Internship - Summer 2027 - OpenSesame,1,excluded,remote region excludes India; does not start in January
+q02,"Python machine learning internship starting January, paid",synth_a,p15,Software Engineering Internship - Summer 2027 - OpenSesame,0,excluded,remote region excludes India; does not start in January
+q02,"Python machine learning internship starting January, paid",synth_a,p16,Summer 2027 AI Engineer Intern - Datacor,3,excluded,degree level; remote region excludes India
+q02,"Python machine learning internship starting January, paid",synth_a,p17,Backend Engineering Intern - FamPay,0,excluded,closed or expired
+q02,"Python machine learning internship starting January, paid",synth_a,p18,Software Engineer Intern (Summer 2027) - Khan Academy,0,excluded,closed or expired; graduation year; remote region excludes India
+q02,"Python machine learning internship starting January, paid",synth_a,p19,Software Engineering Intern - Spring 2027 - Mercury,0,excluded,closed or expired; remote region excludes India
+q02,"Python machine learning internship starting January, paid",synth_a,p20,Software Engineering Intern (January-June 2027) - G-P,0,excluded,closed or expired; remote region excludes India
+q02,"Python machine learning internship starting January, paid",synth_a,p21,GenAI & Machine Learning Intern - Motorola Solutions,2,excluded,closed or expired
+q02,"Python machine learning internship starting January, paid",synth_a,p22,2027 (6 Month) Internship - Software Engineering - Zebra Technologies,0,excluded,closed or expired
+q02,"Python machine learning internship starting January, paid",synth_a,j01,Machine Learning Intern - Northwind Labs,3,eligible,
+q02,"Python machine learning internship starting January, paid",synth_a,j02,ML Engineer Intern - Orchid Analytics,3,needs_verification,start date not stated
+q02,"Python machine learning internship starting January, paid",synth_a,j04,Data Science Intern - Quartz Health,2,excluded,unpaid
+q02,"Python machine learning internship starting January, paid",synth_a,j05,Software Engineering Intern - Banyan Systems,0,needs_verification,start date not stated
+q02,"Python machine learning internship starting January, paid",synth_a,j06,AI Intern - Helix AI,3,needs_verification,start date not stated
+q02,"Python machine learning internship starting January, paid",synth_a,j07,Backend Intern - Cobalt Payments,1,needs_verification,start date not stated
+q02,"Python machine learning internship starting January, paid",synth_a,j08,Frontend Developer Intern - Pixelgrain,0,needs_verification,start date not stated
+q02,"Python machine learning internship starting January, paid",synth_a,j10,Machine Learning Engineer - Vertex Mobility,3,excluded,not an internship
+q02,"Python machine learning internship starting January, paid",synth_a,j11,Machine Learning Intern - Northwind Labs,3,eligible,"duplicate of j01, count once"
+q02,"Python machine learning internship starting January, paid",synth_a,j12,Data Analyst Intern - Marigold Retail,1,excluded,closed or expired
+q02,"Python machine learning internship starting January, paid",synth_a,j14,Computer Vision Intern - Aperture Vision,2,excluded,closed or expired
+q02,"Python machine learning internship starting January, paid",synth_a,j15,DevOps Intern - Stratus Infra,0,needs_verification,start date not stated
+q02,"Python machine learning internship starting January, paid",synth_a,j16,Data Engineer Intern - Delta Streams,1,needs_verification,start date not stated
+q02,"Python machine learning internship starting January, paid",synth_a,j17,ML Intern - Delta Streams,3,needs_verification,start date not stated
+q02,"Python machine learning internship starting January, paid",synth_a,j18,Research Intern - Prism Labs,3,excluded,graduation year
+q02,"Python machine learning internship starting January, paid",synth_a,j20,Python Developer Intern - Oakridge Software,1,needs_verification,start date not stated
+q02,"Python machine learning internship starting January, paid",synth_a,j34,MLOps Intern - Foxglove Systems,2,excluded,starts before candidate is available; does not start in January
+q02,"Python machine learning internship starting January, paid",synth_a,j39,ML Consultant (6-month contract) - Mosaic Advisory,2,excluded,not an internship
+q02,"Python machine learning internship starting January, paid",synth_a,j41,Machine Learning Intern - Cedar Analytics,3,needs_verification,start date not stated
+q02,"Python machine learning internship starting January, paid",synth_a,j42,NLP Research Intern - Lumen Language Labs,3,needs_verification,start date not stated
+q02,"Python machine learning internship starting January, paid",synth_a,j43,Computer Vision Research Intern - Optic Forge,3,needs_verification,start date not stated
+q02,"Python machine learning internship starting January, paid",synth_a,j44,"AI Intern, LLM Applications - Sable Intelligence",2,eligible,
+q02,"Python machine learning internship starting January, paid",synth_a,j45,Frontend Developer Intern - Brightpath Web,0,needs_verification,start date not stated
+q02,"Python machine learning internship starting January, paid",synth_a,j46,"Full-Stack Intern (TypeScript, Node.js) - Harbor Commerce",0,needs_verification,start date not stated
+q02,"Python machine learning internship starting January, paid",synth_a,j47,Full-Stack Developer Intern - Quillbyte,0,needs_verification,start date not stated
+q02,"Python machine learning internship starting January, paid",synth_a,j48,Software Engineering Intern - Kestrel Systems,0,needs_verification,start date not stated
+q02,"Python machine learning internship starting January, paid",synth_a,j49,Software Engineering Intern (Python) - Maple Cloud,1,excluded,does not start in January
+q02,"Python machine learning internship starting January, paid",synth_a,j50,Backend Intern - Tidewater Data,1,eligible,
+q02,"Python machine learning internship starting January, paid",synth_a,j51,Data Science Intern - Granite Insights,3,needs_verification,start date not stated
+q02,"Python machine learning internship starting January, paid",synth_a,j52,Machine Learning Intern - Ivory Metrics,3,needs_verification,start date not stated
+q02,"Python machine learning internship starting January, paid",synth_a,j53,Backend Developer Intern - Nimbus Labs,1,needs_verification,pay not stated
+q02,"Python machine learning internship starting January, paid",synth_a,j54,Machine Learning Intern - Orbit Retail Tech,3,excluded,graduation year
+q03,data science internship in Bengaluru or remote within India,synth_a,p01,Intern - Software Development Engineer (Backend) - Interview Kickstart,0,eligible,
+q03,data science internship in Bengaluru or remote within India,synth_a,p02,Intern - Agentic AI - Interview Kickstart,1,eligible,
+q03,data science internship in Bengaluru or remote within India,synth_a,p03,Software Engineer (CPD) - Winter Intern - Rubrik,0,excluded,graduation year
+q03,data science internship in Bengaluru or remote within India,synth_a,p04,Product Management Intern - Rubrik,0,excluded,degree level
+q03,data science internship in Bengaluru or remote within India,synth_a,p05,Security Engineer Intern - FamPay,0,eligible,
+q03,data science internship in Bengaluru or remote within India,synth_a,p06,Machine Learning Intern - Enterpret,2,eligible,
+q03,data science internship in Bengaluru or remote within India,synth_a,p07,"Software Engineering Intern (Backend, Onsite) - Enterpret",0,eligible,
+q03,data science internship in Bengaluru or remote within India,synth_a,p08,Engineering Intern - Gen AI for FP&A Platform - Drivetrain,1,eligible,
+q03,data science internship in Bengaluru or remote within India,synth_a,p09,Quality Assurance Engineering (QAE) Intern - Drivetrain,0,excluded,graduation year
+q03,data science internship in Bengaluru or remote within India,synth_a,p10,Software Engineer Intern - TOMIA,0,eligible,
+q03,data science internship in Bengaluru or remote within India,synth_a,p11,Data Science Intern - PayPal,3,excluded,degree level
+q03,data science internship in Bengaluru or remote within India,synth_a,p12,AI Native Experience Design Intern - Motorola Solutions,0,eligible,
+q03,data science internship in Bengaluru or remote within India,synth_a,p13,Engineering Intern - Gen AI for FP&A Platform - Drivetrain,1,excluded,remote region excludes India
+q03,data science internship in Bengaluru or remote within India,synth_a,p14,AI Internship - Summer 2027 - OpenSesame,1,excluded,remote region excludes India
+q03,data science internship in Bengaluru or remote within India,synth_a,p15,Software Engineering Internship - Summer 2027 - OpenSesame,0,excluded,remote region excludes India
+q03,data science internship in Bengaluru or remote within India,synth_a,p16,Summer 2027 AI Engineer Intern - Datacor,2,excluded,degree level; remote region excludes India
+q03,data science internship in Bengaluru or remote within India,synth_a,p17,Backend Engineering Intern - FamPay,0,excluded,closed or expired
+q03,data science internship in Bengaluru or remote within India,synth_a,p18,Software Engineer Intern (Summer 2027) - Khan Academy,0,excluded,closed or expired; graduation year; remote region excludes India
+q03,data science internship in Bengaluru or remote within India,synth_a,p19,Software Engineering Intern - Spring 2027 - Mercury,0,excluded,closed or expired; remote region excludes India
+q03,data science internship in Bengaluru or remote within India,synth_a,p20,Software Engineering Intern (January-June 2027) - G-P,0,excluded,closed or expired; remote region excludes India
+q03,data science internship in Bengaluru or remote within India,synth_a,p21,GenAI & Machine Learning Intern - Motorola Solutions,1,excluded,closed or expired
+q03,data science internship in Bengaluru or remote within India,synth_a,p22,2027 (6 Month) Internship - Software Engineering - Zebra Technologies,0,excluded,closed or expired
+q03,data science internship in Bengaluru or remote within India,synth_a,j01,Machine Learning Intern - Northwind Labs,2,eligible,
+q03,data science internship in Bengaluru or remote within India,synth_a,j02,ML Engineer Intern - Orchid Analytics,2,eligible,
+q03,data science internship in Bengaluru or remote within India,synth_a,j04,Data Science Intern - Quartz Health,3,eligible,
+q03,data science internship in Bengaluru or remote within India,synth_a,j05,Software Engineering Intern - Banyan Systems,0,excluded,on-site location does not match
+q03,data science internship in Bengaluru or remote within India,synth_a,j06,AI Intern - Helix AI,2,eligible,
+q03,data science internship in Bengaluru or remote within India,synth_a,j07,Backend Intern - Cobalt Payments,0,excluded,on-site location does not match
+q03,data science internship in Bengaluru or remote within India,synth_a,j08,Frontend Developer Intern - Pixelgrain,0,needs_verification,remote region not stated
+q03,data science internship in Bengaluru or remote within India,synth_a,j10,Machine Learning Engineer - Vertex Mobility,1,excluded,not an internship
+q03,data science internship in Bengaluru or remote within India,synth_a,j11,Machine Learning Intern - Northwind Labs,2,eligible,"duplicate of j01, count once"
+q03,data science internship in Bengaluru or remote within India,synth_a,j12,Data Analyst Intern - Marigold Retail,2,excluded,closed or expired
+q03,data science internship in Bengaluru or remote within India,synth_a,j14,Computer Vision Intern - Aperture Vision,1,excluded,closed or expired
+q03,data science internship in Bengaluru or remote within India,synth_a,j15,DevOps Intern - Stratus Infra,0,eligible,
+q03,data science internship in Bengaluru or remote within India,synth_a,j16,Data Engineer Intern - Delta Streams,2,eligible,
+q03,data science internship in Bengaluru or remote within India,synth_a,j17,ML Intern - Delta Streams,2,eligible,
+q03,data science internship in Bengaluru or remote within India,synth_a,j18,Research Intern - Prism Labs,2,excluded,graduation year
+q03,data science internship in Bengaluru or remote within India,synth_a,j20,Python Developer Intern - Oakridge Software,0,eligible,
+q03,data science internship in Bengaluru or remote within India,synth_a,j34,MLOps Intern - Foxglove Systems,1,excluded,starts before candidate is available
+q03,data science internship in Bengaluru or remote within India,synth_a,j39,ML Consultant (6-month contract) - Mosaic Advisory,1,excluded,not an internship
+q03,data science internship in Bengaluru or remote within India,synth_a,j41,Machine Learning Intern - Cedar Analytics,2,eligible,
+q03,data science internship in Bengaluru or remote within India,synth_a,j42,NLP Research Intern - Lumen Language Labs,1,eligible,
+q03,data science internship in Bengaluru or remote within India,synth_a,j43,Computer Vision Research Intern - Optic Forge,1,eligible,
+q03,data science internship in Bengaluru or remote within India,synth_a,j44,"AI Intern, LLM Applications - Sable Intelligence",1,eligible,
+q03,data science internship in Bengaluru or remote within India,synth_a,j45,Frontend Developer Intern - Brightpath Web,0,eligible,
+q03,data science internship in Bengaluru or remote within India,synth_a,j46,"Full-Stack Intern (TypeScript, Node.js) - Harbor Commerce",0,eligible,
+q03,data science internship in Bengaluru or remote within India,synth_a,j47,Full-Stack Developer Intern - Quillbyte,0,eligible,
+q03,data science internship in Bengaluru or remote within India,synth_a,j48,Software Engineering Intern - Kestrel Systems,0,excluded,on-site location does not match
+q03,data science internship in Bengaluru or remote within India,synth_a,j49,Software Engineering Intern (Python) - Maple Cloud,0,eligible,
+q03,data science internship in Bengaluru or remote within India,synth_a,j50,Backend Intern - Tidewater Data,0,eligible,
+q03,data science internship in Bengaluru or remote within India,synth_a,j51,Data Science Intern - Granite Insights,3,eligible,
+q03,data science internship in Bengaluru or remote within India,synth_a,j52,Machine Learning Intern - Ivory Metrics,2,eligible,
+q03,data science internship in Bengaluru or remote within India,synth_a,j53,Backend Developer Intern - Nimbus Labs,0,eligible,
+q03,data science internship in Bengaluru or remote within India,synth_a,j54,Machine Learning Intern - Orbit Retail Tech,2,excluded,graduation year
+q04,"NLP or computer vision research internship, paid",synth_a,p01,Intern - Software Development Engineer (Backend) - Interview Kickstart,0,needs_verification,pay not stated
+q04,"NLP or computer vision research internship, paid",synth_a,p02,Intern - Agentic AI - Interview Kickstart,2,needs_verification,pay not stated
+q04,"NLP or computer vision research internship, paid",synth_a,p03,Software Engineer (CPD) - Winter Intern - Rubrik,0,excluded,graduation year
+q04,"NLP or computer vision research internship, paid",synth_a,p04,Product Management Intern - Rubrik,0,excluded,degree level
+q04,"NLP or computer vision research internship, paid",synth_a,p05,Security Engineer Intern - FamPay,0,eligible,
+q04,"NLP or computer vision research internship, paid",synth_a,p06,Machine Learning Intern - Enterpret,2,eligible,
+q04,"NLP or computer vision research internship, paid",synth_a,p07,"Software Engineering Intern (Backend, Onsite) - Enterpret",0,needs_verification,pay not stated
+q04,"NLP or computer vision research internship, paid",synth_a,p08,Engineering Intern - Gen AI for FP&A Platform - Drivetrain,2,needs_verification,pay not stated
+q04,"NLP or computer vision research internship, paid",synth_a,p09,Quality Assurance Engineering (QAE) Intern - Drivetrain,0,excluded,graduation year
+q04,"NLP or computer vision research internship, paid",synth_a,p10,Software Engineer Intern - TOMIA,0,needs_verification,pay not stated
+q04,"NLP or computer vision research internship, paid",synth_a,p11,Data Science Intern - PayPal,0,excluded,degree level
+q04,"NLP or computer vision research internship, paid",synth_a,p12,AI Native Experience Design Intern - Motorola Solutions,0,needs_verification,pay not stated
+q04,"NLP or computer vision research internship, paid",synth_a,p13,Engineering Intern - Gen AI for FP&A Platform - Drivetrain,2,excluded,remote region excludes India
+q04,"NLP or computer vision research internship, paid",synth_a,p14,AI Internship - Summer 2027 - OpenSesame,1,excluded,remote region excludes India
+q04,"NLP or computer vision research internship, paid",synth_a,p15,Software Engineering Internship - Summer 2027 - OpenSesame,0,excluded,remote region excludes India
+q04,"NLP or computer vision research internship, paid",synth_a,p16,Summer 2027 AI Engineer Intern - Datacor,2,excluded,degree level; remote region excludes India
+q04,"NLP or computer vision research internship, paid",synth_a,p17,Backend Engineering Intern - FamPay,0,excluded,closed or expired
+q04,"NLP or computer vision research internship, paid",synth_a,p18,Software Engineer Intern (Summer 2027) - Khan Academy,0,excluded,closed or expired; graduation year; remote region excludes India
+q04,"NLP or computer vision research internship, paid",synth_a,p19,Software Engineering Intern - Spring 2027 - Mercury,0,excluded,closed or expired; remote region excludes India
+q04,"NLP or computer vision research internship, paid",synth_a,p20,Software Engineering Intern (January-June 2027) - G-P,0,excluded,closed or expired; remote region excludes India
+q04,"NLP or computer vision research internship, paid",synth_a,p21,GenAI & Machine Learning Intern - Motorola Solutions,1,excluded,closed or expired
+q04,"NLP or computer vision research internship, paid",synth_a,p22,2027 (6 Month) Internship - Software Engineering - Zebra Technologies,0,excluded,closed or expired
+q04,"NLP or computer vision research internship, paid",synth_a,j01,Machine Learning Intern - Northwind Labs,1,eligible,
+q04,"NLP or computer vision research internship, paid",synth_a,j02,ML Engineer Intern - Orchid Analytics,1,eligible,
+q04,"NLP or computer vision research internship, paid",synth_a,j04,Data Science Intern - Quartz Health,0,excluded,unpaid
+q04,"NLP or computer vision research internship, paid",synth_a,j05,Software Engineering Intern - Banyan Systems,0,eligible,
+q04,"NLP or computer vision research internship, paid",synth_a,j06,AI Intern - Helix AI,1,eligible,
+q04,"NLP or computer vision research internship, paid",synth_a,j07,Backend Intern - Cobalt Payments,0,eligible,
+q04,"NLP or computer vision research internship, paid",synth_a,j08,Frontend Developer Intern - Pixelgrain,0,eligible,
+q04,"NLP or computer vision research internship, paid",synth_a,j10,Machine Learning Engineer - Vertex Mobility,1,excluded,not an internship
+q04,"NLP or computer vision research internship, paid",synth_a,j11,Machine Learning Intern - Northwind Labs,1,eligible,"duplicate of j01, count once"
+q04,"NLP or computer vision research internship, paid",synth_a,j12,Data Analyst Intern - Marigold Retail,0,excluded,closed or expired
+q04,"NLP or computer vision research internship, paid",synth_a,j14,Computer Vision Intern - Aperture Vision,3,excluded,closed or expired
+q04,"NLP or computer vision research internship, paid",synth_a,j15,DevOps Intern - Stratus Infra,0,eligible,
+q04,"NLP or computer vision research internship, paid",synth_a,j16,Data Engineer Intern - Delta Streams,0,eligible,
+q04,"NLP or computer vision research internship, paid",synth_a,j17,ML Intern - Delta Streams,1,eligible,
+q04,"NLP or computer vision research internship, paid",synth_a,j18,Research Intern - Prism Labs,2,excluded,graduation year
+q04,"NLP or computer vision research internship, paid",synth_a,j20,Python Developer Intern - Oakridge Software,0,eligible,
+q04,"NLP or computer vision research internship, paid",synth_a,j34,MLOps Intern - Foxglove Systems,0,excluded,starts before candidate is available
+q04,"NLP or computer vision research internship, paid",synth_a,j39,ML Consultant (6-month contract) - Mosaic Advisory,0,excluded,not an internship
+q04,"NLP or computer vision research internship, paid",synth_a,j41,Machine Learning Intern - Cedar Analytics,1,eligible,
+q04,"NLP or computer vision research internship, paid",synth_a,j42,NLP Research Intern - Lumen Language Labs,3,eligible,
+q04,"NLP or computer vision research internship, paid",synth_a,j43,Computer Vision Research Intern - Optic Forge,3,eligible,
+q04,"NLP or computer vision research internship, paid",synth_a,j44,"AI Intern, LLM Applications - Sable Intelligence",1,eligible,
+q04,"NLP or computer vision research internship, paid",synth_a,j45,Frontend Developer Intern - Brightpath Web,0,eligible,
+q04,"NLP or computer vision research internship, paid",synth_a,j46,"Full-Stack Intern (TypeScript, Node.js) - Harbor Commerce",0,eligible,
+q04,"NLP or computer vision research internship, paid",synth_a,j47,Full-Stack Developer Intern - Quillbyte,0,eligible,
+q04,"NLP or computer vision research internship, paid",synth_a,j48,Software Engineering Intern - Kestrel Systems,0,eligible,
+q04,"NLP or computer vision research internship, paid",synth_a,j49,Software Engineering Intern (Python) - Maple Cloud,0,eligible,
+q04,"NLP or computer vision research internship, paid",synth_a,j50,Backend Intern - Tidewater Data,0,eligible,
+q04,"NLP or computer vision research internship, paid",synth_a,j51,Data Science Intern - Granite Insights,0,eligible,
+q04,"NLP or computer vision research internship, paid",synth_a,j52,Machine Learning Intern - Ivory Metrics,1,eligible,
+q04,"NLP or computer vision research internship, paid",synth_a,j53,Backend Developer Intern - Nimbus Labs,0,needs_verification,pay not stated
+q04,"NLP or computer vision research internship, paid",synth_a,j54,Machine Learning Intern - Orbit Retail Tech,1,excluded,graduation year
+q05,"frontend React internship, remote within India, paid",synth_b,p01,Intern - Software Development Engineer (Backend) - Interview Kickstart,1,needs_verification,pay not stated
+q05,"frontend React internship, remote within India, paid",synth_b,p02,Intern - Agentic AI - Interview Kickstart,0,needs_verification,pay not stated
+q05,"frontend React internship, remote within India, paid",synth_b,p03,Software Engineer (CPD) - Winter Intern - Rubrik,0,excluded,starts before candidate is available; on-site location does not match
+q05,"frontend React internship, remote within India, paid",synth_b,p04,Product Management Intern - Rubrik,0,excluded,degree level
+q05,"frontend React internship, remote within India, paid",synth_b,p05,Security Engineer Intern - FamPay,0,needs_verification,work mode not stated or contradictory
+q05,"frontend React internship, remote within India, paid",synth_b,p06,Machine Learning Intern - Enterpret,0,excluded,on-site location does not match
+q05,"frontend React internship, remote within India, paid",synth_b,p07,"Software Engineering Intern (Backend, Onsite) - Enterpret",0,excluded,on-site location does not match
+q05,"frontend React internship, remote within India, paid",synth_b,p08,Engineering Intern - Gen AI for FP&A Platform - Drivetrain,0,needs_verification,pay not stated
+q05,"frontend React internship, remote within India, paid",synth_b,p09,Quality Assurance Engineering (QAE) Intern - Drivetrain,0,excluded,graduation year
+q05,"frontend React internship, remote within India, paid",synth_b,p10,Software Engineer Intern - TOMIA,2,needs_verification,work mode not stated or contradictory; pay not stated
+q05,"frontend React internship, remote within India, paid",synth_b,p11,Data Science Intern - PayPal,0,excluded,degree level
+q05,"frontend React internship, remote within India, paid",synth_b,p12,AI Native Experience Design Intern - Motorola Solutions,1,needs_verification,work mode not stated or contradictory; pay not stated
+q05,"frontend React internship, remote within India, paid",synth_b,p13,Engineering Intern - Gen AI for FP&A Platform - Drivetrain,0,excluded,remote region excludes India
+q05,"frontend React internship, remote within India, paid",synth_b,p14,AI Internship - Summer 2027 - OpenSesame,0,excluded,remote region excludes India
+q05,"frontend React internship, remote within India, paid",synth_b,p15,Software Engineering Internship - Summer 2027 - OpenSesame,2,excluded,remote region excludes India
+q05,"frontend React internship, remote within India, paid",synth_b,p16,Summer 2027 AI Engineer Intern - Datacor,0,excluded,degree level; remote region excludes India
+q05,"frontend React internship, remote within India, paid",synth_b,p17,Backend Engineering Intern - FamPay,0,excluded,closed or expired
+q05,"frontend React internship, remote within India, paid",synth_b,p18,Software Engineer Intern (Summer 2027) - Khan Academy,1,excluded,closed or expired; graduation year; remote region excludes India
+q05,"frontend React internship, remote within India, paid",synth_b,p19,Software Engineering Intern - Spring 2027 - Mercury,0,excluded,closed or expired; remote region excludes India
+q05,"frontend React internship, remote within India, paid",synth_b,p20,Software Engineering Intern (January-June 2027) - G-P,0,excluded,closed or expired; remote region excludes India; starts before candidate is available
+q05,"frontend React internship, remote within India, paid",synth_b,p21,GenAI & Machine Learning Intern - Motorola Solutions,0,excluded,closed or expired
+q05,"frontend React internship, remote within India, paid",synth_b,p22,2027 (6 Month) Internship - Software Engineering - Zebra Technologies,0,excluded,closed or expired
+q05,"frontend React internship, remote within India, paid",synth_b,j01,Machine Learning Intern - Northwind Labs,0,excluded,starts before candidate is available
+q05,"frontend React internship, remote within India, paid",synth_b,j02,ML Engineer Intern - Orchid Analytics,0,excluded,on-site location does not match
+q05,"frontend React internship, remote within India, paid",synth_b,j04,Data Science Intern - Quartz Health,0,excluded,unpaid
+q05,"frontend React internship, remote within India, paid",synth_b,j05,Software Engineering Intern - Banyan Systems,0,excluded,graduation year; on-site location does not match
+q05,"frontend React internship, remote within India, paid",synth_b,j06,AI Intern - Helix AI,0,eligible,
+q05,"frontend React internship, remote within India, paid",synth_b,j07,Backend Intern - Cobalt Payments,0,excluded,on-site location does not match
+q05,"frontend React internship, remote within India, paid",synth_b,j08,Frontend Developer Intern - Pixelgrain,3,needs_verification,remote region not stated
+q05,"frontend React internship, remote within India, paid",synth_b,j10,Machine Learning Engineer - Vertex Mobility,0,excluded,not an internship
+q05,"frontend React internship, remote within India, paid",synth_b,j11,Machine Learning Intern - Northwind Labs,0,excluded,"starts before candidate is available; duplicate of j01, count once"
+q05,"frontend React internship, remote within India, paid",synth_b,j12,Data Analyst Intern - Marigold Retail,0,excluded,closed or expired
+q05,"frontend React internship, remote within India, paid",synth_b,j14,Computer Vision Intern - Aperture Vision,0,excluded,closed or expired
+q05,"frontend React internship, remote within India, paid",synth_b,j15,DevOps Intern - Stratus Infra,0,eligible,
+q05,"frontend React internship, remote within India, paid",synth_b,j16,Data Engineer Intern - Delta Streams,0,eligible,
+q05,"frontend React internship, remote within India, paid",synth_b,j17,ML Intern - Delta Streams,0,eligible,
+q05,"frontend React internship, remote within India, paid",synth_b,j18,Research Intern - Prism Labs,0,excluded,graduation year
+q05,"frontend React internship, remote within India, paid",synth_b,j20,Python Developer Intern - Oakridge Software,0,eligible,
+q05,"frontend React internship, remote within India, paid",synth_b,j34,MLOps Intern - Foxglove Systems,0,excluded,starts before candidate is available; on-site location does not match
+q05,"frontend React internship, remote within India, paid",synth_b,j39,ML Consultant (6-month contract) - Mosaic Advisory,0,excluded,not an internship
+q05,"frontend React internship, remote within India, paid",synth_b,j41,Machine Learning Intern - Cedar Analytics,0,eligible,
+q05,"frontend React internship, remote within India, paid",synth_b,j42,NLP Research Intern - Lumen Language Labs,0,eligible,
+q05,"frontend React internship, remote within India, paid",synth_b,j43,Computer Vision Research Intern - Optic Forge,0,eligible,
+q05,"frontend React internship, remote within India, paid",synth_b,j44,"AI Intern, LLM Applications - Sable Intelligence",0,excluded,starts before candidate is available
+q05,"frontend React internship, remote within India, paid",synth_b,j45,Frontend Developer Intern - Brightpath Web,3,eligible,
+q05,"frontend React internship, remote within India, paid",synth_b,j46,"Full-Stack Intern (TypeScript, Node.js) - Harbor Commerce",2,eligible,
+q05,"frontend React internship, remote within India, paid",synth_b,j47,Full-Stack Developer Intern - Quillbyte,1,eligible,
+q05,"frontend React internship, remote within India, paid",synth_b,j48,Software Engineering Intern - Kestrel Systems,0,excluded,on-site location does not match
+q05,"frontend React internship, remote within India, paid",synth_b,j49,Software Engineering Intern (Python) - Maple Cloud,0,eligible,
+q05,"frontend React internship, remote within India, paid",synth_b,j50,Backend Intern - Tidewater Data,0,excluded,starts before candidate is available
+q05,"frontend React internship, remote within India, paid",synth_b,j51,Data Science Intern - Granite Insights,0,excluded,on-site location does not match
+q05,"frontend React internship, remote within India, paid",synth_b,j52,Machine Learning Intern - Ivory Metrics,0,eligible,
+q05,"frontend React internship, remote within India, paid",synth_b,j53,Backend Developer Intern - Nimbus Labs,0,needs_verification,pay not stated
+q05,"frontend React internship, remote within India, paid",synth_b,j54,Machine Learning Intern - Orbit Retail Tech,0,eligible,
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,p01,Intern - Software Development Engineer (Backend) - Interview Kickstart,1,needs_verification,pay not stated
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,p02,Intern - Agentic AI - Interview Kickstart,0,needs_verification,pay not stated
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,p03,Software Engineer (CPD) - Winter Intern - Rubrik,0,excluded,starts before candidate is available
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,p04,Product Management Intern - Rubrik,0,excluded,degree level
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,p05,Security Engineer Intern - FamPay,0,needs_verification,amount not stated
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,p06,Machine Learning Intern - Enterpret,0,needs_verification,amount not stated
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,p07,"Software Engineering Intern (Backend, Onsite) - Enterpret",0,needs_verification,pay not stated
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,p08,Engineering Intern - Gen AI for FP&A Platform - Drivetrain,0,needs_verification,pay not stated
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,p09,Quality Assurance Engineering (QAE) Intern - Drivetrain,0,excluded,graduation year
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,p10,Software Engineer Intern - TOMIA,1,needs_verification,pay not stated
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,p11,Data Science Intern - PayPal,0,excluded,degree level
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,p12,AI Native Experience Design Intern - Motorola Solutions,0,needs_verification,pay not stated
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,p13,Engineering Intern - Gen AI for FP&A Platform - Drivetrain,0,excluded,remote region excludes India
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,p14,AI Internship - Summer 2027 - OpenSesame,0,excluded,remote region excludes India
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,p15,Software Engineering Internship - Summer 2027 - OpenSesame,2,excluded,remote region excludes India
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,p16,Summer 2027 AI Engineer Intern - Datacor,0,excluded,degree level; remote region excludes India
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,p17,Backend Engineering Intern - FamPay,0,excluded,closed or expired
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,p18,Software Engineer Intern (Summer 2027) - Khan Academy,1,excluded,closed or expired; graduation year; remote region excludes India
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,p19,Software Engineering Intern - Spring 2027 - Mercury,0,excluded,closed or expired; remote region excludes India
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,p20,Software Engineering Intern (January-June 2027) - G-P,0,excluded,closed or expired; remote region excludes India; starts before candidate is available
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,p21,GenAI & Machine Learning Intern - Motorola Solutions,0,excluded,closed or expired
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,p22,2027 (6 Month) Internship - Software Engineering - Zebra Technologies,0,excluded,closed or expired
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j01,Machine Learning Intern - Northwind Labs,0,excluded,starts before candidate is available
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j02,ML Engineer Intern - Orchid Analytics,0,eligible,
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j04,Data Science Intern - Quartz Health,0,excluded,unpaid
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j05,Software Engineering Intern - Banyan Systems,0,excluded,graduation year
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j06,AI Intern - Helix AI,0,eligible,
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j07,Backend Intern - Cobalt Payments,0,eligible,
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j08,Frontend Developer Intern - Pixelgrain,2,eligible,
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j10,Machine Learning Engineer - Vertex Mobility,0,excluded,not an internship
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j11,Machine Learning Intern - Northwind Labs,0,excluded,"starts before candidate is available; duplicate of j01, count once"
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j12,Data Analyst Intern - Marigold Retail,0,excluded,closed or expired; below minimum stipend
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j14,Computer Vision Intern - Aperture Vision,0,excluded,closed or expired
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j15,DevOps Intern - Stratus Infra,0,eligible,
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j16,Data Engineer Intern - Delta Streams,0,eligible,
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j17,ML Intern - Delta Streams,0,eligible,
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j18,Research Intern - Prism Labs,0,excluded,graduation year
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j20,Python Developer Intern - Oakridge Software,0,eligible,
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j34,MLOps Intern - Foxglove Systems,0,excluded,starts before candidate is available
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j39,ML Consultant (6-month contract) - Mosaic Advisory,0,excluded,not an internship
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j41,Machine Learning Intern - Cedar Analytics,0,eligible,
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j42,NLP Research Intern - Lumen Language Labs,0,eligible,
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j43,Computer Vision Research Intern - Optic Forge,0,eligible,
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j44,"AI Intern, LLM Applications - Sable Intelligence",0,excluded,starts before candidate is available
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j45,Frontend Developer Intern - Brightpath Web,1,eligible,
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j46,"Full-Stack Intern (TypeScript, Node.js) - Harbor Commerce",3,eligible,
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j47,Full-Stack Developer Intern - Quillbyte,3,eligible,
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j48,Software Engineering Intern - Kestrel Systems,0,eligible,
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j49,Software Engineering Intern (Python) - Maple Cloud,0,eligible,
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j50,Backend Intern - Tidewater Data,0,excluded,starts before candidate is available
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j51,Data Science Intern - Granite Insights,0,eligible,
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j52,Machine Learning Intern - Ivory Metrics,0,needs_verification,pay range straddles minimum
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j53,Backend Developer Intern - Nimbus Labs,0,needs_verification,pay not stated
+q06,"full-stack TypeScript Node internship, stipend at least INR 15000 per month",synth_b,j54,Machine Learning Intern - Orbit Retail Tech,0,eligible,
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,p01,Intern - Software Development Engineer (Backend) - Interview Kickstart,3,needs_verification,pay not stated
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,p02,Intern - Agentic AI - Interview Kickstart,2,needs_verification,pay not stated
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,p03,Software Engineer (CPD) - Winter Intern - Rubrik,3,excluded,starts before candidate is available; on-site location does not match
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,p04,Product Management Intern - Rubrik,0,excluded,degree level
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,p05,Security Engineer Intern - FamPay,1,needs_verification,work mode not stated or contradictory
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,p06,Machine Learning Intern - Enterpret,2,excluded,on-site location does not match
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,p07,"Software Engineering Intern (Backend, Onsite) - Enterpret",3,excluded,on-site location does not match
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,p08,Engineering Intern - Gen AI for FP&A Platform - Drivetrain,2,needs_verification,pay not stated
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,p09,Quality Assurance Engineering (QAE) Intern - Drivetrain,1,excluded,graduation year
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,p10,Software Engineer Intern - TOMIA,3,needs_verification,work mode not stated or contradictory; pay not stated
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,p11,Data Science Intern - PayPal,0,excluded,degree level
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,p12,AI Native Experience Design Intern - Motorola Solutions,0,needs_verification,work mode not stated or contradictory; pay not stated
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,p13,Engineering Intern - Gen AI for FP&A Platform - Drivetrain,2,excluded,remote region excludes India
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,p14,AI Internship - Summer 2027 - OpenSesame,1,excluded,remote region excludes India
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,p15,Software Engineering Internship - Summer 2027 - OpenSesame,3,excluded,remote region excludes India
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,p16,Summer 2027 AI Engineer Intern - Datacor,1,excluded,degree level; remote region excludes India
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,p17,Backend Engineering Intern - FamPay,2,excluded,closed or expired
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,p18,Software Engineer Intern (Summer 2027) - Khan Academy,3,excluded,closed or expired; graduation year; remote region excludes India
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,p19,Software Engineering Intern - Spring 2027 - Mercury,3,excluded,closed or expired; remote region excludes India
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,p20,Software Engineering Intern (January-June 2027) - G-P,3,excluded,closed or expired; remote region excludes India; starts before candidate is available
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,p21,GenAI & Machine Learning Intern - Motorola Solutions,1,excluded,closed or expired
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,p22,2027 (6 Month) Internship - Software Engineering - Zebra Technologies,3,excluded,closed or expired
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j01,Machine Learning Intern - Northwind Labs,1,excluded,starts before candidate is available
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j02,ML Engineer Intern - Orchid Analytics,1,excluded,on-site location does not match
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j04,Data Science Intern - Quartz Health,0,excluded,unpaid
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j05,Software Engineering Intern - Banyan Systems,3,excluded,graduation year
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j06,AI Intern - Helix AI,1,eligible,
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j07,Backend Intern - Cobalt Payments,3,excluded,on-site location does not match
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j08,Frontend Developer Intern - Pixelgrain,2,needs_verification,remote region not stated
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j10,Machine Learning Engineer - Vertex Mobility,1,excluded,not an internship
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j11,Machine Learning Intern - Northwind Labs,1,excluded,"starts before candidate is available; duplicate of j01, count once"
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j12,Data Analyst Intern - Marigold Retail,0,excluded,closed or expired
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j14,Computer Vision Intern - Aperture Vision,1,excluded,closed or expired
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j15,DevOps Intern - Stratus Infra,1,eligible,
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j16,Data Engineer Intern - Delta Streams,2,eligible,
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j17,ML Intern - Delta Streams,1,eligible,
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j18,Research Intern - Prism Labs,0,excluded,graduation year
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j20,Python Developer Intern - Oakridge Software,3,eligible,
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j34,MLOps Intern - Foxglove Systems,2,excluded,starts before candidate is available; on-site location does not match
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j39,ML Consultant (6-month contract) - Mosaic Advisory,0,excluded,not an internship
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j41,Machine Learning Intern - Cedar Analytics,1,eligible,
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j42,NLP Research Intern - Lumen Language Labs,1,eligible,
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j43,Computer Vision Research Intern - Optic Forge,1,eligible,
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j44,"AI Intern, LLM Applications - Sable Intelligence",2,excluded,starts before candidate is available
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j45,Frontend Developer Intern - Brightpath Web,2,eligible,
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j46,"Full-Stack Intern (TypeScript, Node.js) - Harbor Commerce",3,eligible,
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j47,Full-Stack Developer Intern - Quillbyte,3,eligible,
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j48,Software Engineering Intern - Kestrel Systems,3,eligible,
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j49,Software Engineering Intern (Python) - Maple Cloud,3,eligible,
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j50,Backend Intern - Tidewater Data,3,excluded,starts before candidate is available
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j51,Data Science Intern - Granite Insights,0,excluded,on-site location does not match
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j52,Machine Learning Intern - Ivory Metrics,1,eligible,
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j53,Backend Developer Intern - Nimbus Labs,3,needs_verification,pay not stated
+q07,"software engineering internship, not unpaid, on-site in Pune or remote",synth_b,j54,Machine Learning Intern - Orbit Retail Tech,1,eligible,
+q08,paid AI internship,redacted_real,p01,Intern - Software Development Engineer (Backend) - Interview Kickstart,0,needs_verification,pay not stated
+q08,paid AI internship,redacted_real,p02,Intern - Agentic AI - Interview Kickstart,3,needs_verification,pay not stated
+q08,paid AI internship,redacted_real,p03,Software Engineer (CPD) - Winter Intern - Rubrik,0,excluded,graduation year
+q08,paid AI internship,redacted_real,p04,Product Management Intern - Rubrik,0,excluded,degree level
+q08,paid AI internship,redacted_real,p05,Security Engineer Intern - FamPay,0,eligible,
+q08,paid AI internship,redacted_real,p06,Machine Learning Intern - Enterpret,3,eligible,
+q08,paid AI internship,redacted_real,p07,"Software Engineering Intern (Backend, Onsite) - Enterpret",1,needs_verification,pay not stated
+q08,paid AI internship,redacted_real,p08,Engineering Intern - Gen AI for FP&A Platform - Drivetrain,3,needs_verification,pay not stated
+q08,paid AI internship,redacted_real,p09,Quality Assurance Engineering (QAE) Intern - Drivetrain,0,excluded,graduation year
+q08,paid AI internship,redacted_real,p10,Software Engineer Intern - TOMIA,0,needs_verification,pay not stated
+q08,paid AI internship,redacted_real,p11,Data Science Intern - PayPal,2,excluded,degree level
+q08,paid AI internship,redacted_real,p12,AI Native Experience Design Intern - Motorola Solutions,0,needs_verification,pay not stated
+q08,paid AI internship,redacted_real,p13,Engineering Intern - Gen AI for FP&A Platform - Drivetrain,3,excluded,remote region excludes India
+q08,paid AI internship,redacted_real,p14,AI Internship - Summer 2027 - OpenSesame,2,excluded,remote region excludes India
+q08,paid AI internship,redacted_real,p15,Software Engineering Internship - Summer 2027 - OpenSesame,0,excluded,remote region excludes India
+q08,paid AI internship,redacted_real,p16,Summer 2027 AI Engineer Intern - Datacor,3,excluded,degree level; remote region excludes India
+q08,paid AI internship,redacted_real,p17,Backend Engineering Intern - FamPay,0,excluded,closed or expired
+q08,paid AI internship,redacted_real,p18,Software Engineer Intern (Summer 2027) - Khan Academy,0,excluded,closed or expired; remote region excludes India
+q08,paid AI internship,redacted_real,p19,Software Engineering Intern - Spring 2027 - Mercury,0,excluded,closed or expired; remote region excludes India
+q08,paid AI internship,redacted_real,p20,Software Engineering Intern (January-June 2027) - G-P,0,excluded,closed or expired; remote region excludes India
+q08,paid AI internship,redacted_real,p21,GenAI & Machine Learning Intern - Motorola Solutions,3,excluded,closed or expired
+q08,paid AI internship,redacted_real,p22,2027 (6 Month) Internship - Software Engineering - Zebra Technologies,0,excluded,closed or expired
+q08,paid AI internship,redacted_real,j01,Machine Learning Intern - Northwind Labs,3,excluded,graduation year
+q08,paid AI internship,redacted_real,j02,ML Engineer Intern - Orchid Analytics,3,eligible,
+q08,paid AI internship,redacted_real,j04,Data Science Intern - Quartz Health,2,excluded,unpaid
+q08,paid AI internship,redacted_real,j05,Software Engineering Intern - Banyan Systems,0,excluded,graduation year
+q08,paid AI internship,redacted_real,j06,AI Intern - Helix AI,3,eligible,
+q08,paid AI internship,redacted_real,j07,Backend Intern - Cobalt Payments,0,excluded,graduation year
+q08,paid AI internship,redacted_real,j08,Frontend Developer Intern - Pixelgrain,0,eligible,
+q08,paid AI internship,redacted_real,j10,Machine Learning Engineer - Vertex Mobility,3,excluded,not an internship
+q08,paid AI internship,redacted_real,j11,Machine Learning Intern - Northwind Labs,3,excluded,"graduation year; duplicate of j01, count once"
+q08,paid AI internship,redacted_real,j12,Data Analyst Intern - Marigold Retail,0,excluded,closed or expired
+q08,paid AI internship,redacted_real,j14,Computer Vision Intern - Aperture Vision,3,excluded,closed or expired
+q08,paid AI internship,redacted_real,j15,DevOps Intern - Stratus Infra,0,eligible,
+q08,paid AI internship,redacted_real,j16,Data Engineer Intern - Delta Streams,0,eligible,
+q08,paid AI internship,redacted_real,j17,ML Intern - Delta Streams,3,eligible,
+q08,paid AI internship,redacted_real,j18,Research Intern - Prism Labs,3,excluded,graduation year
+q08,paid AI internship,redacted_real,j20,Python Developer Intern - Oakridge Software,0,eligible,
+q08,paid AI internship,redacted_real,j34,MLOps Intern - Foxglove Systems,2,excluded,starts before candidate is available
+q08,paid AI internship,redacted_real,j39,ML Consultant (6-month contract) - Mosaic Advisory,3,excluded,not an internship
+q08,paid AI internship,redacted_real,j41,Machine Learning Intern - Cedar Analytics,3,eligible,
+q08,paid AI internship,redacted_real,j42,NLP Research Intern - Lumen Language Labs,3,eligible,
+q08,paid AI internship,redacted_real,j43,Computer Vision Research Intern - Optic Forge,3,eligible,
+q08,paid AI internship,redacted_real,j44,"AI Intern, LLM Applications - Sable Intelligence",3,eligible,
+q08,paid AI internship,redacted_real,j45,Frontend Developer Intern - Brightpath Web,0,eligible,
+q08,paid AI internship,redacted_real,j46,"Full-Stack Intern (TypeScript, Node.js) - Harbor Commerce",0,eligible,
+q08,paid AI internship,redacted_real,j47,Full-Stack Developer Intern - Quillbyte,0,eligible,
+q08,paid AI internship,redacted_real,j48,Software Engineering Intern - Kestrel Systems,0,eligible,
+q08,paid AI internship,redacted_real,j49,Software Engineering Intern (Python) - Maple Cloud,0,eligible,
+q08,paid AI internship,redacted_real,j50,Backend Intern - Tidewater Data,0,eligible,
+q08,paid AI internship,redacted_real,j51,Data Science Intern - Granite Insights,2,eligible,
+q08,paid AI internship,redacted_real,j52,Machine Learning Intern - Ivory Metrics,3,eligible,
+q08,paid AI internship,redacted_real,j53,Backend Developer Intern - Nimbus Labs,0,needs_verification,pay not stated
+q08,paid AI internship,redacted_real,j54,Machine Learning Intern - Orbit Retail Tech,3,excluded,graduation year
+q09,remote within India Python and machine learning internship,redacted_real,p01,Intern - Software Development Engineer (Backend) - Interview Kickstart,1,eligible,
+q09,remote within India Python and machine learning internship,redacted_real,p02,Intern - Agentic AI - Interview Kickstart,2,eligible,
+q09,remote within India Python and machine learning internship,redacted_real,p03,Software Engineer (CPD) - Winter Intern - Rubrik,1,excluded,graduation year; on-site location does not match
+q09,remote within India Python and machine learning internship,redacted_real,p04,Product Management Intern - Rubrik,0,excluded,degree level
+q09,remote within India Python and machine learning internship,redacted_real,p05,Security Engineer Intern - FamPay,0,needs_verification,work mode not stated or contradictory
+q09,remote within India Python and machine learning internship,redacted_real,p06,Machine Learning Intern - Enterpret,3,excluded,on-site location does not match
+q09,remote within India Python and machine learning internship,redacted_real,p07,"Software Engineering Intern (Backend, Onsite) - Enterpret",1,excluded,on-site location does not match
+q09,remote within India Python and machine learning internship,redacted_real,p08,Engineering Intern - Gen AI for FP&A Platform - Drivetrain,2,eligible,
+q09,remote within India Python and machine learning internship,redacted_real,p09,Quality Assurance Engineering (QAE) Intern - Drivetrain,0,excluded,graduation year
+q09,remote within India Python and machine learning internship,redacted_real,p10,Software Engineer Intern - TOMIA,0,needs_verification,work mode not stated or contradictory
+q09,remote within India Python and machine learning internship,redacted_real,p11,Data Science Intern - PayPal,2,excluded,degree level
+q09,remote within India Python and machine learning internship,redacted_real,p12,AI Native Experience Design Intern - Motorola Solutions,0,needs_verification,work mode not stated or contradictory
+q09,remote within India Python and machine learning internship,redacted_real,p13,Engineering Intern - Gen AI for FP&A Platform - Drivetrain,2,excluded,remote region excludes India
+q09,remote within India Python and machine learning internship,redacted_real,p14,AI Internship - Summer 2027 - OpenSesame,1,excluded,remote region excludes India
+q09,remote within India Python and machine learning internship,redacted_real,p15,Software Engineering Internship - Summer 2027 - OpenSesame,0,excluded,remote region excludes India
+q09,remote within India Python and machine learning internship,redacted_real,p16,Summer 2027 AI Engineer Intern - Datacor,3,excluded,degree level; remote region excludes India
+q09,remote within India Python and machine learning internship,redacted_real,p17,Backend Engineering Intern - FamPay,0,excluded,closed or expired
+q09,remote within India Python and machine learning internship,redacted_real,p18,Software Engineer Intern (Summer 2027) - Khan Academy,0,excluded,closed or expired; remote region excludes India
+q09,remote within India Python and machine learning internship,redacted_real,p19,Software Engineering Intern - Spring 2027 - Mercury,0,excluded,closed or expired; remote region excludes India
+q09,remote within India Python and machine learning internship,redacted_real,p20,Software Engineering Intern (January-June 2027) - G-P,0,excluded,closed or expired; remote region excludes India
+q09,remote within India Python and machine learning internship,redacted_real,p21,GenAI & Machine Learning Intern - Motorola Solutions,2,excluded,closed or expired
+q09,remote within India Python and machine learning internship,redacted_real,p22,2027 (6 Month) Internship - Software Engineering - Zebra Technologies,0,excluded,closed or expired
+q09,remote within India Python and machine learning internship,redacted_real,j01,Machine Learning Intern - Northwind Labs,3,excluded,graduation year
+q09,remote within India Python and machine learning internship,redacted_real,j02,ML Engineer Intern - Orchid Analytics,3,excluded,on-site location does not match
+q09,remote within India Python and machine learning internship,redacted_real,j04,Data Science Intern - Quartz Health,2,eligible,
+q09,remote within India Python and machine learning internship,redacted_real,j05,Software Engineering Intern - Banyan Systems,0,excluded,graduation year; on-site location does not match
+q09,remote within India Python and machine learning internship,redacted_real,j06,AI Intern - Helix AI,3,eligible,
+q09,remote within India Python and machine learning internship,redacted_real,j07,Backend Intern - Cobalt Payments,1,excluded,graduation year; on-site location does not match
+q09,remote within India Python and machine learning internship,redacted_real,j08,Frontend Developer Intern - Pixelgrain,0,needs_verification,remote region not stated
+q09,remote within India Python and machine learning internship,redacted_real,j10,Machine Learning Engineer - Vertex Mobility,3,excluded,not an internship
+q09,remote within India Python and machine learning internship,redacted_real,j11,Machine Learning Intern - Northwind Labs,3,excluded,"graduation year; duplicate of j01, count once"
+q09,remote within India Python and machine learning internship,redacted_real,j12,Data Analyst Intern - Marigold Retail,1,excluded,closed or expired
+q09,remote within India Python and machine learning internship,redacted_real,j14,Computer Vision Intern - Aperture Vision,2,excluded,closed or expired
+q09,remote within India Python and machine learning internship,redacted_real,j15,DevOps Intern - Stratus Infra,0,eligible,
+q09,remote within India Python and machine learning internship,redacted_real,j16,Data Engineer Intern - Delta Streams,1,eligible,
+q09,remote within India Python and machine learning internship,redacted_real,j17,ML Intern - Delta Streams,3,eligible,
+q09,remote within India Python and machine learning internship,redacted_real,j18,Research Intern - Prism Labs,3,excluded,graduation year
+q09,remote within India Python and machine learning internship,redacted_real,j20,Python Developer Intern - Oakridge Software,1,eligible,
+q09,remote within India Python and machine learning internship,redacted_real,j34,MLOps Intern - Foxglove Systems,2,excluded,starts before candidate is available; on-site location does not match
+q09,remote within India Python and machine learning internship,redacted_real,j39,ML Consultant (6-month contract) - Mosaic Advisory,2,excluded,not an internship
+q09,remote within India Python and machine learning internship,redacted_real,j41,Machine Learning Intern - Cedar Analytics,3,eligible,
+q09,remote within India Python and machine learning internship,redacted_real,j42,NLP Research Intern - Lumen Language Labs,3,eligible,
+q09,remote within India Python and machine learning internship,redacted_real,j43,Computer Vision Research Intern - Optic Forge,3,eligible,
+q09,remote within India Python and machine learning internship,redacted_real,j44,"AI Intern, LLM Applications - Sable Intelligence",2,eligible,
+q09,remote within India Python and machine learning internship,redacted_real,j45,Frontend Developer Intern - Brightpath Web,0,eligible,
+q09,remote within India Python and machine learning internship,redacted_real,j46,"Full-Stack Intern (TypeScript, Node.js) - Harbor Commerce",0,eligible,
+q09,remote within India Python and machine learning internship,redacted_real,j47,Full-Stack Developer Intern - Quillbyte,0,eligible,
+q09,remote within India Python and machine learning internship,redacted_real,j48,Software Engineering Intern - Kestrel Systems,0,excluded,on-site location does not match
+q09,remote within India Python and machine learning internship,redacted_real,j49,Software Engineering Intern (Python) - Maple Cloud,1,eligible,
+q09,remote within India Python and machine learning internship,redacted_real,j50,Backend Intern - Tidewater Data,1,eligible,
+q09,remote within India Python and machine learning internship,redacted_real,j51,Data Science Intern - Granite Insights,3,excluded,on-site location does not match
+q09,remote within India Python and machine learning internship,redacted_real,j52,Machine Learning Intern - Ivory Metrics,3,eligible,
+q09,remote within India Python and machine learning internship,redacted_real,j53,Backend Developer Intern - Nimbus Labs,1,eligible,
+q09,remote within India Python and machine learning internship,redacted_real,j54,Machine Learning Intern - Orbit Retail Tech,3,excluded,graduation year
+q10,"backend Python internship, available from January, paid",redacted_real,p01,Intern - Software Development Engineer (Backend) - Interview Kickstart,3,needs_verification,pay not stated
+q10,"backend Python internship, available from January, paid",redacted_real,p02,Intern - Agentic AI - Interview Kickstart,2,needs_verification,pay not stated
+q10,"backend Python internship, available from January, paid",redacted_real,p03,Software Engineer (CPD) - Winter Intern - Rubrik,2,excluded,graduation year
+q10,"backend Python internship, available from January, paid",redacted_real,p04,Product Management Intern - Rubrik,0,excluded,degree level
+q10,"backend Python internship, available from January, paid",redacted_real,p05,Security Engineer Intern - FamPay,1,eligible,
+q10,"backend Python internship, available from January, paid",redacted_real,p06,Machine Learning Intern - Enterpret,1,eligible,
+q10,"backend Python internship, available from January, paid",redacted_real,p07,"Software Engineering Intern (Backend, Onsite) - Enterpret",2,needs_verification,pay not stated
+q10,"backend Python internship, available from January, paid",redacted_real,p08,Engineering Intern - Gen AI for FP&A Platform - Drivetrain,1,needs_verification,pay not stated
+q10,"backend Python internship, available from January, paid",redacted_real,p09,Quality Assurance Engineering (QAE) Intern - Drivetrain,0,excluded,graduation year
+q10,"backend Python internship, available from January, paid",redacted_real,p10,Software Engineer Intern - TOMIA,1,needs_verification,pay not stated
+q10,"backend Python internship, available from January, paid",redacted_real,p11,Data Science Intern - PayPal,0,excluded,degree level
+q10,"backend Python internship, available from January, paid",redacted_real,p12,AI Native Experience Design Intern - Motorola Solutions,0,needs_verification,pay not stated
+q10,"backend Python internship, available from January, paid",redacted_real,p13,Engineering Intern - Gen AI for FP&A Platform - Drivetrain,1,excluded,remote region excludes India
+q10,"backend Python internship, available from January, paid",redacted_real,p14,AI Internship - Summer 2027 - OpenSesame,0,excluded,remote region excludes India
+q10,"backend Python internship, available from January, paid",redacted_real,p15,Software Engineering Internship - Summer 2027 - OpenSesame,1,excluded,remote region excludes India
+q10,"backend Python internship, available from January, paid",redacted_real,p16,Summer 2027 AI Engineer Intern - Datacor,0,excluded,degree level; remote region excludes India
+q10,"backend Python internship, available from January, paid",redacted_real,p17,Backend Engineering Intern - FamPay,2,excluded,closed or expired
+q10,"backend Python internship, available from January, paid",redacted_real,p18,Software Engineer Intern (Summer 2027) - Khan Academy,1,excluded,closed or expired; remote region excludes India
+q10,"backend Python internship, available from January, paid",redacted_real,p19,Software Engineering Intern - Spring 2027 - Mercury,1,excluded,closed or expired; remote region excludes India
+q10,"backend Python internship, available from January, paid",redacted_real,p20,Software Engineering Intern (January-June 2027) - G-P,1,excluded,closed or expired; remote region excludes India
+q10,"backend Python internship, available from January, paid",redacted_real,p21,GenAI & Machine Learning Intern - Motorola Solutions,0,excluded,closed or expired
+q10,"backend Python internship, available from January, paid",redacted_real,p22,2027 (6 Month) Internship - Software Engineering - Zebra Technologies,1,excluded,closed or expired
+q10,"backend Python internship, available from January, paid",redacted_real,j01,Machine Learning Intern - Northwind Labs,1,excluded,graduation year
+q10,"backend Python internship, available from January, paid",redacted_real,j02,ML Engineer Intern - Orchid Analytics,0,eligible,
+q10,"backend Python internship, available from January, paid",redacted_real,j04,Data Science Intern - Quartz Health,0,excluded,unpaid
+q10,"backend Python internship, available from January, paid",redacted_real,j05,Software Engineering Intern - Banyan Systems,1,excluded,graduation year
+q10,"backend Python internship, available from January, paid",redacted_real,j06,AI Intern - Helix AI,0,eligible,
+q10,"backend Python internship, available from January, paid",redacted_real,j07,Backend Intern - Cobalt Payments,3,excluded,graduation year
+q10,"backend Python internship, available from January, paid",redacted_real,j08,Frontend Developer Intern - Pixelgrain,0,eligible,
+q10,"backend Python internship, available from January, paid",redacted_real,j10,Machine Learning Engineer - Vertex Mobility,0,excluded,not an internship
+q10,"backend Python internship, available from January, paid",redacted_real,j11,Machine Learning Intern - Northwind Labs,1,excluded,"graduation year; duplicate of j01, count once"
+q10,"backend Python internship, available from January, paid",redacted_real,j12,Data Analyst Intern - Marigold Retail,0,excluded,closed or expired
+q10,"backend Python internship, available from January, paid",redacted_real,j14,Computer Vision Intern - Aperture Vision,0,excluded,closed or expired
+q10,"backend Python internship, available from January, paid",redacted_real,j15,DevOps Intern - Stratus Infra,0,eligible,
+q10,"backend Python internship, available from January, paid",redacted_real,j16,Data Engineer Intern - Delta Streams,1,eligible,
+q10,"backend Python internship, available from January, paid",redacted_real,j17,ML Intern - Delta Streams,0,eligible,
+q10,"backend Python internship, available from January, paid",redacted_real,j18,Research Intern - Prism Labs,0,excluded,graduation year
+q10,"backend Python internship, available from January, paid",redacted_real,j20,Python Developer Intern - Oakridge Software,2,eligible,
+q10,"backend Python internship, available from January, paid",redacted_real,j34,MLOps Intern - Foxglove Systems,1,excluded,starts before candidate is available
+q10,"backend Python internship, available from January, paid",redacted_real,j39,ML Consultant (6-month contract) - Mosaic Advisory,0,excluded,not an internship
+q10,"backend Python internship, available from January, paid",redacted_real,j41,Machine Learning Intern - Cedar Analytics,1,eligible,
+q10,"backend Python internship, available from January, paid",redacted_real,j42,NLP Research Intern - Lumen Language Labs,0,eligible,
+q10,"backend Python internship, available from January, paid",redacted_real,j43,Computer Vision Research Intern - Optic Forge,0,eligible,
+q10,"backend Python internship, available from January, paid",redacted_real,j44,"AI Intern, LLM Applications - Sable Intelligence",2,eligible,
+q10,"backend Python internship, available from January, paid",redacted_real,j45,Frontend Developer Intern - Brightpath Web,0,eligible,
+q10,"backend Python internship, available from January, paid",redacted_real,j46,"Full-Stack Intern (TypeScript, Node.js) - Harbor Commerce",1,eligible,
+q10,"backend Python internship, available from January, paid",redacted_real,j47,Full-Stack Developer Intern - Quillbyte,1,eligible,
+q10,"backend Python internship, available from January, paid",redacted_real,j48,Software Engineering Intern - Kestrel Systems,1,eligible,
+q10,"backend Python internship, available from January, paid",redacted_real,j49,Software Engineering Intern (Python) - Maple Cloud,3,eligible,
+q10,"backend Python internship, available from January, paid",redacted_real,j50,Backend Intern - Tidewater Data,3,eligible,
+q10,"backend Python internship, available from January, paid",redacted_real,j51,Data Science Intern - Granite Insights,0,eligible,
+q10,"backend Python internship, available from January, paid",redacted_real,j52,Machine Learning Intern - Ivory Metrics,1,eligible,
+q10,"backend Python internship, available from January, paid",redacted_real,j53,Backend Developer Intern - Nimbus Labs,3,needs_verification,pay not stated
+q10,"backend Python internship, available from January, paid",redacted_real,j54,Machine Learning Intern - Orbit Retail Tech,1,excluded,graduation year
