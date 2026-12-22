@@ -3,7 +3,7 @@ import { buildPatch, changeCount, draftFrom } from "./draft";
 import type { Profile } from "../types/api";
 
 const profile = {
-  id: "p", revision: 3, stale_records: 0, grad_year: 2028, location: null, availability_from: "2027-01",
+  id: "p", revision: 3, stale_records: 0, resume_id: null, grad_year: 2028, location: null, availability_from: "2027-01",
   confirmed_missing_skills: ["java"], projects: [], experience: [],
   skills: [{ name: "python", source: "resume", accepted_by_user: true }, { name: "sql", source: "resume", accepted_by_user: false }],
 } as Profile;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { candidateLabel, chipText, placeText } from "./format";
+import { chipText, placeText } from "./format";
 import type { Job } from "../types/api";
 
 const c = (key: string, value: unknown) => ({ key, value, hard: true, confirmed_by_user: false });
@@ -24,12 +24,5 @@ describe("placeText", () => {
     expect(placeText(job({ work_mode: "remote", remote_region: "India" }))).toBe("Remote (India)");
     expect(placeText(job({ work_mode: "remote" }))).toBe("Remote (region not stated)");
     expect(placeText(job({ work_mode: "onsite", location: "Pune" }))).toBe("Pune · onsite");
-  });
-});
-
-describe("candidateLabel", () => {
-  it("shows the name once", () => {
-    expect(candidateLabel({ id: "redacted_real", fixture_type: "redacted_real", grad_year: 2028 })).toBe("redacted_real (grad 2028)");
-    expect(candidateLabel({ id: "synth_a", fixture_type: "synthetic", grad_year: null })).toBe("synth_a (synthetic, grad not stated)");
   });
 });

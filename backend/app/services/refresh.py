@@ -161,13 +161,16 @@ def _store_record(conn: sqlite3.Connection, r: MatchRecord) -> None:
 
 def run_search(conn: sqlite3.Connection, cid: str, query: str, page: int = 1, page_size: int = config.SEARCH_PAGE_SIZE,
                ordering: str = "final", request_id: Optional[str] = None,
-               client_revision: Optional[int] = None) -> dict:
+               client_revision: Optional[int] = None, intent: Optional[Intent] = None,
+               suggested: Optional[list] = None) -> dict:
+    """`intent` (already effective: only confirmed constraints) overrides parsing the query text."""
     cand = get_candidate(conn, cid)
     if cand is None:
         raise KeyError(cid)
     if client_revision is not None and client_revision < cand.revision:
         raise Conflict(f"client has profile revision {client_revision}; current is {cand.revision}", cand.revision)
-    r = search_mod.search(cand, query, page, page_size, ordering, jobs=current_jobs(conn))
+    r = search_mod.search(cand, query, page, page_size, ordering, jobs=current_jobs(conn), intent=intent)
+    r["suggested"] = suggested or []
     for h in r["results"] + r["needs_verification"]:
         _store_record(conn, h["record"])
     it = r["intent"]
@@ -186,7 +189,10 @@ def refresh_current(conn: sqlite3.Connection, cid: str, request_id: Optional[str
     if s is None:
         return None
     t0 = time.perf_counter()
-    r = run_search(conn, cid, s["query"], 1, s["page_size"], s["ordering"], request_id)
+    st = conn.execute("SELECT intent_hash FROM searches WHERE candidate_id=?", (cid,)).fetchone()
+    row = conn.execute("SELECT body FROM intents WHERE canonical_hash=?", (st["intent_hash"],)).fetchone()
+    stored = Intent.model_validate_json(row["body"]) if row else None          # keep the user's confirmed chips
+    r = run_search(conn, cid, s["query"], 1, s["page_size"], s["ordering"], request_id, intent=stored)
     r["refresh_ms"] = round((time.perf_counter() - t0) * 1000, 1)
     return r
 
@@ -205,8 +211,15 @@ def get_match(conn: sqlite3.Connection, match_id: str) -> Optional[dict]:
         reasons.append("job_changed")
     if rec.matcher_version != matcher_version():
         reasons.append("matcher_changed")
+    gate = None
+    irow = conn.execute("SELECT body FROM intents WHERE canonical_hash=?", (rec.intent_hash,)).fetchone()
+    if irow and cand and job:
+        from . import gates as gate_mod
+        intent = Intent.model_validate_json(irow["body"])
+        gate = gate_mod.constraint_results(intent, gate_mod.evaluate(job, cand, intent))
+        gate["query"] = intent.query
     return {"record": rec, "job": job, "stale": bool(reasons), "stale_reasons": sorted(set(reasons)),
-            "current_candidate_revision": cand.revision if cand else None}
+            "current_candidate_revision": cand.revision if cand else None, "gate": gate}
 
 
 def stale_count(conn: sqlite3.Connection, cid: str) -> int:

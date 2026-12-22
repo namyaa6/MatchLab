@@ -14,6 +14,7 @@ from ..models import EligibilityState, JobType, PayStatus, VerificationStatus
 from ..schemas import Candidate, Intent, Job
 from .intent import get
 from .normalize import load_vocab
+from . import prefs as prefs_mod
 
 EXCLUDE, VERIFY, NOTE = "exclude", "verify", "note"
 
@@ -130,6 +131,26 @@ def evaluate(job: Job, candidate: Candidate, intent: Intent) -> GateResult:
     if t and job.type != JobType.internship:
         r.append(Reason("not_internship", VERIFY if job.type == JobType.unknown else EXCLUDE))
 
+    ts = get(intent, "types")
+    if ts:
+        if job.type == JobType.unknown:
+            r.append(Reason("type_unknown", VERIFY))
+        elif job.type.value not in ts.value:
+            r.append(Reason("type_mismatch", EXCLUDE, job.type.value))
+
+    co = get(intent, "company")
+    if co:
+        attrs = (prefs_mod.company_attributes() or {}).get(job.company)
+        for group, wanted in co.value.items():
+            m = prefs_mod.company_match(attrs, group, wanted)
+            if m is None:
+                r.append(Reason("company_unknown", VERIFY, group))
+            elif not m:
+                r.append(Reason("company_mismatch", EXCLUDE, group))
+
+    if get(intent, "open_only") and job.verification_status in (VerificationStatus.unknown, VerificationStatus.check_error):
+        r.append(Reason("not_confirmed_open", EXCLUDE))
+
     # degree level and graduation year (candidate eligibility)
     st, code = degree_level_gate(job.required_degree_levels, candidate.degree_level)
     if code:
@@ -199,3 +220,37 @@ def summarize(results: list[GateResult]) -> dict:
                     reasons[x.code] = reasons.get(x.code, 0) + 1
     return {"eligible_count": by_state["eligible"], "needs_verification_count": by_state["needs_verification"],
             "excluded_count": by_state["excluded"], "excluded_by_reason": reasons, "total": len(results)}
+
+
+# which user-set constraint a reason code belongs to (codes not listed are about the posting or the candidate)
+CODE_CONSTRAINT = {
+    "not_internship": "type", "unpaid": "pay", "pay_unknown": "pay",
+    "amount_unknown": "min_pay", "query_min_pay_incomplete": "min_pay", "currency_unknown": "min_pay",
+    "pay_not_comparable": "min_pay", "below_min_pay": "min_pay", "range_straddles_min": "min_pay",
+    "remote_region_unknown": "location", "remote_region_mismatch": "location", "not_remote": "location",
+    "not_in_city": "location", "location_unknown": "location", "work_mode_unknown": "location",
+    "contradictory_work_mode": "location", "not_onsite": "location", "location_mismatch": "location",
+    "start_mismatch": "start_month", "start_unknown": "start_month",
+    "type_unknown": "types", "type_mismatch": "types", "company_unknown": "company", "company_mismatch": "company",
+    "not_confirmed_open": "open_only",
+}
+
+
+def constraint_results(intent: Intent, res: GateResult) -> dict:
+    """Per applied constraint: met / needs_check / not_met with its reason codes; plus the checks that are about the
+    posting or the candidate rather than a constraint the user set."""
+    def key_of(r: Reason) -> Optional[str]:
+        if r.code == "starts_before_availability":
+            return "available_from" if get(intent, "available_from") else None
+        if r.code == "start_not_stated":
+            return "start_month" if get(intent, "start_month") else "available_from" if get(intent, "available_from") else None
+        return CODE_CONSTRAINT.get(r.code)
+    mapped = {id(r): key_of(r) for r in res.reasons}
+    cons = []
+    for c in intent.hard_constraints:
+        rs = [r for r in res.reasons if mapped[id(r)] == c.key]
+        status = "not_met" if any(r.severity == EXCLUDE for r in rs) else "needs_check" if any(r.severity == VERIFY for r in rs) else "met"
+        cons.append({"key": c.key, "value": c.value, "status": status,
+                     "reasons": [{"code": r.code, "severity": r.severity, "detail": r.detail} for r in rs]})
+    checks = [{"code": r.code, "severity": r.severity, "detail": r.detail} for r in res.reasons if mapped[id(r)] is None]
+    return {"state": res.state.value, "constraints": cons, "checks": checks}

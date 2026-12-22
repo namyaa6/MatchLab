@@ -102,6 +102,43 @@ def test_full_user_journey_against_the_real_app(api):
     for o in ("bm25", "rrf"):
         assert ok(api.post("/search", json={"candidate_id": "redacted_real", "query": QUERY, "ordering": o, "request_id": "o"}))["ordering"] == o
 
+    # --- intent chips (Discover: "Read my search" -> edit -> confirm -> Find roles)
+    parsed = ok(api.post("/intent", json={"query": QUERY}))
+    assert parsed["hard_constraints"] and not any(c["confirmed_by_user"] for c in parsed["hard_constraints"])
+    base = {"candidate_id": "redacted_real", "query": QUERY, "page_size": 100}
+    sug = ok(api.post("/search", json={**base, "intent": {"hard_constraints": parsed["hard_constraints"], "soft_preferences": parsed["soft_preferences"]}}))
+    assert sug["intent"]["hard_constraints"] == [] and len(sug["suggested_not_applied"]) == len(parsed["hard_constraints"])
+    conf = [{**c, "confirmed_by_user": True} for c in parsed["hard_constraints"]]
+    done = ok(api.post("/search", json={**base, "intent": {"hard_constraints": conf, "soft_preferences": parsed["soft_preferences"]}}))
+    assert done["suggested_not_applied"] == [] and len(done["intent"]["hard_constraints"]) == len(conf)
+    assert done["excluded_count"] == len(done["excluded"]) > 0 and all(x["reasons"] for x in done["excluded"])
+    assert done["excluded_count"] > sug["excluded_count"]                         # confirming made the chips real gates
+    assert done["eligible_count"] + done["needs_verification_count"] < sug["eligible_count"] + sug["needs_verification_count"]
+    bad = api.post("/search", json={**base, "intent": {"hard_constraints": [{"key": "type", "value": "nonsense", "hard": True, "confirmed_by_user": True}], "soft_preferences": []}})
+    assert bad.status_code == 422 and isinstance(bad.json()["detail"], str)       # plain-language message
+    # job detail (click a result)
+    hit = done["results"][0]
+    md = ok(api.get(f"/matches/{hit['record']['id']}"))
+    assert md["weights"] == {"fit": 0.7, "retrieval": 0.3} and md["gate"]["constraints"] and md["job"]["id"] == hit["job"]["id"]
+    assert all(c["status"] in ("met", "needs_check", "not_met") for c in md["gate"]["constraints"])
+    lines = md["explanation"] if "explanation" in md else hit["record"]["explanation"]
+    assert any(l.startswith("Fit score") for l in lines) and any(l.startswith("Ranking score") for l in lines)
+
+    # --- saved search preferences (Profile "Your search" + Discover chips)
+    opts = ok(api.get("/preferences/options"))
+    assert {t["id"] for t in opts["job_types"]} == {"internship", "full_time", "contract"} and opts["categories"]
+    assert ok(api.get("/profiles/redacted_real/preferences"))["paid_only"] is False          # default = no preference
+    assert ok(api.post("/intent", json={"query": QUERY, "candidate_id": "redacted_real"})) == parsed       # none saved: unchanged
+    rev_before = ok(api.get("/profiles/redacted_real"))["revision"]
+    saved = ok(api.put("/profiles/redacted_real/preferences", json={"min_stipend_inr_month": 15000, "job_types": ["internship"], "roles": ["ML engineer"]}))
+    assert saved["min_stipend_inr_month"] == 15000
+    assert ok(api.get("/profiles/redacted_real"))["revision"] == rev_before                     # no profile revision
+    withp = ok(api.post("/intent", json={"query": "roles", "candidate_id": "redacted_real"}))
+    pc = [c for c in withp["hard_constraints"] if c.get("source") == "profile"]
+    assert {c["key"] for c in pc} == {"min_pay", "types"} and not any(c["confirmed_by_user"] for c in pc)
+    assert api.put("/profiles/redacted_real/preferences", json={"job_types": ["part_time"]}).status_code == 422
+    ok(api.put("/profiles/redacted_real/preferences", json={}))                                   # clear again: later steps see no preferences
+
     # --- jobs and freshness
     jobs = ok(api.get("/jobs"))
     assert len(jobs) >= 50 and {"apply_url", "official_link_status", "check_stale"} <= set(jobs[0])

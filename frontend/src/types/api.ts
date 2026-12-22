@@ -1,7 +1,7 @@
 export type ReqState = "supported" | "partial" | "missing" | "unknown";
 
 export interface Candidate { id: string; revision: number; grad_year: number | null; location: string | null; fixture_type: string; skills: number }
-export interface Constraint { key: string; value: unknown; hard: boolean; confirmed_by_user: boolean }
+export interface Constraint { key: string; value: unknown; hard: boolean; confirmed_by_user: boolean; source?: string | null }
 export interface Intent { id: string; query: string; hard_constraints: Constraint[]; soft_preferences: Constraint[] }
 export interface Embedder { name: string; model_id?: string; version?: string; dim: number; is_real: boolean; fallback_reason?: string | null }
 
@@ -20,10 +20,18 @@ export interface RequirementMatch {
   group_members: string[]; matched_via: string | null; explanation: string; still_supported_by: string[]
 }
 export interface MatchRecord {
-  id: string; fit: number | null; rrf_norm: number | null; score: number | null; fit_label: string
+  id: string; component_scores: Record<string, number | null>; fit: number | null; rrf_norm: number | null; score: number | null; fit_label: string
   limited_requirement_info: boolean; unknown_coverage: number | null; eligibility_state: string
   requirement_matches: RequirementMatch[]; matcher_version: string
 }
+export interface Reason { code: string; severity: string; detail: string }
+export interface ConstraintResult { key: string; value: unknown; status: "met" | "needs_check" | "not_met"; reasons: Reason[] }
+export interface GateView { state: string; constraints: ConstraintResult[]; checks: Reason[]; query?: string }
+export interface MatchDetail {
+  record: MatchRecord; job: Job | null; explanation: string[]; stale: boolean; stale_reasons: string[]
+  current_candidate_revision: number | null; gate: GateView | null; weights: { fit: number; retrieval: number }
+}
+export interface Excluded { job: { id: string; title: string; company: string }; reasons: string[] }
 export interface Hit {
   rank: number; job: Job; record: MatchRecord; explanation: string
   bm25_rank: number | null; semantic_rank: number | null; notes: string[]; verify: string[]
@@ -32,6 +40,7 @@ export interface SearchResponse {
   intent: Intent; ordering: string; embedder: Embedder; candidate_revision: number; request_id: string | null
   eligible_count: number; needs_verification_count: number; excluded_count: number
   excluded_by_reason: Record<string, number>; total_unique_jobs: number
+  suggested_not_applied: Constraint[]; excluded: Excluded[]
   pagination: { page: number; page_size: number; pages: number; total: number }
   results: Hit[]; needs_verification: Hit[]
 }
@@ -39,7 +48,7 @@ export interface SearchResponse {
 export interface ProfileSkill { name: string; source: string; accepted_by_user: boolean }
 export interface Profile {
   id: string; revision: number; skills: ProfileSkill[]; confirmed_missing_skills: string[]
-  grad_year: number | null; availability_from: string | null; location: string | null; stale_records: number
+  grad_year: number | null; availability_from: string | null; location: string | null; stale_records: number; resume_id: string | null
   projects: { id: string; title: string; bullets: { id: string; text: string }[] }[]
   experience: { id: string; title: string; bullets: { id: string; text: string }[] }[]
 }
@@ -72,3 +81,18 @@ export interface Patch {
 }
 export interface TailorResponse { candidate_revision: number; job_id: string; patches: Patch[] }
 export interface DecisionResponse { patch: Patch; profile: Profile | null; refresh_ms: number | null; search: SearchResponse | null; gaps: Gaps | null }
+
+export interface UploadResult { resume_id: string; sha256: string; candidate_id: string; unparsed: string[]; dropped_contact_lines: number; note: string }
+export interface ResumeCheck { resume_id: string; found: boolean; recorded_sha256: string; recomputed_sha256: string; unchanged: boolean }
+
+export interface Prefs {
+  role_categories: string[]; roles: string[]; job_types: string[]; workplace: string[]; country: string | null; cities: string[]
+  min_stipend_inr_month: number | null; paid_only: boolean
+  company_size: string[]; company_funding: string[]; company_business_model: string[]; company_customers: string[]
+  hide_unconfirmed_open: boolean
+}
+export interface Opt { id: string; label: string }
+export interface PrefOptions {
+  categories: { id: string; label: string; roles: string[] }[]; job_types: Opt[]; workplaces: Opt[]
+  company: Record<"size" | "funding" | "business_model" | "customers", Opt[]>; company_attributes_available: boolean
+}

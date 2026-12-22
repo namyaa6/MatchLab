@@ -1,24 +1,38 @@
 import { useState } from "react";
 import Discover from "./pages/Discover";
 import Gaps from "./pages/Gaps";
+import Profile from "./pages/Profile";
 import Tailor from "./pages/Tailor";
 
-const TABS = [["discover", "Discover"], ["gaps", "Skill gaps"], ["tailor", "Tailor resume"]] as const;
+const TABS = [["discover", "Discover"], ["gaps", "Skill gaps"], ["tailor", "Tailor resume"], ["profile", "Profile"]] as const;
+type Tab = (typeof TABS)[number][0];
 
 export default function App() {
-  const [tab, setTab] = useState<(typeof TABS)[number][0]>("discover");
+  const [tab, setTab] = useState<Tab>("discover");
   const [cand, setCand] = useState("");
+  const [refreshKey, setRefreshKey] = useState(0);      // bumped when the profile changes on another screen
+  const changed = () => setRefreshKey((k) => k + 1);
   return (
-    <div className="mx-auto max-w-4xl p-6">
-      <nav className="mb-4 flex gap-1 border-b border-slate-200">
-        {TABS.map(([k, label]) => (
-          <button key={k} onClick={() => setTab(k)} className={`px-3 py-2 text-sm ${tab === k ? "border-b-2 border-indigo-600 font-semibold text-indigo-700" : "text-slate-600 hover:text-slate-900"}`}>{label}</button>
-        ))}
-      </nav>
-      {/* Discover stays mounted so its results and profile edits survive a visit to another tab */}
-      <div hidden={tab !== "discover"}><Discover cand={cand} setCand={setCand} /></div>
-      {tab === "gaps" && <Gaps cand={cand} setCand={setCand} />}
-      {tab === "tailor" && <Tailor cand={cand} setCand={setCand} />}
+    <div className="min-h-screen">
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:bg-card focus:p-2">Skip to content</a>
+      <header className="band border-b border-line">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3">
+          <span className="font-serif text-2xl">Match<em>Lab</em></span>
+          <nav aria-label="Main" className="flex flex-wrap gap-1">
+            {TABS.map(([k, label]) => (
+              <button key={k} onClick={() => setTab(k)} aria-current={tab === k ? "page" : undefined}
+                className={`rounded-full px-4 py-2 text-sm ${tab === k ? "bg-ink font-medium text-page" : "text-ink hover:bg-page"}`}>{label}</button>
+            ))}
+          </nav>
+        </div>
+      </header>
+      <main id="main" className="mx-auto max-w-5xl px-4 py-8">
+        {/* Discover stays mounted so its chips and results survive a visit to another tab */}
+        <div hidden={tab !== "discover"}><Discover cand={cand} setCand={setCand} refreshKey={refreshKey} onEditPrefs={() => setTab("profile")} /></div>
+        {tab === "gaps" && <Gaps cand={cand} setCand={setCand} refreshKey={refreshKey} />}
+        {tab === "tailor" && <Tailor cand={cand} setCand={setCand} onChanged={changed} />}
+        {tab === "profile" && <Profile cand={cand} setCand={setCand} onChanged={changed} />}
+      </main>
     </div>
   );
 }

@@ -198,6 +198,7 @@ class Constraint(Base):
     value: Any = None
     hard: bool = True
     confirmed_by_user: bool = False
+    source: Optional[str] = None              # 'profile' = suggested from saved search preferences
 
 
 class Intent(Base):

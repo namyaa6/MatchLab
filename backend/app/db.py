@@ -28,6 +28,8 @@ CREATE TABLE IF NOT EXISTS searches (
     intent_hash TEXT NOT NULL, candidate_revision INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS resumes (
     id TEXT PRIMARY KEY, sha256 TEXT NOT NULL, filename TEXT, content BLOB NOT NULL);
+CREATE TABLE IF NOT EXISTS search_prefs (
+    candidate_id TEXT PRIMARY KEY, body TEXT NOT NULL, updated_at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS patches (
     id TEXT PRIMARY KEY, resume_id TEXT NOT NULL, body TEXT NOT NULL);
 """

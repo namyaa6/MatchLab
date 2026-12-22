@@ -1,3 +1,4 @@
+import { profileName } from "../lib/profileNames";
 import type { Constraint, Job } from "../types/api";
 
 type Opt = { city: string | null; work_mode: string | null; region: string | null };
@@ -35,8 +36,5 @@ export function placeText(j: Job): string {
   return j.work_mode ? `${where} · ${j.work_mode}` : where;
 }
 
-/** "redacted_real · grad 2028": the name once, then the type only when it adds information. */
-export function candidateLabel(c: { id: string; fixture_type: string; grad_year: number | null }): string {
-  const kind = c.fixture_type === c.id ? "" : `${c.fixture_type}, `;
-  return `${c.id} (${kind}grad ${c.grad_year ?? "not stated"})`;
-}
+/** Friendly profile name for a dropdown (display only; ids are unchanged). */
+export const candidateLabel = (c: { id: string }): string => profileName(c.id);

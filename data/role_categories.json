@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "note": "Ranking words only. A category or role never hides a job. 'keywords' link job titles and skills to a category.",
+  "categories": [
+    {"id": "software_engineering", "label": "Software engineering",
+     "roles": ["backend engineer", "frontend engineer", "full-stack engineer"],
+     "keywords": ["software", "backend", "frontend", "full-stack", "full stack", "web", "api"]},
+    {"id": "data_ai", "label": "Data and AI",
+     "roles": ["AI engineer", "ML engineer", "data scientist"],
+     "keywords": ["ai", "machine learning", "ml", "data science", "nlp", "llm", "deep learning", "data"]},
+    {"id": "research", "label": "Research",
+     "roles": ["research intern"],
+     "keywords": ["research", "researcher", "applied research"]}
+  ]
+}

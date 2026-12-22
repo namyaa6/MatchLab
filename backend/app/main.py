@@ -10,9 +10,9 @@ from pydantic import BaseModel
 from . import config
 from .db import connect, init_db
 from . import fixtures
-from .schemas import Intent
-from .services import refresh, resume as resume_mod, search as search_mod, tailor
-from .services.intent import parse_intent
+from .schemas import Constraint, Intent
+from .services import prefs as prefs_mod, refresh, resume as resume_mod, search as search_mod, tailor
+from .services.intent import build_intent, confirm, parse_intent
 from .services.llm import default_provider
 
 app = FastAPI(title="MatchLab", version="0.0.3")
@@ -38,7 +38,11 @@ class IntentRequest(BaseModel):
 @app.post("/intent", response_model=Intent)
 def post_intent(req: IntentRequest) -> Intent:
     """Parse a search into an editable intent. Hard constraints come back unconfirmed."""
-    return parse_intent(req.query, provider=default_provider())
+    intent = parse_intent(req.query, provider=default_provider())
+    if req.candidate_id:        # saved preferences add SUGGESTED chips; none saved = exactly the plain parse
+        with connect() as conn:
+            intent = prefs_mod.merge_into(intent, prefs_mod.load(conn, req.candidate_id))
+    return intent
 
 
 def get_conn():
@@ -47,6 +51,26 @@ def get_conn():
         yield conn
     finally:
         conn.close()
+
+
+@app.get("/preferences/options")
+def preference_options() -> dict:
+    return prefs_mod.options()
+
+
+@app.get("/profiles/{cid}/preferences")
+def get_preferences(cid: str, conn=Depends(get_conn)) -> dict:
+    if refresh.get_candidate(conn, cid) is None:
+        raise HTTPException(404, f"unknown profile {cid}")
+    return prefs_mod.load(conn, cid).model_dump(mode="json")
+
+
+@app.put("/profiles/{cid}/preferences")
+def put_preferences(cid: str, body: prefs_mod.Prefs, conn=Depends(get_conn)) -> dict:
+    """Saved separately from the evidence profile: this never creates a profile revision."""
+    if refresh.get_candidate(conn, cid) is None:
+        raise HTTPException(404, f"unknown profile {cid}")
+    return prefs_mod.save(conn, cid, body).model_dump(mode="json")
 
 
 def _conflict(e: refresh.Conflict) -> HTTPException:
@@ -125,6 +149,12 @@ def resume_verify(rid: str, conn=Depends(get_conn)) -> dict:
 
 
 # ---------------------------------------------------------------- jobs + freshness (M6)
+class IntentPayload(BaseModel):
+    """The chips as the user left them. Only hard constraints with confirmed_by_user=true act as gates."""
+    hard_constraints: list[Constraint] = []
+    soft_preferences: list[Constraint] = []
+
+
 class SearchRequest(BaseModel):
     candidate_id: str
     query: str
@@ -133,6 +163,7 @@ class SearchRequest(BaseModel):
     ordering: str = "final"          # bm25 | rrf | final
     request_id: Optional[str] = None            # echoed back so the client can drop outdated responses
     candidate_revision: Optional[int] = None    # the profile revision the client is showing
+    intent: Optional[IntentPayload] = None      # edited chips; absent = the query text is parsed and applied as written
 
 
 def _job_view(j) -> dict:
@@ -179,8 +210,11 @@ def _search_view(r: dict) -> dict:
             "eligible_count": r["eligible_count"], "needs_verification_count": r["needs_verification_count"],
             "excluded_count": r["excluded_count"], "excluded_by_reason": r["excluded_by_reason"],
             "total_unique_jobs": r["total_unique_jobs"], "pagination": r["pagination"],
+            "suggested_not_applied": [c.model_dump(mode="json") for c in r.get("suggested", [])],
             "results": [_hit_view(h) for h in r["results"]],
-            "needs_verification": [_hit_view(h) for h in r["needs_verification"]]}
+            "needs_verification": [_hit_view(h) for h in r["needs_verification"]],
+            "excluded": [{"job": {"id": x["job"].id, "title": x["job"].title, "company": x["job"].company}, "reasons": x["reasons"]}
+                         for x in r.get("excluded", [])]}
 
 
 @app.post("/search")
@@ -188,9 +222,17 @@ def post_search(req: SearchRequest, conn=Depends(get_conn)) -> dict:
     """Persisted search: gates run before ranking; every returned record is stored and readable at /matches/{id}."""
     if req.ordering not in search_mod.ORDERINGS:
         raise HTTPException(422, f"ordering must be one of {search_mod.ORDERINGS}")
+    intent, suggested = None, []
+    try:
+        if req.intent is not None:
+            intent, suggested = build_intent(req.query, req.intent.hard_constraints, req.intent.soft_preferences)
+        else:                               # text only: the query as typed is the user's statement, applied as written
+            intent = confirm(parse_intent(req.query))
+    except ValueError as e:
+        raise HTTPException(422, str(e))
     try:
         r = refresh.run_search(conn, req.candidate_id, req.query, req.page, req.page_size, req.ordering,
-                               req.request_id, req.candidate_revision)
+                               req.request_id, req.candidate_revision, intent=intent, suggested=suggested)
     except KeyError:
         raise HTTPException(404, f"unknown candidate {req.candidate_id}")
     except refresh.Conflict as e:
@@ -206,7 +248,8 @@ def get_match(match_id: str, conn=Depends(get_conn)) -> dict:
         raise HTTPException(404, "unknown match record")
     return {"record": m["record"].model_dump(mode="json"), "job": _job_view(m["job"]) if m["job"] else None,
             "explanation": explain(m["record"]), "stale": m["stale"], "stale_reasons": m["stale_reasons"],
-            "current_candidate_revision": m["current_candidate_revision"]}
+            "current_candidate_revision": m["current_candidate_revision"], "gate": m["gate"],
+            "weights": {"fit": config.FIT_WEIGHT, "retrieval": round(1 - config.FIT_WEIGHT, 6)}}
 
 
 # ---------------------------------------------------------------- M8 gaps, M11 tailoring

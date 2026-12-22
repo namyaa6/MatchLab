@@ -119,7 +119,7 @@ def match_skill(skill: str, idx: EvidenceIndex, missing: set[str], category: str
     ev = idx.direct(skill)
     if ev:
         ev = ev[:3]
-        where = "; ".join(sorted({f"{e.section}" + (f" '{e.parent_id}'" if e.parent_id else "") for e in ev}))
+        where = "; ".join(sorted({(f"{e.section.rstrip('s')} '{idx.titles.get(e.parent_id, e.parent_id)}'" if e.parent_id else e.section) for e in ev}))
         listed_only = all(e.section == "skills" for e in ev)
         how = ("self-declared in your accepted Skills list" if listed_only else
                "named in a certification" if all(e.section == "certifications" for e in ev) else f"mentioned in {where}")
@@ -254,20 +254,23 @@ def build_record(job: Job, cand: Candidate, idx: EvidenceIndex, intent: Intent, 
 
 
 def explain(rec: MatchRecord) -> list[str]:
-    """Explanation rebuilt from the stored components only (no separate verdict)."""
+    """Explanation rebuilt from the stored components only (no separate verdict). One fact per line."""
     c = rec.component_scores
     if rec.fit is None:
         return ["Insufficient information: no required skills could be extracted from this posting, so no fit score is given."]
-    parts = [f"{k.removeprefix('w_')} {c[k.removeprefix('w_')]:.2f} x {c[k]:.2f}"
+    names = {"required": "required skills", "preferred": "preferred skills", "project_alignment": "project and experience alignment",
+             "soft_preference": "role-term match"}
+    parts = [f"{names.get(k.removeprefix('w_'), k.removeprefix('w_'))} {c[k.removeprefix('w_')]:.2f} x {c[k]:.2f}"
              for k in c if k.startswith("w_")]
-    lines = [f"Fit {rec.fit:.2f} = " + " + ".join(parts) + f" (uncapped {c['fit_uncapped']:.2f})."]
+    lines = [f"Fit score {rec.fit:.2f} = " + " + ".join(parts) + f" (before any cap: {c['fit_uncapped']:.2f})."]
     if rec.limited_requirement_info:
         lines.append(f"Limited requirement info: fewer than {config.FEW_REQUIREMENTS_MIN} required requirements, "
-                     f"fit capped at {config.FEW_REQUIREMENTS_FIT_CAP:.2f}.")
-    lines.append(f"Label {rec.fit_label.value}. Unknown coverage {rec.unknown_coverage:.0%}."
-                 if rec.unknown_coverage is not None else f"Label {rec.fit_label.value}.")
+                     f"so the fit is capped at {config.FEW_REQUIREMENTS_FIT_CAP:.2f}.")
+    lines.append(f"Fit label: {rec.fit_label.value}.")
+    if rec.unknown_coverage:      # never print "0% ... have no evidence"
+        lines.append(f"{rec.unknown_coverage:.0%} of the requirements have no evidence in your profile yet.")
     if rec.score is not None:
         lines.append(f"Ranking score {rec.score:.2f} = {config.FIT_WEIGHT:.1f} x fit + "
-                     f"{1 - config.FIT_WEIGHT:.1f} x rrf {rec.rrf_norm:.2f}.")
+                     f"{1 - config.FIT_WEIGHT:.1f} x search relevance {rec.rrf_norm:.2f}.")
     lines += [m.explanation for m in rec.requirement_matches]
     return lines

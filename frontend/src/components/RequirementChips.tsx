@@ -1,34 +1,39 @@
-import type { RequirementMatch, ReqState } from "../types/api";
+import type { ReqState, RequirementMatch } from "../types/api";
+import { displayList, displayName, displayRequirement } from "../lib/display";
+import { Badge } from "./ui";
 
-const STYLE: Record<ReqState, string> = {
-  supported: "bg-emerald-100 text-emerald-800 border-emerald-300",
-  partial: "bg-amber-100 text-amber-800 border-amber-300",
-  missing: "bg-red-100 text-red-800 border-red-300",
-  unknown: "bg-slate-100 text-slate-600 border-slate-300",
-};
+const TONE = { supported: "ok", partial: "warn", missing: "bad", unknown: "neutral" } as const;
+const WORD: Record<ReqState, string> = { supported: "Supported", partial: "Partly", missing: "You don't have it", unknown: "Not evidenced yet" };
 
+export const reqName = (m: RequirementMatch) =>
+  m.group_members.length ? `Any one of ${displayList(m.group_members)}` : displayRequirement(m.requirement_id);
+
+/** The requirement matrix: one row per requirement with its state and the evidence it rests on. */
 export default function RequirementChips({ matches }: { matches: RequirementMatch[] }) {
+  const groups: [string, RequirementMatch[]][] = [["Required", matches.filter((m) => m.category === "required")], ["Preferred", matches.filter((m) => m.category === "preferred")]];
   return (
-    <ul className="mt-3 space-y-2">
-      {matches.map((m) => {
-        const name = m.group_members.length ? `any of: ${m.group_members.join(" / ")}` : m.requirement_id;
-        return (
-          <li key={m.category + m.requirement_id} className="text-sm">
-            <span className={`inline-block rounded border px-2 py-0.5 ${STYLE[m.state]}`}>
-              {name} · {m.state}{m.matched_via ? ` (via ${m.matched_via})` : ""}
-            </span>
-            <span className="ml-2 text-xs text-slate-500">{m.category}</span>
-            {m.state === "supported" && m.still_supported_by.length > 0 && (
-              <p className="ml-3 mt-1 text-xs text-amber-700">
-                Still shown as supported by {m.still_supported_by.join(" and ")}. Use 'I don't have this' to exclude it.
-              </p>
-            )}
-            {m.snippets.slice(0, 2).map((s, i) => (
-              <p key={i} className="ml-3 mt-1 border-l-2 border-slate-200 pl-2 text-xs text-slate-600">{s}</p>
+    <div className="space-y-5">
+      {groups.map(([title, rows]) => rows.length > 0 && (
+        <div key={title}>
+          <h3 className="eyebrow mb-2">{title}</h3>
+          <ul className="divide-y divide-line rounded-[var(--radius-card)] border border-line bg-card">
+            {rows.map((m) => (
+              <li key={m.category + m.requirement_id} className="space-y-1 px-4 py-3 text-sm">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-medium">{reqName(m)}</span>
+                  <Badge tone={TONE[m.state]}>{WORD[m.state]}{m.matched_via ? ` (via ${displayName(m.matched_via)})` : ""}</Badge>
+                </div>
+                {m.state === "supported" && m.still_supported_by.length > 0 && (
+                  <p className="text-warn text-xs">Still shown as supported by {m.still_supported_by.join(" and ")}. Use “I don't have this” to exclude it.</p>
+                )}
+                {m.snippets.slice(0, 2).map((s, i) => <p key={i} className="muted border-l-2 border-line pl-3 text-xs">{s}</p>)}
+                {m.snippets.length === 0 && m.state !== "missing" && <p className="muted text-xs">No evidence in your profile for this yet.</p>}
+                {m.state === "missing" && <p className="muted text-xs">You told us you don't have this.</p>}
+              </li>
             ))}
-          </li>
-        );
-      })}
-    </ul>
+          </ul>
+        </div>
+      ))}
+    </div>
   );
 }

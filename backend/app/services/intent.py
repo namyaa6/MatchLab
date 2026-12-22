@@ -142,3 +142,60 @@ def confirm(intent: Intent) -> Intent:
 
 def get(intent: Intent, key: str) -> Optional[Constraint]:
     return next((c for c in intent.hard_constraints if c.key == key), None)
+
+
+# ---------------------------------------------------------------- user-edited chips (suggested vs confirmed)
+_TYPES = {"internship", "full_time", "contract"}
+_MONTH = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
+HARD_KEYS = {"type", "types", "pay", "min_pay", "location", "start_month", "available_from", "company", "open_only"}
+SOFT_KEYS = {"role_terms"}
+
+
+def validate_constraint(c: Constraint) -> Constraint:
+    """Reject malformed user-edited chips. Raises ValueError with a plain message."""
+    v = c.value
+    if c.key not in HARD_KEYS | SOFT_KEYS:
+        raise ValueError(f"unknown constraint '{c.key}'")
+    if (c.key in SOFT_KEYS) == c.hard:
+        raise ValueError(f"'{c.key}' must be {'a preference' if c.key in SOFT_KEYS else 'a requirement'}")
+    if c.key == "type" and v not in _TYPES:
+        raise ValueError("type must be internship, full_time or contract")
+    if c.key == "types" and not (isinstance(v, list) and v and set(v) <= _TYPES):
+        raise ValueError("job types must be a non-empty list of internship, full_time or contract")
+    if c.key == "company":
+        from .prefs import COMPANY_OPTIONS
+        if not isinstance(v, dict) or not v or any(g not in COMPANY_OPTIONS or not isinstance(x, list) or not x or set(x) - set(COMPANY_OPTIONS[g])
+                                                    for g, x in v.items()):
+            raise ValueError("company filter needs at least one recognised size, funding, business model or customer value")
+    if c.key == "open_only" and v is not True:
+        raise ValueError("open_only can only be true")
+    if c.key == "pay" and v != "paid":
+        raise ValueError("pay can only be 'paid'")
+    if c.key == "min_pay":
+        if not isinstance(v, dict) or not isinstance(v.get("amount"), (int, float)) or v["amount"] <= 0:
+            raise ValueError("minimum stipend needs a positive amount")
+        if v.get("currency") not in (None, "INR", "USD") or v.get("period") not in (None, "month", "week", "hour", "year"):
+            raise ValueError("minimum stipend currency or period is not recognised")
+    if c.key == "location":
+        opts = v.get("any_of") if isinstance(v, dict) else None
+        if not opts or not isinstance(opts, list):
+            raise ValueError("location needs at least one option")
+        for o in opts:
+            if not isinstance(o, dict) or o.get("work_mode") not in (None, "remote", "onsite") or not (o.get("city") or o.get("work_mode")):
+                raise ValueError("each location option needs a city or a work mode")
+    if c.key in ("start_month", "available_from") and not (isinstance(v, str) and _MONTH.match(v)):
+        raise ValueError("month must look like 2027-01")
+    if c.key == "role_terms" and not (isinstance(v, list) and v and all(isinstance(t, str) and t.strip() for t in v)):
+        raise ValueError("role terms must be a non-empty list of words")
+    return c
+
+
+def build_intent(query: str, hard: list[Constraint], soft: list[Constraint]) -> tuple[Intent, list[Constraint]]:
+    """Intent from the user's chips. ONLY confirmed hard constraints become gates; the rest are returned as
+    `suggested` and have no effect. The hash covers what is applied, so records for different choices never collide."""
+    hard = [validate_constraint(c) for c in hard]
+    soft = [validate_constraint(c.model_copy(update={"hard": False})) for c in soft]
+    applied = [c for c in hard if c.confirmed_by_user]
+    suggested = [c for c in hard if not c.confirmed_by_user]
+    h = canonical_hash(applied, soft)
+    return Intent(id=f"intent_{h}", query=query, hard_constraints=applied, soft_preferences=soft, canonical_hash=h), suggested
