@@ -1,5 +1,7 @@
 # MatchLab
 
+[![ci](https://github.com/namyaa6/MatchLab/actions/workflows/ci.yml/badge.svg)](https://github.com/namyaa6/MatchLab/actions/workflows/ci.yml)
+
 MatchLab is an independent prototype that turns a plain-words job search ("paid AI internship, remote within India") into a ranked list of internships, each with the evidence behind it. It first rules out jobs you cannot take (and says why), then scores the rest by how well your resume actually shows the skills the job asks for. It is not affiliated with, and does not connect to, any job platform. Build plan: `IMPLEMENTATION_PLAN.md`; progress: `PROGRESS.md`; original spec: `MatchLab_Project_Specification.md`.
 
 ## The nine modules
@@ -85,6 +87,27 @@ What this does and does not show:
 - **No ordering wins consistently.** The differences are a few hundredths on 4 to 5 queries and may be noise. No uplift is claimed.
 - **Gate agreement is a consistency check, not an independent test.** The answer key was written from the posting text, and part of it (p02 and p07) was corrected after the code was written.
 - **Tuning experiment.** Dev-only tuning chose different weights (`eval/frozen_weights.json`; dev nDCG@10 0.917 vs 0.904), but on held-out they scored lower (0.767 vs 0.807). The app therefore keeps the default weights; the file is an experiment, not a setting.
+
+## Continuous integration
+
+Every push and pull request to `main` runs three jobs (`.github/workflows/ci.yml`; read-only permissions, no secrets, older runs of the same branch are cancelled):
+- **backend:** installs `backend/requirements.txt` and runs the full pytest with the fast stand-in embedder (`MATCHLAB_EMBEDDER=fallback`). Tests that need the private resume skip themselves.
+- **frontend:** `npm ci`, one vitest run, and the production build.
+- **repo-hygiene:** `scripts/check_repo_clean.py` fails if a tracked file is private or secret (anything under `data/private/`, `.db`/`.sqlite` files, `.env` files other than `.env.example`, exported resumes, key-like strings, or an email address outside `example.invalid`, `example.com` and one fixed example Gmail placeholder). It prints the file and rule, never the matched text.
+
+The same checks locally, from the repo root (PowerShell; the backend venv active):
+```
+$env:MATCHLAB_EMBEDDER="fallback"; python -m pytest -q
+cd frontend; npm ci; npx vitest run; npm run build; cd ..
+python scripts/check_repo_clean.py
+```
+The real-embedder test has its own workflow, `real-embedder.yml`, which only runs when you start it by hand (Actions tab, "Run workflow"). Locally: `$env:MATCHLAB_TEST_REAL="1"; python -m pytest -q tests/test_retrieve.py::test_real_embedder_loads_and_is_semantic`.
+
+In the badge at the top, replace `namyaa6/MatchLab` with your GitHub account and repository name. Live deployment is not set up yet; the app is designed to run locally.
+
+## Environment variables
+
+All optional; copy `.env.example` to `.env` (git-ignored) if you want to set any. `GEMINI_API_KEY` (unused by default; the app works without it), `MATCHLAB_EMBEDDER`, `MATCHLAB_DB`. No real key belongs in the repository.
 
 ## Limitations
 

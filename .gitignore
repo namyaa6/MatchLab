@@ -1,5 +1,7 @@
 # secrets / local
 .env
+.env.*
+!.env.example
 *.db
 # real resumes and personal data stay local
 data/raw/*
