@@ -103,7 +103,7 @@ python scripts/check_repo_clean.py
 ```
 The real-embedder test has its own workflow, `real-embedder.yml`, which only runs when you start it by hand (Actions tab, "Run workflow"). Locally: `$env:MATCHLAB_TEST_REAL="1"; python -m pytest -q tests/test_retrieve.py::test_real_embedder_loads_and_is_semantic`.
 
-In the badge at the top, replace `namyaa6/MatchLab` with your GitHub account and repository name. Live deployment is not set up yet; the app is designed to run locally.
+Live deployment is not set up yet; the app is designed to run locally.
 
 ## Environment variables
 
