@@ -48,11 +48,11 @@ function Chip({ c, onChange, onRemove, disabled }: { c: Constraint; onChange: (c
   return (
     <li className="card !p-3">
       <div className="flex flex-wrap items-start justify-between gap-2">
-        <div className="min-w-0">
+        <div className="min-w-[12rem] flex-1">
           <p className="font-medium">{chipLabel(c)}{fromProfile(c) && <span className="chip ml-2 align-middle">From your profile</span>}</p>
           <p className="muted text-xs">{chipEffect(c)}</p>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
           {soft ? <Badge>Preference</Badge> : c.confirmed_by_user ? <Badge tone="ok">Confirmed</Badge> : <Badge tone="warn">Suggested</Badge>}
           {!soft && <Btn small quiet arrow={false} disabled={disabled} aria-pressed={c.confirmed_by_user} onClick={() => onChange(withConfirmed(c, !c.confirmed_by_user))}>
             {c.confirmed_by_user ? "Unconfirm" : "Confirm"}</Btn>}

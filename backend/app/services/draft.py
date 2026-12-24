@@ -18,12 +18,12 @@ from pydantic import Field
 from ..schemas import Base, Candidate, Job
 from . import tailor
 from .llm import LLMProvider
-from .match import STRONG_SECTIONS, build_evidence, canon, tag_text
+from .match import STRONG_SECTIONS, EvidenceIndex, build_evidence, canon, tag_text, requirements
 from .normalize import Vocab, load_vocab
 
 # Same order as the candidate's resume: skills, education, experience, projects, certifications.
-SECTION_ORDER = ["skills", "education", "experience", "projects", "certifications"]
-TITLES = {"skills": "Technical skills", "education": "Education", "experience": "Experience", "projects": "Projects",
+SECTION_ORDER = ["summary", "skills", "education", "experience", "projects", "certifications"]
+TITLES = {"summary": "Summary", "skills": "Technical skills", "education": "Education", "experience": "Experience", "projects": "Projects",
           "certifications": "Certifications", "custom": "Additional"}
 _NUM = re.compile(r"\d+(?:[.,]\d+)*%?")
 
@@ -32,6 +32,7 @@ class DBullet(Base):
     id: str
     text: str
     source_id: Optional[str] = None          # the profile bullet this came from (None = typed here)
+    bold: list[str] = Field(default_factory=list)   # phrases to show in bold (the resume's own emphasis); formatting only
 
 
 class DItem(Base):
@@ -39,12 +40,13 @@ class DItem(Base):
     heading: str = ""
     sub: str = ""
     entry_id: Optional[str] = None           # the profile project / role (None = added here)
+    skills_used: list[str] = Field(default_factory=list)   # the entry's own "Skills used" list (reordered, never added to)
     bullets: list[DBullet] = Field(default_factory=list)
 
 
 class DSection(Base):
     id: str
-    kind: str                                # skills | education | experience | projects | certifications | custom
+    kind: str                                # summary | skills | education | experience | projects | certifications | custom
     title: str
     items: list[DItem] = Field(default_factory=list)
 
@@ -54,17 +56,124 @@ class Header(Base):
     email: str = ""
     phone: str = ""
     links: list[str] = Field(default_factory=list)
+    tagline: str = ""                        # typed by the user (e.g. a target role); local database only
+    location: str = ""                       # typed by the user, or the profile's location if it holds one
+
+
+# Bump this whenever the rules that BUILD a draft change (what it contains, how skills are listed, the tagline, ...).
+# A saved draft stamped with an older number is stale and is rebuilt when it is opened. Unstamped (old) drafts count as 0.
+DRAFT_VERSION = 1
 
 
 class Draft(Base):
     candidate_id: str
     job_id: str
-    candidate_revision: int
+    candidate_revision: int                  # the profile revision this draft was built from (or last saved against)
+    draft_version: int = 0                   # DRAFT_VERSION when it was built; 0 = saved before drafts were stamped
     header: Header = Field(default_factory=Header)
     sections: list[DSection] = Field(default_factory=list)
 
 
 # ---------------------------------------------------------------- build
+# A broad skill name is redundant next to a narrower one that already says it. Containment ("LLM" in "LLM fine-tuning")
+# is automatic; "machine learning" has no containing name, so it is covered by this list of narrower ML skills.
+_ML_SPECIFIC = {"scikit-learn", "lightgbm", "xgboost", "pytorch", "tensorflow", "keras", "deep learning",
+                "hugging face transformers", "peft", "lora/qlora", "llm fine-tuning", "model evaluation"}
+
+
+# Bold for numbers: when the profile came from an uploaded resume, the resume's own bold phrases are kept. When the profile
+# carries no formatting (typed or sample profiles), numbers with a percent sign, a plus sign or a unit are bolded instead.
+_METRIC = re.compile(r"(?<![\w.])\d[\d,]*(?:\.\d+)?(?:%|\+|\s?(?:MB|GB|KB|ms|x|k|K|M)\b)")
+
+
+def auto_bold(text: str) -> list[str]:
+    return list(dict.fromkeys(m.group(0) for m in _METRIC.finditer(text or "")))
+
+
+def drop_generic_skills(names: list[str]) -> list[str]:
+    """Drop a broad skill from the line when a more specific one is already there. Only removes names, never adds."""
+    low = [n.lower() for n in names]
+
+    def covered(i: int) -> bool:
+        me = low[i]
+        for j, other in enumerate(low):
+            if j != i and other != me and re.search(r"(?<![\w+#])" + re.escape(me) + r"(?![\w+#])", other):
+                return True
+        return me == "machine learning" and any(o in _ML_SPECIFIC for o in low)
+    return [n for i, n in enumerate(names) if not covered(i)]
+
+
+# ---------------------------------------------------------------- tailored tagline (rule-based, deterministic, no LLM)
+TAGLINE_MAX = 90
+_NOISE_TAIL = re.compile(r"\s*(?:\(.*?\)|\[.*?\]|\s[@|\u2013\u2014-]\s.*$|\sat\s.*$|,.*$)")
+_MONEY = re.compile(r"(?:[\u20b9$\u20ac\u00a3]\s?[\d,.]+\w*|\b\d[\d,.]*\s?(?:k|lpa|inr|usd|/\s?(?:mo|month))\b|\bstipend\b|\bpaid\b|\bunpaid\b|\bremote\b|\bhybrid\b|\bon-?site\b)", re.I)
+_DEGREES = (("bachelor of technology", "B.Tech"), ("bachelor of engineering", "B.E."), ("bachelor of science", "B.Sc"),
+            ("master of technology", "M.Tech"), ("master of science", "M.Sc"))
+_FIELD_SHORT = (("artificial intelligence", "AI"), ("machine learning", "ML"), ("computer science", "CS"),
+                ("information technology", "IT"), ("data science", "Data Science"))
+
+
+def tidy_title(title: str, company: str = "") -> str:
+    """The job's title without company, brackets, location, pay words or anything after a comma. Level words ('Intern') stay."""
+    t = title or ""
+    if company:
+        t = re.sub(re.escape(company), "", t, flags=re.I)
+    t = _MONEY.sub("", t)
+    t = _NOISE_TAIL.sub("", t)
+    return re.sub(r"\s{2,}", " ", t).strip(" -|,:")
+
+
+def short_field(cand: Candidate) -> str:
+    """Degree plus field from the first education entry, shortened ('B.Tech in Artificial Intelligence and Machine Learning' -> 'B.Tech AI & ML')."""
+    if not cand.education:
+        return ""
+    t = (cand.education[0].degree or "").strip()
+    for long, short in _DEGREES:
+        t = re.sub(long, short, t, flags=re.I)
+    for long, short in _FIELD_SHORT:
+        t = re.sub(long, short, t, flags=re.I)
+    t = re.sub(r"\s+and\s+", " & ", t, flags=re.I)
+    t = re.sub(r"\s+(?:in|of)\s+", " ", t, flags=re.I)
+    t = re.sub(r"\s*\([^)]*\)", "", t)
+    return re.sub(r"\s{2,}", " ", t).strip()
+
+
+def tagline_skills(cand: Candidate, job: Job, vocab: Optional[Vocab] = None, limit: int = 3) -> list[str]:
+    """Up to `limit` skills the job REQUIRES and the profile SUPPORTS (never partial, unknown or missing), in the job's own order."""
+    vocab = vocab or load_vocab()
+    missing = {canon(s, vocab) for s in cand.confirmed_missing_skills}
+    idx = EvidenceIndex(build_evidence(cand, vocab))
+    out: list[str] = []
+    for m in requirements(job, idx, missing, vocab):
+        if m.category != "required" or m.state.value != "supported":
+            continue
+        skill = m.matched_via if m.group_members else m.requirement_id          # an any-of group counts once, by the member that is supported
+        if skill and skill not in out and skill not in missing:
+            out.append(skill)
+    names = drop_generic_skills([vocab.display(s) for s in out])
+    return names[:limit]
+
+
+def make_tagline(cand: Candidate, job: Job, vocab: Optional[Vocab] = None) -> str:
+    """'<Role> candidate | <field of study> | <skill> · <skill> · <skill>'. Over TAGLINE_MAX the field of study goes first, then the last skill."""
+    role = tidy_title(job.title, job.company)
+    if not role:
+        return ""
+    mid = (cand.tagline or "").strip() or short_field(cand)
+    skills = tagline_skills(cand, job, vocab)
+
+    def join(m: str, sk: list[str]) -> str:
+        return " | ".join(p for p in (f"{role} candidate", m, " \u00b7 ".join(sk)) if p)
+    line = join(mid, skills)
+    if len(line) > TAGLINE_MAX:
+        mid = ""
+        line = join(mid, skills)
+    while len(line) > TAGLINE_MAX and skills:
+        skills = skills[:-1]
+        line = join(mid, skills)
+    return line
+
+
 def _entry_score(cand: Candidate, entry, wanted: set[str], vocab: Vocab) -> int:
     tags = set()
     for b in entry.bullets:
@@ -84,14 +193,39 @@ def build(cand: Candidate, job: Job, header: Optional[Header] = None, provider: 
         if p.kind in ("add_skill", "alias_term", "llm_rewrite") and p.original_bullet_id not in by_bullet:
             by_bullet[p.original_bullet_id] = p.proposed_text
     sections: list[DSection] = []
+    has_format = any(b.bold for e in cand.projects + cand.experience for b in e.bullets)       # did the uploaded resume carry its bold phrases?
+
+    # summary: the resume's own text, verbatim. No summary in the profile = an empty optional section to type into.
+    sections.append(DSection(id="summary", kind="summary", title=TITLES["summary"], items=[
+        DItem(id="summary:0", bullets=[DBullet(id="summary:text", text=(cand.summary or "").strip(), source_id="summary" if cand.summary else None)])]))
 
     # skills: accepted, not confirmed missing; the ones the job wants first
     names = [s.name for s in cand.skills if s.accepted_by_user and canon(s.name, vocab) not in missing]
     names.sort(key=lambda n: 0 if canon(n, vocab) in wanted else 1)
+    upload = cand.id.startswith("upload_")           # uploads keep the resume's own spelling
+    def nice(n: str) -> str:
+        return n if upload else (vocab.display(canon(n, vocab)) if canon(n, vocab) in vocab.data["skills"] else vocab.display_name(n))
+    shown = {n: nice(n) for n in names}
+    keep = set(drop_generic_skills(list(shown.values())))
+    names = [n for n in names if shown[n] in keep]
     if names:
-        text = ", ".join(vocab.display(canon(n, vocab)) if canon(n, vocab) in vocab.data["skills"] else n for n in names)
-        sections.append(DSection(id="skills", kind="skills", title=TITLES["skills"],
-                                 items=[DItem(id="skills:all", bullets=[DBullet(id="skills:text", text=text, source_id="skills")])]))
+        cats = [c for c in cand.skill_categories if c.skills]
+        if cats:                                     # the resume's own categories, in its order; a skill sits in the first category that lists it
+            placed: set[str] = set()
+            items = []
+            for ci, c in enumerate(cats):
+                members = {canon(x, vocab) for x in c.skills}
+                line = [n for n in names if canon(n, vocab) in members and canon(n, vocab) not in placed]
+                placed |= {canon(n, vocab) for n in line}
+                if line:
+                    items.append(DItem(id=f"skills:{ci}", heading=c.name,
+                                       bullets=[DBullet(id=f"skills:{ci}:text", text=", ".join(shown[n] for n in line), source_id="skills")]))
+            rest = [n for n in names if canon(n, vocab) not in placed]
+            if rest:
+                items.append(DItem(id="skills:other", heading="Other", bullets=[DBullet(id="skills:other:text", text=", ".join(shown[n] for n in rest), source_id="skills")]))
+        else:
+            items = [DItem(id="skills:all", bullets=[DBullet(id="skills:text", text=", ".join(shown[n] for n in names), source_id="skills")])]
+        sections.append(DSection(id="skills", kind="skills", title=TITLES["skills"], items=items))
     if cand.education:
         sections.append(DSection(id="education", kind="education", title=TITLES["education"], items=[
             DItem(id=f"education:{i}", heading=e.degree, sub=e.institution + (f", {e.grad_year}" if e.grad_year else ""))
@@ -107,17 +241,27 @@ def build(cand: Candidate, job: Job, header: Optional[Header] = None, provider: 
                 text = by_bullet.get(b.id, b.text)
                 if text != b.text and not tailor.validate_edit(cand, b.id, text, vocab).ok:    # never trust a stored suggestion
                     text = b.text
-                bl.append(DBullet(id=b.id, text=text, source_id=b.id))
+                bl.append(DBullet(id=b.id, text=text, source_id=b.id,
+                                  bold=[x for x in b.bold if x in text] if has_format else auto_bold(text)))
             bl.sort(key=lambda b: -len(set(tag_text(b.text, vocab)) & wanted))
-            items.append(DItem(id=f"{kind}:{e.id}", heading=e.title, sub=" | ".join(x for x in (e.org, e.dates) if x), entry_id=e.id, bullets=bl))
+            used = [u for u in e.skills_used if canon(u, vocab) not in missing]
+            used.sort(key=lambda u: 0 if canon(u, vocab) in wanted else 1)                       # reordered for the job; nothing added
+            used = [nice(u) for u in used]
+            items.append(DItem(id=f"{kind}:{e.id}", heading=e.title, sub=" | ".join(x for x in (e.org, e.dates) if x), entry_id=e.id,
+                               skills_used=used, bullets=bl))
         sections.append(DSection(id=kind, kind=kind, title=TITLES[kind], items=items))
     if cand.certifications:
         certs = sorted(cand.certifications, key=lambda c: -len(set(tag_text(c, vocab)) & wanted))
         sections.append(DSection(id="certifications", kind="certifications", title=TITLES["certifications"],
                                  items=[DItem(id=f"certifications:{i}", heading=c) for i, c in enumerate(certs)]))
-    order = {k: i for i, k in enumerate(SECTION_ORDER)}
+    own = [k for k in cand.section_order if k in SECTION_ORDER]                 # an uploaded resume's own order, else the default
+    order = {k: i for i, k in enumerate(own + [k for k in SECTION_ORDER if k not in own])}
     sections.sort(key=lambda s: order.get(s.kind, 99))
-    return Draft(candidate_id=cand.id, job_id=job.id, candidate_revision=cand.revision, header=header or Header(), sections=sections)
+    hdr = (header or Header()).model_copy()
+    hdr.tagline = make_tagline(cand, job, vocab)        # tailored to this job; a remembered tagline from another job is never carried over
+    if not hdr.location and cand.location:
+        hdr.location = cand.location                    # prefilled only because the profile already holds it
+    return Draft(candidate_id=cand.id, job_id=job.id, candidate_revision=cand.revision, draft_version=DRAFT_VERSION, header=hdr, sections=sections)
 
 
 # ---------------------------------------------------------------- validate
@@ -166,7 +310,7 @@ def _profile_numbers(cand: Candidate) -> set[str]:
     return set().union(*(_numbers(t) for t in texts)) if texts else set()
 
 
-def validate(cand: Candidate, draft: Draft) -> list[dict]:
+def validate(cand: Candidate, draft: Draft, job: Optional[Job] = None) -> list[dict]:
     """Every problem in the draft, in plain words. An empty list means it may be saved and exported."""
     vocab = load_vocab()
     ev = build_evidence(cand, vocab)
@@ -192,13 +336,35 @@ def validate(cand: Candidate, draft: Draft) -> list[dict]:
         if new:
             return bad(sec, item, bullet, field, "invented_number", ", ".join(sorted(new)))
 
+    # tagline: exactly the one generated for this job from allowed parts (job title, the profile's education or own tagline, supported
+    # required skills) is fine; anything else the user typed goes through the same free-text rules as every other text
+    tag = draft.header.tagline.strip()
+    if tag and not (job is not None and tag == make_tagline(cand, job, vocab)):
+        allowed = {short_field(cand), (cand.tagline or "").strip()}               # words that come from the profile's education or own tagline
+        if job is not None:
+            allowed.add(f"{tidy_title(job.title, job.company)} candidate")          # words that come from the job's title
+        rest = " | ".join(p for p in (x.strip() for x in tag.split("|")) if p and p not in allowed)
+        free_text_skills(DSection(id="header", kind="header", title="Tagline"), None, None, "tagline", rest)
+
     for sec in draft.sections:
+        if sec.kind == "summary":                    # the profile's own summary is fine as is; anything typed is checked like free text
+            for item in sec.items:
+                for b in item.bullets:
+                    t = b.text.strip()
+                    if t and t != (cand.summary or "").strip():
+                        free_text_skills(sec, item, b, "bullet", t)
+            continue
         if sec.kind == "skills":
             accepted = {canon(s.name, vocab) for s in cand.skills if s.accepted_by_user}
             accepted_raw = {s.name.lower() for s in cand.skills if s.accepted_by_user}
+            labels = {c.name.strip().lower() for c in cand.skill_categories} | {"other"}
             for item in sec.items:
+                if item.heading.strip() and item.heading.strip().lower() not in labels:      # a typed category label is free text
+                    free_text_skills(sec, item, None, "heading", item.heading)
                 for b in item.bullets:
                     for tok in [t.strip() for t in re.split(r"[,;\n]", b.text) if t.strip()]:
+                        if tok.lower() in accepted_raw and canon(tok, vocab) not in missing:
+                            continue                  # the user's own accepted skill, named as they accepted it (e.g. "Data Structures & Algorithms")
                         tags = tag_text(tok, vocab)
                         if not tags:
                             if tok.lower() not in accepted_raw:
@@ -239,6 +405,18 @@ def validate(cand: Candidate, draft: Draft) -> list[dict]:
                     bad(sec, item, None, "heading", "invented_details", ", ".join(new_w + new_n), head)
             elif sec.kind != "custom" or item.heading:
                 free_text_skills(sec, item, None, "heading", head)
+            if item.skills_used:                                                      # only the entry's own skills, or ones its own bullets show
+                own = {u.lower() for u in (entry.skills_used if entry is not None else [])}
+                for tok in [t.strip() for t in item.skills_used if t.strip()]:
+                    if tok.lower() in own:
+                        continue
+                    tags = tag_text(tok, vocab)
+                    if not tags:
+                        bad(sec, item, None, "skills_used", "skill_unknown", f"'{tok}'", tok)
+                    for sk in tags:
+                        r = ("skill_confirmed_missing",) if sk in missing else (tailor.refusal_for_skill(ev, sk, entry.id if entry is not None else "", "", missing))
+                        if r:
+                            bad(sec, item, None, "skills_used", r[0], f"'{sk}'", tok)
             for b in item.bullets:
                 text = b.text.strip()
                 if not text:
@@ -285,8 +463,34 @@ def get_saved(conn: sqlite3.Connection, cid: str, job_id: str) -> Optional[dict]
     return {"draft": Draft.model_validate_json(row["body"]), "base": Draft.model_validate_json(row["base"]), "saved_at": row["saved_at"]}
 
 
-def save(conn: sqlite3.Connection, draft: Draft, base: Draft) -> str:
-    """One draft per profile and job. Also remembers the header for the next draft. Creates NO profile revision."""
+def is_current(draft: Draft, cand: Candidate) -> bool:
+    """A saved draft is kept as it is only if the draft rules and the profile revision are both unchanged since it was built."""
+    return draft.draft_version == DRAFT_VERSION and draft.candidate_revision == cand.revision
+
+
+def backup(conn: sqlite3.Connection, cid: str, job_id: str) -> bool:
+    """Copy the saved draft to its one backup slot (replacing an older backup). The saved draft itself is not touched."""
+    row = conn.execute("SELECT body, base, saved_at FROM resume_drafts WHERE candidate_id=? AND job_id=?", (cid, job_id)).fetchone()
+    if row is None:
+        return False
+    conn.execute("INSERT OR REPLACE INTO resume_draft_backups (candidate_id, job_id, body, base, saved_at, backed_up_at) VALUES (?,?,?,?,?,?)",
+                 (cid, job_id, row["body"], row["base"], row["saved_at"], _now()))
+    conn.commit()
+    return True
+
+
+def get_backup(conn: sqlite3.Connection, cid: str, job_id: str) -> Optional[dict]:
+    row = conn.execute("SELECT body, base, saved_at FROM resume_draft_backups WHERE candidate_id=? AND job_id=?", (cid, job_id)).fetchone()
+    if not row:
+        return None
+    return {"draft": Draft.model_validate_json(row["body"]), "base": Draft.model_validate_json(row["base"]), "saved_at": row["saved_at"]}
+
+
+def save(conn: sqlite3.Connection, draft: Draft, base: Draft, cand: Optional[Candidate] = None) -> str:
+    """One draft per profile and job. Also remembers the header for the next draft. Creates NO profile revision.
+    The draft is stamped with the current draft version and profile revision: it has just been checked against this profile."""
+    if cand is not None:
+        draft = draft.model_copy(update={"draft_version": DRAFT_VERSION, "candidate_revision": cand.revision})
     at = _now()
     conn.execute("INSERT OR REPLACE INTO resume_drafts (candidate_id, job_id, body, base, saved_at) VALUES (?,?,?,?,?)",
                  (draft.candidate_id, draft.job_id, draft.model_dump_json(), base.model_dump_json(), at))

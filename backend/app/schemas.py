@@ -128,6 +128,7 @@ class Job(Base):
 class Bullet(Base):
     id: str
     text: str
+    bold: list[str] = Field(default_factory=list)   # phrases that were bold in the uploaded resume (formatting only; never evidence)
 
 
 class Entry(Base):
@@ -152,6 +153,11 @@ class CandidateSkill(Base):
     accepted_by_user: bool = False
 
 
+class SkillCategory(Base):
+    name: str                                 # category label as the resume wrote it, e.g. "Languages"
+    skills: list[str] = Field(default_factory=list)
+
+
 class Candidate(Base):
     id: str
     revision: int = 1
@@ -159,6 +165,10 @@ class Candidate(Base):
     resume_id: Optional[str] = None
     grad_year: Optional[int] = None
     location: Optional[str] = None
+    tagline: Optional[str] = None             # the user's own tagline wording, if the profile carries one (used as the middle part of a tailored tagline)
+    summary: Optional[str] = None             # the resume's own Summary text (carried verbatim into drafts, never generated)
+    skill_categories: list[SkillCategory] = Field(default_factory=list)   # the resume's skill categories, if it had them
+    section_order: list[str] = Field(default_factory=list)   # the resume's own section order, if uploaded (drafts follow it)
     degree_level: Optional[str] = None        # level being pursued/held: bachelor | master | mba | phd
     availability_from: Optional[str] = None   # YYYY-MM or YYYY-MM-DD
     education: list[Education] = Field(default_factory=list)

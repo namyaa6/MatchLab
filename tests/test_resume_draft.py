@@ -49,16 +49,16 @@ def bullet(draft, bid):
 # ---------------------------------------------------------------- the builder
 def test_sections_follow_the_resume_order_and_skill_names_have_proper_casing(cand, job):
     d = D.build(cand, job)
-    assert [s.kind for s in d.sections] == ["skills", "education", "experience", "projects", "certifications"]
-    skills = d.sections[0].items[0].bullets[0].text
+    assert [s.kind for s in d.sections] == ["summary", "skills", "education", "experience", "projects", "certifications"]
+    skills = d.sections[1].items[0].bullets[0].text
     assert "PyTorch" in skills and "FastAPI" in skills and "pytorch" not in skills and "fastapi" not in skills
-    assert skills.split(", ")[:3] == ["Python", "FastAPI", "LLM"]            # what the job wants comes first
+    assert skills.split(", ")[:2] == ["Python", "FastAPI"] and "LLM fine-tuning" in skills            # what the job wants comes first
 
 
 def test_builder_output_always_passes_the_validator_for_every_job(cand):
     for j in load_jobs()[0][::4]:                       # every 4th job keeps the test quick
         d = D.build(cand, j)
-        assert D.validate(cand, d) == [], j.id
+        assert D.validate(cand, d, j) == [], j.id
 
 
 def test_builder_does_not_name_skills_the_profile_lacks(cand):
@@ -82,8 +82,8 @@ def test_alias_and_added_skill_texts_use_proper_casing(cand, job):
 
 
 # ---------------------------------------------------------------- refusals (builder output edited by hand)
-def refusal(cand, draft):
-    r = D.validate(cand, draft)
+def refusal(cand, draft, job):
+    r = D.validate(cand, draft, job)
     assert r, "expected a refusal"
     return r[0]
 
@@ -97,49 +97,49 @@ def test_unsupported_skills_are_refused_in_typed_bullet_edits(cand, job):
     }
     for name, (c, text, why) in cases.items():
         d = edit(base, "projects", lambda s: setattr(next(bb for i in s.items for bb in i.bullets if bb.id == "p2b1"), "text", text))
-        r = refusal(c, d)
+        r = refusal(c, d, job)
         assert r["reason"] == why and r["bullet_id"] == "p2b1" and r["message"], name
     # confirmed missing
     c2 = cand.model_copy(update={"confirmed_missing_skills": ["fastapi"]})
     d = edit(base, "projects", lambda s: setattr(next(bb for i in s.items for bb in i.bullets if bb.id == "p3b1"), "text", bullet(base, "p3b1").text.rstrip(".") + ", using FastAPI."))
-    assert refusal(c2, d)["reason"] == "skill_confirmed_missing"
+    assert refusal(c2, d, job)["reason"] == "skill_confirmed_missing"
     # certification-only
     c3 = cand.model_copy(update={"certifications": [*cand.certifications, "AWS Cloud Practitioner"]})
     d = edit(base, "projects", lambda s: setattr(next(bb for i in s.items for bb in i.bullets if bb.id == "p2b1"), "text", b.rstrip(".") + ", using AWS."))
-    assert refusal(c3, d)["reason"] == "certification_only"
+    assert refusal(c3, d, job)["reason"] == "certification_only"
     # skills-list-only
     from app.schemas import CandidateSkill
     c4 = cand.model_copy(update={"skills": [*cand.skills, CandidateSkill(name="tableau", accepted_by_user=True)]})
     d = edit(base, "projects", lambda s: setattr(next(bb for i in s.items for bb in i.bullets if bb.id == "p2b1"), "text", b.rstrip(".") + ", using Tableau."))
-    assert refusal(c4, d)["reason"] == "skills_list_only"
+    assert refusal(c4, d, job)["reason"] == "skills_list_only"
 
 
 def test_invented_numbers_and_new_bullets_and_free_text_are_refused(cand, job):
     base = D.build(cand, job)
     d = edit(base, "projects", lambda s: setattr(next(bb for i in s.items for bb in i.bullets if bb.id == "p2b2"), "text", bullet(base, "p2b2").text.replace("8.93", "9.93")))
-    assert refusal(cand, d)["reason"] == "invented_number"
+    assert refusal(cand, d, job)["reason"] == "invented_number"
     def add_bullet(s):
         s.items[0].bullets.append(D.DBullet(id="new1", text="Shipped the UI with React."))
-    assert refusal(cand, edit(base, "projects", add_bullet))["reason"] == "skill_unknown"
+    assert refusal(cand, edit(base, "projects", add_bullet), job)["reason"] == "skill_unknown"
     def add_ok(s):
         s.items[0].bullets.append(D.DBullet(id="new2", text="Wrote the project documentation."))
-    assert D.validate(cand, edit(base, "projects", add_ok)) == []
+    assert D.validate(cand, edit(base, "projects", add_ok), job) == []
     custom = base.model_copy(deep=True)
     custom.sections.append(D.DSection(id="c1", kind="custom", title="Awards", items=[D.DItem(id="c1i", bullets=[D.DBullet(id="c1b", text="Won a prize for Tableau dashboards.")])]))
-    assert refusal(cand, custom)["reason"] == "skill_unknown"
+    assert refusal(cand, custom, job)["reason"] == "skill_unknown"
     custom.sections[-1].items[0].bullets[0].text = "Won a prize at a college event."
-    assert D.validate(cand, custom) == []
+    assert D.validate(cand, custom, job) == []
 
 
 def test_skills_section_and_headings_are_checked_too(cand, job):
     base = D.build(cand, job)
     for extra, why in ((", Rust", "skill_unknown"), (", Tableau", "skill_unknown")):
         d = edit(base, "skills", lambda s: setattr(s.items[0].bullets[0], "text", s.items[0].bullets[0].text + extra))
-        assert refusal(cand, d)["reason"] == why
+        assert refusal(cand, d, job)["reason"] == why
     d = edit(base, "experience", lambda s: setattr(s.items[0], "sub", "Fake Corp Jun 2031 - Aug 2031"))
-    assert refusal(cand, d)["reason"] == "invented_details"
+    assert refusal(cand, d, job)["reason"] == "invented_details"
     d = edit(base, "projects", lambda s: s.items[0].bullets.append(s.items[1].bullets[0]))     # a bullet moved to another project
-    assert refusal(cand, d)["reason"] == "moved_bullet"
+    assert refusal(cand, d, job)["reason"] == "moved_bullet"
 
 
 def test_harmless_edits_are_allowed(cand, job):
@@ -147,7 +147,7 @@ def test_harmless_edits_are_allowed(cand, job):
     d = edit(base, "projects", lambda s: s.items[0].bullets.reverse())
     d = edit(d, "skills", lambda s: setattr(s.items[0].bullets[0], "text", "Python, SQL"))      # fewer skills is fine
     d = edit(d, "projects", lambda s: s.items.reverse())
-    assert D.validate(cand, d) == []
+    assert D.validate(cand, d, job) == []
 
 
 # ---------------------------------------------------------------- API: save, profile revision, export
@@ -156,13 +156,13 @@ def test_save_edit_export_pdf_and_word_contain_the_edited_text_and_leave_the_pro
     b = client.post("/profiles/redacted_real/resume-draft/build", json={"job_id": "j44"}).json()
     assert client.get("/profiles/redacted_real/resume-draft", params={"job_id": "j44"}).status_code == 404       # not stored until saved
     d = b["draft"]
-    d["header"] = FAKE
+    d["header"] = {**FAKE, "tagline": "", "location": ""}
     proj = next(s for s in d["sections"] if s["kind"] == "projects")
     proj["items"][0]["bullets"][0]["text"] = proj["items"][0]["bullets"][0]["text"] + " Reviewed by the team."   # a harmless reword is not allowed ...
     r = client.put("/profiles/redacted_real/resume-draft", json={"job_id": "j44", "draft": d, "base": b["base"]})
     assert r.status_code == 422 and r.json()["detail"]["refusals"][0]["message"]                                  # ... new wording needs evidence
-    proj["items"][0]["bullets"][0]["text"] = b["draft"]["sections"][3]["items"][0]["bullets"][0]["text"].replace(" Reviewed by the team.", "")
-    proj["items"][0]["bullets"].append({"id": "n1", "text": "Wrote the project documentation.", "source_id": None})
+    proj["items"][0]["bullets"][0]["text"] = next(x for x in b["draft"]["sections"] if x["kind"] == "projects")["items"][0]["bullets"][0]["text"].replace(" Reviewed by the team.", "")
+    proj["items"][0]["bullets"].append({"id": "n1", "text": "Wrote the project documentation.", "source_id": None, "bold": []})
     r = client.put("/profiles/redacted_real/resume-draft", json={"job_id": "j44", "draft": d, "base": b["base"]})
     assert r.status_code == 200 and r.json()["saved_at"]
     assert client.get("/profiles/redacted_real").json()["revision"] == rev                                       # no profile revision
@@ -323,12 +323,12 @@ def test_refusal_messages_keep_proper_casing_or_the_typed_text(cand, job):
     b = bullet(base, "p2b1").text
     def msg(text):
         d = edit(base, "projects", lambda s: setattr(next(bb for i in s.items for bb in i.bullets if bb.id == "p2b1"), "text", text))
-        return refusal(cand, d)["message"]
+        return refusal(cand, d, job)["message"]
     assert "Tableau" in msg(b.rstrip(".") + ", using tableau.") and "tableau" not in msg(b.rstrip(".") + ", using tableau.")      # known: proper casing
     assert "Kubernetes" in msg(b.rstrip(".") + ", using Kubernetes.")                                                              # unknown: as typed
     assert "kubernetes" in msg(b.rstrip(".") + ", using kubernetes.") and "Kubernetes" not in msg(b.rstrip(".") + ", using kubernetes.")
     d = edit(base, "skills", lambda s: setattr(s.items[0].bullets[0], "text", s.items[0].bullets[0].text + ", Kubernetes"))
-    assert "Kubernetes" in refusal(cand, d)["message"]
+    assert "Kubernetes" in refusal(cand, d, job)["message"]
 
 
 # ---------------------------------------------------------------- the old bullet-level Tailor page is gone
@@ -339,3 +339,15 @@ def test_old_tailor_routes_are_gone_and_the_builder_routes_remain(client):
     assert client.post("/profiles/redacted_real/tailor", json={"job_id": "j44"}).status_code in (404, 405)
     assert client.get("/profiles/redacted_real/patches").status_code in (404, 405)
     assert client.post("/patches/x/decision", json={"decision": "accept"}).status_code in (404, 405)
+
+
+def test_generic_skills_are_dropped_when_a_more_specific_one_is_present(cand, job):
+    assert D.drop_generic_skills(["Python", "LLM fine-tuning", "LLM"]) == ["Python", "LLM fine-tuning"]
+    assert D.drop_generic_skills(["Machine learning", "scikit-learn"]) == ["scikit-learn"]
+    assert D.drop_generic_skills(["LLM", "Python"]) == ["LLM", "Python"]                  # nothing more specific: kept
+    assert D.drop_generic_skills(["Machine learning", "SQL"]) == ["Machine learning", "SQL"]
+    assert D.drop_generic_skills(["R", "C++", "C"]) == ["R", "C++", "C"]                  # "C" is not inside "C++"
+    line = next(s for s in D.build(cand, job).sections if s.kind == "skills").items[0].bullets[0].text.split(", ")
+    assert "LLM" not in line and "Machine learning" not in line and "LLM fine-tuning" in line
+    accepted = {x.name.lower() for x in cand.skills if x.accepted_by_user}
+    assert {x.lower() for x in line} <= {n for n in accepted} | {n.lower() for n in accepted}   # nothing added

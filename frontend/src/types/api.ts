@@ -88,10 +88,29 @@ export interface PrefOptions {
   company: Record<"size" | "funding" | "business_model" | "customers", Opt[]>; company_attributes_available: boolean
 }
 
-export interface DBullet { id: string; text: string; source_id: string | null }
-export interface DItem { id: string; heading: string; sub: string; entry_id: string | null; bullets: DBullet[] }
-export interface DSection { id: string; kind: "skills" | "education" | "experience" | "projects" | "certifications" | "custom"; title: string; items: DItem[] }
-export interface DHeader { name: string; email: string; phone: string; links: string[] }
+export interface DBullet { id: string; text: string; source_id: string | null; bold: string[] }
+export interface DItem { id: string; heading: string; sub: string; entry_id: string | null; skills_used: string[]; bullets: DBullet[] }
+export interface DSection { id: string; kind: "summary" | "skills" | "education" | "experience" | "projects" | "certifications" | "custom"; title: string; items: DItem[] }
+export interface DHeader { name: string; email: string; phone: string; links: string[]; tagline: string; location: string }
 export interface ResumeDraft { candidate_id: string; job_id: string; candidate_revision: number; header: DHeader; sections: DSection[] }
-export interface DraftView { draft: ResumeDraft; base: ResumeDraft; saved_at: string | null; outdated: boolean }
+export interface DraftView { draft: ResumeDraft; base: ResumeDraft; saved_at: string | null; outdated: boolean; rebuilt?: boolean; backup_saved_at?: string | null }
 export interface DraftRefusal { section_id: string; item_id: string | null; bullet_id: string | null; field: string; reason: string; message: string }
+
+// Look of a resume (colours, sizes, font names). Style values only; never any resume text.
+export interface StyleFont { font: string; bold: boolean; italic: boolean; size: number; color: string }
+export interface StyleLabelLine { label: StyleFont; value: StyleFont; separator: string }
+export interface ResumeStyle {
+  source: "default" | "extracted";
+  page: { width: number; height: number; margin_left: number; margin_right: number; margin_top: number; margin_bottom: number };
+  columns: number;
+  bands: { edge: "top" | "bottom"; offset: number; height: number; color: string }[];
+  name: StyleFont & { align: "left" | "center" };
+  contact: StyleFont & { separator: string; link_color: string; link_bold: boolean };
+  heading: StyleFont & { case: "upper" | "title" | "as_is"; rule: { color: string; thickness: number } | null; space_before: number; space_after: number };
+  tagline: StyleFont;
+  skill_label: StyleLabelLine; used: StyleLabelLine;
+  item: StyleFont; sub: StyleFont & { align: "right" | "inline" }; body: StyleFont & { leading: number };
+  bullet: { shape: "square" | "char"; char: string; size: number; color: string; marker_x: number; rise: number; text_indent: number };
+  item_gap: number;
+}
+export interface StyleView { style: ResumeStyle; fonts: Record<string, { pdf: string; word: string }> }

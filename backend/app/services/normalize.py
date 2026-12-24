@@ -97,8 +97,22 @@ class Vocab:
         """Proper casing for people to read (PyTorch, not pytorch). Stored values stay lowercase."""
         return self.data.get("display", {}).get(skill, skill)
 
+    def display_name(self, raw: str) -> str:
+        """Display form of a stored skill name. Case-insensitive; display-only (never used for matching).
+        Names the vocabulary does not know come from `display_extra`; anything else is returned as stored."""
+        key = raw.strip().lower()
+        d = self.data.get("display", {})
+        if key in d:
+            return d[key]
+        if key in self.data.get("display_extra", {}):
+            return self.data["display_extra"][key]
+        for c, al in self.data["skills"].items():
+            if key in {a.lower() for a in al}:
+                return d.get(c, raw)
+        return raw
+
     def display_all(self) -> dict[str, str]:
-        return dict(self.data.get("display", {}))
+        return {**self.data.get("display_extra", {}), **self.data.get("display", {})}
 
     def find(self, text: str) -> list[Match]:
         cands = [Match(m.start(), m.end(), t) for p, t in self.entries for m in p.finditer(text)]

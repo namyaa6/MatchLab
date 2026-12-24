@@ -11,7 +11,7 @@ from . import config
 from .db import connect, init_db
 from . import fixtures
 from .schemas import Constraint, Intent
-from .services import draft as draft_mod, export as export_mod, prefs as prefs_mod, refresh, resume as resume_mod, search as search_mod
+from .services import draft as draft_mod, export as export_mod, prefs as prefs_mod, refresh, resume as resume_mod, resume_style as style_mod, search as search_mod
 from .services.intent import build_intent, confirm, parse_intent
 from .services.llm import default_provider
 
@@ -138,6 +138,10 @@ async def upload_profile(request: Request, filename: Optional[str] = None, conn=
     cand = resume_mod.to_candidate(parsed, "upload_" + parsed.sha256[:8], rid)
     if refresh.get_candidate(conn, cand.id) is None:
         refresh.save_candidate(conn, cand)
+    try:                                       # look only (colours, sizes, fonts); a style that can't be read never blocks the upload
+        style_mod.save_style(conn, cand.id, style_mod.extract_style(data))
+    except Exception:  # noqa: BLE001
+        pass
     return {"resume_id": rid, "sha256": parsed.sha256, "candidate_id": cand.id, "unparsed": parsed.unparsed,
             "dropped_contact_lines": parsed.dropped_contact_lines,
             "note": "Parsed skills are NOT accepted yet; accept the ones that are true via PATCH /profiles/{id}."}
@@ -296,9 +300,19 @@ def _draft_ctx(conn, cid: str, job_id: str):
     return cand, job
 
 
-def _draft_view(cand, draft, base, saved_at) -> dict:
+def _draft_view(cand, draft, base, saved_at, conn=None, rebuilt: bool = False) -> dict:
+    bk = draft_mod.get_backup(conn, cand.id, draft.job_id) if conn is not None else None
     return {"draft": draft.model_dump(mode="json"), "base": base.model_dump(mode="json"), "saved_at": saved_at,
-            "outdated": draft.candidate_revision != cand.revision}
+            "outdated": draft.candidate_revision != cand.revision,
+            "rebuilt": rebuilt,                                   # True: the saved draft was stale, this is a fresh unsaved build
+            "backup_saved_at": bk["saved_at"] if bk else None}     # not None: an earlier version can be restored
+
+
+@app.get("/profiles/{cid}/resume-style")
+def get_resume_style(cid: str, conn=Depends(get_conn)) -> dict:
+    """The look used for this profile's exports and the editor preview (stored style, else the tracked default). Style values only."""
+    st = style_mod.load_style(conn, cid)
+    return {"style": st.model_dump(mode="json"), "fonts": export_mod.font_substitutions(st)}
 
 
 @app.post("/profiles/{cid}/resume-draft/build")
@@ -306,16 +320,35 @@ def build_resume_draft(cid: str, req: DraftBuildRequest, conn=Depends(get_conn))
     """A fresh tailored draft for this job. Not stored until the user saves it."""
     cand, job = _draft_ctx(conn, cid, req.job_id)
     d = draft_mod.build(cand, job, draft_mod.load_header(conn, cid), default_provider())
-    return _draft_view(cand, d, d, None)
+    return _draft_view(cand, d, d, None, conn)
 
 
 @app.get("/profiles/{cid}/resume-draft")
 def get_resume_draft(cid: str, job_id: str, conn=Depends(get_conn)) -> dict:
-    cand, _ = _draft_ctx(conn, cid, job_id)
+    """Open the saved draft for this job. If it was built by older draft rules or from an older profile revision it is stale:
+    the old one is copied to the backup slot straight away (the saved copy is untouched) and a fresh draft is built and returned,
+    NOT saved. The contact header of the old draft is kept."""
+    cand, job = _draft_ctx(conn, cid, job_id)
     saved = draft_mod.get_saved(conn, cid, job_id)
     if saved is None:
         raise HTTPException(404, "no saved draft for this job")
-    return _draft_view(cand, saved["draft"], saved["base"], saved["saved_at"])
+    if draft_mod.is_current(saved["draft"], cand):
+        return _draft_view(cand, saved["draft"], saved["base"], saved["saved_at"], conn)
+    draft_mod.backup(conn, cid, job_id)
+    d = draft_mod.build(cand, job, saved["draft"].header, default_provider())
+    return _draft_view(cand, d, d, None, conn, rebuilt=True)
+
+
+@app.post("/profiles/{cid}/resume-draft/restore")
+def restore_resume_draft(cid: str, job_id: str, conn=Depends(get_conn)) -> dict:
+    """The backed-up earlier version, as an unsaved draft (the base is rebuilt with the current rules). Saving it checks it
+    against the current profile like any other draft."""
+    cand, job = _draft_ctx(conn, cid, job_id)
+    bk = draft_mod.get_backup(conn, cid, job_id)
+    if bk is None:
+        raise HTTPException(404, "no earlier version for this job")
+    base = draft_mod.build(cand, job, bk["draft"].header, default_provider())
+    return _draft_view(cand, bk["draft"], base, None, conn)
 
 
 @app.put("/profiles/{cid}/resume-draft")
@@ -325,11 +358,15 @@ def save_resume_draft(cid: str, req: DraftSaveRequest, conn=Depends(get_conn)) -
     cand, job = _draft_ctx(conn, cid, req.job_id)
     if req.draft.candidate_id != cid or req.draft.job_id != req.job_id:
         raise HTTPException(422, "This draft belongs to a different profile or job.")
-    problems = draft_mod.validate(cand, req.draft)
+    problems = draft_mod.validate(cand, req.draft, job)
     if problems:
         raise HTTPException(422, {"error": "draft_refused", "refusals": problems})
-    at = draft_mod.save(conn, req.draft, req.base)
-    return _draft_view(cand, req.draft, req.base, at)
+    old = draft_mod.get_saved(conn, cid, req.job_id)
+    if old is not None and not draft_mod.is_current(old["draft"], cand):
+        draft_mod.backup(conn, cid, req.job_id)               # a stale saved draft is never overwritten without a backup
+    at = draft_mod.save(conn, req.draft, req.base, cand)
+    stamped = draft_mod.get_saved(conn, cid, req.job_id)["draft"]
+    return _draft_view(cand, stamped, req.base, at, conn)
 
 
 @app.post("/profiles/{cid}/resume-draft/export")
@@ -341,10 +378,10 @@ def export_resume_draft(cid: str, job_id: str, format: str = "pdf", conn=Depends
     saved = draft_mod.get_saved(conn, cid, job_id)
     if saved is None:
         raise HTTPException(404, "Save the draft first, then export it.")
-    problems = draft_mod.validate(cand, saved["draft"])           # the profile may have changed since it was saved
+    problems = draft_mod.validate(cand, saved["draft"], job)           # the profile may have changed since it was saved
     if problems:
         raise HTTPException(422, {"error": "draft_refused", "refusals": problems})
-    path, data = export_mod.write_export(saved["draft"], job.title, format)
+    path, data = export_mod.write_export(saved["draft"], job.title, format, style_mod.load_style(conn, cid))
     headers = {"Content-Disposition": f'attachment; filename="{path.name}"', "X-Export-Name": path.name,
                "Access-Control-Expose-Headers": "Content-Disposition, X-Export-Name, X-Pages"}
     if format == "pdf":

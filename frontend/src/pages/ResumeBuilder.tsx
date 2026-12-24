@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import { buildDraft, DraftRefusedError, exportDraft, getDraft, saveDraft } from "../api/client";
+import { buildDraft, DraftRefusedError, exportDraft, getDraft, getResumeStyle, restoreDraft, saveDraft } from "../api/client";
 import ResumeEditor from "../components/ResumeEditor";
 import { Badge, Btn, ErrorBox, Heading, Loading, Notice } from "../components/ui";
-import { estimatePages, isDirty, pageWarning, resetAll } from "../lib/resumeDraft";
-import type { DraftRefusal, ResumeDraft } from "../types/api";
+import { canRestore, estimatePages, isDirty, pageWarning, REBUILT_NOTICE, resetAll, showRebuiltNotice } from "../lib/resumeDraft";
+import type { DraftRefusal, ResumeDraft, ResumeStyle } from "../types/api";
 
 function download(blob: Blob, name: string) {
   const url = URL.createObjectURL(blob);
@@ -18,20 +18,28 @@ export default function ResumeBuilder({ cand, jobId, jobTitle, onBack }: { cand:
   const [saved, setSaved] = useState<ResumeDraft | null>(null);       // what is stored; null = never saved
   const [savedAt, setSavedAt] = useState<string | null>(null);
   const [outdated, setOutdated] = useState(false);
+  const [rebuilt, setRebuilt] = useState(false);                      // the saved draft was stale; this is a fresh, unsaved build
+  const [backupAt, setBackupAt] = useState<string | null>(null);      // an earlier saved version can be restored
   const [refusals, setRefusals] = useState<DraftRefusal[]>([]);
   const [err, setErr] = useState<unknown>(null);
   const [note, setNote] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [look, setLook] = useState<ResumeStyle | null>(null);       // colours / headings / bullets, shared with the exports
+  useEffect(() => { getResumeStyle(cand).then((v) => setLook(v.style)).catch(() => setLook(null)); }, [cand]);   // no style = the plain preview
 
   const build = async () => {
     const v = await buildDraft(cand, jobId);
-    setDraft(v.draft); setBase(v.base); setSaved(null); setSavedAt(null); setOutdated(false); setRefusals([]);
+    setDraft(v.draft); setBase(v.base); setSaved(null); setSavedAt(null); setOutdated(false); setRefusals([]); setBackupAt(v.backup_saved_at ?? null); setRebuilt(false);
   };
   const load = async () => {
     setErr(null); setDraft(null);
     try {
       const v = await getDraft(cand, jobId);
-      if (v) { setDraft(v.draft); setBase(v.base); setSaved(v.draft); setSavedAt(v.saved_at); setOutdated(v.outdated); }
+      if (v) {
+        setDraft(v.draft); setBase(v.base); setOutdated(v.outdated); setBackupAt(v.backup_saved_at ?? null); setRebuilt(!!v.rebuilt);
+        if (v.rebuilt) { setSaved(null); setSavedAt(null); }          // rebuilt automatically: not saved until you click Save draft
+        else { setSaved(v.draft); setSavedAt(v.saved_at); }
+      }
       else await build();
     } catch (e) { setErr(e); }
   };
@@ -52,7 +60,7 @@ export default function ResumeBuilder({ cand, jobId, jobTitle, onBack }: { cand:
 
   const save = () => run(async () => {
     const v = await saveDraft(cand, jobId, draft!, base!);
-    setSaved(v.draft); setSavedAt(v.saved_at); setOutdated(v.outdated); setRefusals([]);
+    setSaved(v.draft); setSavedAt(v.saved_at); setOutdated(v.outdated); setRefusals([]); setRebuilt(false); setBackupAt(v.backup_saved_at ?? null);
     setNote("Draft saved. Your profile and your original resume file were not changed.");
   });
   const doExport = (fmt: "pdf" | "docx") => run(async () => {
@@ -63,6 +71,14 @@ export default function ResumeBuilder({ cand, jobId, jobTitle, onBack }: { cand:
   const startAgain = () => {
     if (dirty && !window.confirm("Start again from your profile? Your unsaved changes will be lost.")) return;
     run(build);
+  };
+  const restore = () => {
+    if (dirty && !window.confirm("Restore your earlier version? Your unsaved changes will be lost.")) return;
+    run(async () => {
+      const v = await restoreDraft(cand, jobId);
+      setDraft(v.draft); setBase(v.base); setSaved(null); setSavedAt(null); setOutdated(false); setRefusals([]); setRebuilt(false);
+      setNote("Your earlier version is back. It is not saved yet. It is checked against your profile when you save.");
+    });
   };
   const back = () => { if (dirty && !window.confirm("You have unsaved changes. Leave anyway?")) return; onBack(); };
 
@@ -76,7 +92,8 @@ export default function ResumeBuilder({ cand, jobId, jobTitle, onBack }: { cand:
 
       {err !== null && <ErrorBox error={err} />}
       {note && <Notice>{note}</Notice>}
-      {outdated && <Notice>Your profile changed after this draft was saved. Use “Start again” to rebuild it from the latest profile.</Notice>}
+      {showRebuiltNotice(rebuilt, saved) && <Notice>{REBUILT_NOTICE}</Notice>}
+      {outdated && !rebuilt && <Notice>Your profile changed after this draft was saved. Use “Start again” to rebuild it from the latest profile.</Notice>}
       {!draft && err === null && <Loading label="Building your tailored resume…" />}
 
       {draft && base && (
@@ -91,11 +108,12 @@ export default function ResumeBuilder({ cand, jobId, jobTitle, onBack }: { cand:
               <Btn small quiet arrow={false} disabled={busy || dirty || !saved} onClick={() => doExport("docx")}>Export Word</Btn>
               <Btn small quiet arrow={false} disabled={busy} onClick={() => setDraft(resetAll(draft, base))}>Reset whole draft</Btn>
               <Btn small quiet arrow={false} disabled={busy} onClick={startAgain}>Start again from profile</Btn>
+              {canRestore(backupAt) && <Btn small quiet arrow={false} disabled={busy} onClick={restore}>Restore earlier version</Btn>}
             </span>
           </div>
           {(dirty || !saved) && <p className="muted text-xs">Save the draft before exporting, so the file matches what you see.</p>}
           <p className="muted text-xs">Your name, email, phone and links are typed here and kept only in the local database on this computer. They are never sent anywhere else.</p>
-          <ResumeEditor draft={draft} base={base} refusals={refusals} disabled={busy}
+          <ResumeEditor draft={draft} base={base} refusals={refusals} disabled={busy} style={look}
             onChange={(d) => { setDraft(d); if (refusals.length) setRefusals([]); setNote(null); }} />
         </>
       )}

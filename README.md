@@ -4,6 +4,38 @@
 
 MatchLab is an independent prototype that turns a plain-words job search ("paid AI internship, remote within India") into a ranked list of internships, each with the evidence behind it. It first rules out jobs you cannot take (and says why), then scores the rest by how well your resume actually shows the skills the job asks for. All matching, evidence, skill-gap and resume-tailoring logic is rule-based and deterministic, and uses a local embedding model (all-MiniLM-L6-v2). No API key is needed and nothing is sent to an outside service at runtime; the only download is the embedding model on first run. That is a deliberate choice: it keeps the app free to run, private and reproducible. It is not affiliated with, and does not connect to, any job platform. Build plan: `IMPLEMENTATION_PLAN.md`; progress: `PROGRESS.md`; original spec: `MatchLab_Project_Specification.md`.
 
+## Screenshots
+
+Screens from the running app, using a sample profile and sample postings.
+
+**1. Discover.** A search typed in plain words ("paid AI internship remote India"). Under "What we understood" the app lists what it read from the search (type, pay, location, company), each marked Suggested or Confirmed, with Confirm, Edit and Remove buttons.
+
+![Discover: a plain-words search and the filters read from it, each with Confirm, Edit and Remove](docs/screenshots/01_discover.png)
+
+**2. Results.** The roles that passed the confirmed filters, with the applied filters and counts of matches, roles that need a check and roles ruled out. Each card shows the company, location, pay, a fit label and score, and a "View details" button.
+
+![Results: applied filters, match counts and the first three role cards](docs/screenshots/02_results.png)
+
+**3. Job detail.** One role with a "Build tailored resume" button, its fit label and a score breakdown (required skills, project and experience alignment, and how the final ranking score is made).
+
+![Job detail: fit label and score breakdown for one role](docs/screenshots/03_job_details.png)
+
+**4. Requirements.** Each requirement of the role marked Supported, with the lines from the profile that back it (skills used in projects, the skills list, or a resume bullet). Below it, the confirmed constraints marked Met.
+
+![Requirements: each requirement with the profile evidence behind it](docs/screenshots/04_requirements.png)
+
+**5. Tailored resume editor.** A resume draft for the chosen role with a one-line tagline under the name, contact fields, and Summary and Technical skills sections that can be edited. A notice at the top says the draft was rebuilt, and the buttons are Save draft, Export PDF, Export Word, Reset whole draft, Start again from profile and Restore earlier version.
+
+![Resume editor: a tailored draft with a tagline, a rebuilt-draft notice and the save, export and restore buttons](docs/screenshots/05_tailored_resume.png)
+
+**6. Skill gaps.** Skills that the matched roles ask for and the profile does not show yet, with how many roles require each. It also shows how many requirements are backed by evidence and a "Confirmed missing" list.
+
+![Skill gaps: skills the matched roles ask for that the profile does not show yet](docs/screenshots/06_skill_gaps.png)
+
+**7. Profile.** The profile picker, a PDF upload box, a note about the original resume, and the "Your search" preferences (role categories and roles).
+
+![Profile: profile picker, resume upload and search preferences](docs/screenshots/07_profile.png)
+
 ## The nine modules
 
 | Module | What it does | Where |
@@ -74,7 +106,11 @@ Command line: `cd backend; python -m app.cli search --query "paid AI internship"
 
 ## Tailoring a resume
 
-Open a job, press **Build tailored resume**, edit the page-shaped draft, **Save draft**, then **Export PDF** or **Export Word**. Nothing is invented: every edit passes the validator (no new skills, numbers, employers or dates; a skill goes on a bullet only if the same project or role shows it). Contact details are typed on the draft screen and kept only in the local database. Exports go to `data/private/exports/`, which git ignores, and the original resume file is never changed.
+Open a job, press **Build tailored resume**, edit the page-shaped draft, **Save draft**, then **Export PDF** or **Export Word**. Nothing is invented: every edit passes the validator (no new skills, numbers, employers or dates; a skill goes on a bullet only if the same project or role shows it). Contact details are typed on the draft screen and kept only in the local database. The draft keeps the look of the resume you uploaded: its colours, fonts, headings, bullets and page bands are read from the PDF (style values only, never text) and stored with the profile; sample profiles use a built-in default look. What the draft carries is only what the profile holds: the resume's own Summary, skill categories, each project's "Skills used" list (reordered, never added to) and its own bold phrases; the tagline and location are optional fields you type yourself. Exports go to `data/private/exports/`, which git ignores, and the original resume file is never changed.
+
+### Fonts and licences
+
+The PDF export embeds **Inter** and **Montserrat** when a resume style names them (regular and bold; no italic file is shipped, so italic falls back to the upright face). Both are licensed under the SIL Open Font License 1.1. The static TTF files and their licence texts are in `backend/assets/fonts/`: Inter 4.1 from the official [rsms/inter](https://github.com/rsms/inter) release (`OFL-Inter.txt`) and Montserrat from the official [JulietaUla/Montserrat](https://github.com/JulietaUla/Montserrat) repository (`OFL-Montserrat.txt`). If a font file is missing or unreadable the PDF falls back to Helvetica. Word files only name the font (nothing is embedded): Word uses it when installed and falls back to Arial otherwise. Any other font in a resume style maps to the closest built-in PDF font.
 
 ## Evaluation
 

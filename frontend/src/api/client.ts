@@ -1,5 +1,5 @@
 import { ApiError } from "../lib/errors";
-import type { DraftRefusal, DraftView, ResumeDraft, Candidate, Constraint, Intent, MatchDetail, ResumeCheck, UploadResult, Gaps, PatchResponse, PrefOptions, Prefs, Profile, ProfilePatch, SearchResponse } from "../types/api";
+import type { StyleView, DraftRefusal, DraftView, ResumeDraft, Candidate, Constraint, Intent, MatchDetail, ResumeCheck, UploadResult, Gaps, PatchResponse, PrefOptions, Prefs, Profile, ProfilePatch, SearchResponse } from "../types/api";
 
 export const BASE = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
 
@@ -59,8 +59,10 @@ export class DraftRefusedError extends Error {
   constructor(public refusals: DraftRefusal[]) { super("Some edits aren't supported by your resume."); }
 }
 export const buildDraft = (id: string, job_id: string) => post(`/profiles/${id}/resume-draft/build`, "POST", { job_id }).then((r) => j<DraftView>(r));
+export const getResumeStyle = (id: string) => fetch(`${BASE}/profiles/${id}/resume-style`).then((r) => j<StyleView>(r));
 export const getDraft = (id: string, job_id: string) =>
   fetch(`${BASE}/profiles/${id}/resume-draft?job_id=${encodeURIComponent(job_id)}`).then((r) => (r.status === 404 ? null : j<DraftView>(r)));
+export const restoreDraft = (id: string, job_id: string) => post(`/profiles/${id}/resume-draft/restore?job_id=${encodeURIComponent(job_id)}`, "POST", {}).then((r) => j<DraftView>(r));
 export async function saveDraft(id: string, job_id: string, draft: ResumeDraft, base: ResumeDraft): Promise<DraftView> {
   const r = await post(`/profiles/${id}/resume-draft`, "PUT", { job_id, draft, base });
   if (r.status === 422) {

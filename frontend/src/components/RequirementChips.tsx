@@ -1,5 +1,5 @@
 import type { ReqState, RequirementMatch } from "../types/api";
-import { displayList, displayName, displayRequirement } from "../lib/display";
+import { displayList, displayName, displayRequirement, displaySnippet } from "../lib/display";
 import { Badge } from "./ui";
 
 const TONE = { supported: "ok", partial: "warn", missing: "bad", unknown: "neutral" } as const;
@@ -9,7 +9,7 @@ export const reqName = (m: RequirementMatch) =>
   m.group_members.length ? `Any one of ${displayList(m.group_members)}` : displayRequirement(m.requirement_id);
 
 /** The requirement matrix: one row per requirement with its state and the evidence it rests on. */
-export default function RequirementChips({ matches }: { matches: RequirementMatch[] }) {
+export default function RequirementChips({ matches, candidateId }: { matches: RequirementMatch[]; candidateId?: string }) {
   const groups: [string, RequirementMatch[]][] = [["Required", matches.filter((m) => m.category === "required")], ["Preferred", matches.filter((m) => m.category === "preferred")]];
   return (
     <div className="space-y-5">
@@ -26,7 +26,7 @@ export default function RequirementChips({ matches }: { matches: RequirementMatc
                 {m.state === "supported" && m.still_supported_by.length > 0 && (
                   <p className="text-warn text-xs">Still shown as supported by {m.still_supported_by.join(" and ")}. Use “I don't have this” to exclude it.</p>
                 )}
-                {m.snippets.slice(0, 2).map((s, i) => <p key={i} className="muted border-l-2 border-line pl-3 text-xs">{s}</p>)}
+                {m.snippets.slice(0, 2).map((s, i) => <p key={i} className="muted border-l-2 border-line pl-3 text-xs">{displaySnippet(s, candidateId)}</p>)}
                 {m.snippets.length === 0 && m.state !== "missing" && <p className="muted text-xs">No evidence in your profile for this yet.</p>}
                 {m.state === "missing" && <p className="muted text-xs">You told us you don't have this.</p>}
               </li>

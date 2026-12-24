@@ -145,12 +145,12 @@ def test_full_user_journey_against_the_real_app(api):
     assert disp["pytorch"] == "PyTorch" and disp["fastapi"] == "FastAPI" and disp["node.js"] == "Node.js"
     rev0 = ok(api.get("/profiles/redacted_real"))["revision"]
     built = ok(api.post("/profiles/redacted_real/resume-draft/build", json={"job_id": "j44"}))
-    assert [s["kind"] for s in built["draft"]["sections"]] == ["skills", "education", "experience", "projects", "certifications"]
+    assert [s["kind"] for s in built["draft"]["sections"]] == ["summary", "skills", "education", "experience", "projects", "certifications"]
     assert api.get("/profiles/redacted_real/resume-draft", params={"job_id": "j44"}).status_code == 404
     dr = built["draft"]
-    dr["header"] = {"name": "Sample Person", "email": "sample@example.invalid", "phone": "", "links": []}
+    dr["header"] = {"name": "Sample Person", "email": "sample@example.invalid", "phone": "", "links": [], "tagline": "", "location": ""}
     proj = next(s for s in dr["sections"] if s["kind"] == "projects")
-    proj["items"][0]["bullets"].append({"id": "mine", "text": "Wrote the project documentation.", "source_id": None})
+    proj["items"][0]["bullets"].append({"id": "mine", "text": "Wrote the project documentation.", "source_id": None, "bold": []})
     bad = api.put("/profiles/redacted_real/resume-draft", json={"job_id": "j44", "draft": {**dr, "sections": [
         {**sec, "items": [{**it, "bullets": [*it["bullets"], {"id": "x", "text": "Built the UI with React.", "source_id": None}]} for it in sec["items"][:1]] + sec["items"][1:]}
         if sec["kind"] == "projects" else sec for sec in dr["sections"]]}, "base": built["base"]})

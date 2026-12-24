@@ -369,5 +369,14 @@
     "onnx runtime": "ONNX Runtime",
     "github actions": "GitHub Actions",
     "tesseract ocr": "Tesseract OCR"
+  },
+  "display_extra": {
+    "gemini api": "Gemini API",
+    "hugging face": "Hugging Face",
+    "onnx runtime (int8)": "ONNX Runtime (INT8)",
+    "pydantic": "Pydantic",
+    "sqlalchemy": "SQLAlchemy",
+    "sqlite": "SQLite",
+    "transformers.js": "Transformers.js"
   }
 }

@@ -7,12 +7,12 @@ import type { ResumeDraft } from "../types/api";
 
 const src = (p: string): string => readFileSync(new URL(p, import.meta.url), "utf-8");
 const mk = (): ResumeDraft => ({
-  candidate_id: "c", job_id: "j", candidate_revision: 1, header: { name: "", email: "", phone: "", links: [] },
+  candidate_id: "c", job_id: "j", candidate_revision: 1, header: { name: "", email: "", phone: "", links: [], tagline: "", location: "" },
   sections: [
-    { id: "skills", kind: "skills", title: "Technical skills", items: [{ id: "skills:all", heading: "", sub: "", entry_id: null, bullets: [{ id: "skills:text", text: "Python, SQL", source_id: "skills" }] }] },
+    { id: "skills", kind: "skills", title: "Technical skills", items: [{ id: "skills:all", heading: "", sub: "", entry_id: null, skills_used: [], bullets: [{ id: "skills:text", text: "Python, SQL", source_id: "skills", bold: [] }] }] },
     { id: "projects", kind: "projects", title: "Projects", items: [
-      { id: "projects:p1", heading: "One", sub: "", entry_id: "p1", bullets: [{ id: "a", text: "First bullet", source_id: "a" }, { id: "b", text: "Second bullet", source_id: "b" }] },
-      { id: "projects:p2", heading: "Two", sub: "", entry_id: "p2", bullets: [{ id: "c", text: "Third", source_id: "c" }] }] },
+      { id: "projects:p1", heading: "One", sub: "", entry_id: "p1", skills_used: [], bullets: [{ id: "a", text: "First bullet", source_id: "a", bold: [] }, { id: "b", text: "Second bullet", source_id: "b", bold: [] }] },
+      { id: "projects:p2", heading: "Two", sub: "", entry_id: "p2", skills_used: [], bullets: [{ id: "c", text: "Third", source_id: "c", bold: [] }] }] },
   ],
 });
 
@@ -36,6 +36,13 @@ describe("edit markers and resets", () => {
     expect(one.sections[0].items[0].bullets[0].text).toBe("Python");          // other sections untouched
     const all = R.resetAll(d, base);
     expect(all.sections).toEqual(base.sections);
+    expect(all.header.name).toBe("X");
+  });
+  it("Reset whole draft brings back the tailored tagline but keeps the contact header", () => {
+    const base = { ...mk(), header: { ...mk().header, tagline: "AI Intern candidate | B.Tech AI & ML | Python" } };
+    const d = { ...base, header: { ...base.header, name: "X", tagline: "my own words" } };
+    const all = R.resetAll(d, base);
+    expect(all.header.tagline).toBe("AI Intern candidate | B.Tech AI & ML | Python");
     expect(all.header.name).toBe("X");
   });
   it("a section the user added has nothing to reset to, so resetting removes it", () => {
@@ -67,7 +74,7 @@ describe("adding, removing and reordering", () => {
 
 describe("page warning", () => {
   const filler = (n: number): ResumeDraft => ({ ...mk(), sections: [{ id: "projects", kind: "projects", title: "Projects", items: [
-    { id: "i", heading: "H", sub: "", entry_id: null, bullets: Array.from({ length: n }, (_, k) => ({ id: "b" + k, text: "x".repeat(200), source_id: null })) }] }] });
+    { id: "i", heading: "H", sub: "", entry_id: null, skills_used: [], bullets: Array.from({ length: n }, (_, k) => ({ id: "b" + k, text: "x".repeat(200), source_id: null, bold: [] })) }] }] });
   it("is fine on one page, warns past one, and strongly warns past two", () => {
     expect(R.estimatePages(mk())).toBe(1);
     expect(R.pageWarning(1).level).toBe("ok");

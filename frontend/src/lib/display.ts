@@ -29,3 +29,17 @@ export function displayRequirement(label: string): string {
   const m = label.match(/^Any one of (.+)$/);
   return m ? `Any one of ${m[1].split(/,\s*/).map(displayName).join(", ")}` : displayName(label);
 }
+
+/** Uploaded profiles keep the spelling of the resume they came from; sample profiles store lowercase names. */
+export const keepsOwnSpelling = (candidateId: string | undefined): boolean => !!candidateId && candidateId.startsWith("upload_");
+
+/** Evidence lines built from stored skill names ("Skills used: python, gemini api", "Skills list: sqlite (...)") shown with proper
+ *  names. Display only: bullets and everything else pass through unchanged, and the stored text is never altered. */
+export function displaySnippet(text: string, candidateId?: string): string {
+  if (keepsOwnSpelling(candidateId)) return text;
+  const used = text.match(/^(Skills used: )(.+)$/s);
+  if (used) return used[1] + used[2].split(/,\s*/).map(displayName).join(", ");
+  const listed = text.match(/^(Skills list: )([^(]+?)( \(.*)$/s);
+  if (listed) return listed[1] + displayName(listed[2]) + listed[3];
+  return text;
+}
