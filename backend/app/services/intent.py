@@ -90,6 +90,22 @@ def parse_rules(query: str, today: Optional[date] = None) -> tuple[list[Constrai
     return hard, soft
 
 
+def conflict_notes(query: str) -> list[str]:
+    """Plain-words notes when the text says opposite things. The parser's behaviour is unchanged; this only reports it."""
+    low = query.lower()
+    notes: list[str] = []
+    if re.search(r"(?<!not )\bunpaid\b", low) and (re.search(r"\bnot unpaid\b", low) or re.search(r"(?<!un)\bpaid\b", low)):
+        notes.append("You mentioned both paid and unpaid. We used paid. Edit the chips if that's wrong.")
+    or_remote = re.search(r"in\s+[a-z ]+?\s+or\s+remote", low)      # "on-site in Pune or remote" is a valid combination
+    if not or_remote and re.search(r"\bremote\b", low) and re.search(r"\bon-?site\b|\bin-?office\b", low):
+        notes.append("You mentioned both remote and on-site. We used remote. Edit the chips if that's wrong.")
+    for word, label in (("starting\\s+(?:in\\s+)?", "start months"), ("available\\s+from\\s+", "available-from months")):
+        months = list(dict.fromkeys(m.group(1) for m in re.finditer(rf"\b{word}({'|'.join(MONTHS)})\b", low)))
+        if len(months) > 1:
+            notes.append(f"You mentioned two {label} ({months[0].title()} and {months[1].title()}). We used {months[0].title()}. Edit the chips if that's wrong.")
+    return notes
+
+
 def _remote_region(low: str):
     """'remote India' | 'remote in India' | 'India remote' | 'remote within India' -> (region, (start, end)).
     'remote' alone -> (None, span). No 'remote' word -> (None, None). A region is only taken from the known list
@@ -132,7 +148,8 @@ def parse_intent(query: str, provider: Optional[LLMProvider] = None, today: Opti
     if hard is None:
         hard, soft = parse_rules(query, today)
     h = canonical_hash(hard, soft)
-    return Intent(id=f"intent_{h}", query=query, hard_constraints=hard, soft_preferences=soft, canonical_hash=h)
+    return Intent(id=f"intent_{h}", query=query, hard_constraints=hard, soft_preferences=soft, canonical_hash=h,
+                  notes=conflict_notes(query))
 
 
 def confirm(intent: Intent) -> Intent:

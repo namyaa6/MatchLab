@@ -4,7 +4,7 @@ import re
 import subprocess
 from pathlib import Path
 
-import fitz
+import pymupdf
 import pytest
 from docx import Document
 from fastapi.testclient import TestClient
@@ -173,7 +173,7 @@ def test_save_edit_export_pdf_and_word_contain_the_edited_text_and_leave_the_pro
 
     pdf = client.post("/profiles/redacted_real/resume-draft/export", params={"job_id": "j44", "format": "pdf"})
     assert pdf.status_code == 200 and pdf.headers["content-type"] == "application/pdf" and int(pdf.headers["x-pages"]) >= 1
-    text = "".join(p.get_text() for p in fitz.open(stream=pdf.content, filetype="pdf"))
+    text = "".join(p.get_text() for p in pymupdf.open(stream=pdf.content, filetype="pdf"))
     assert "Wrote the project documentation." in text and "sample@example.invalid" in text and "TECHNICAL SKILLS" in text and "PyTorch" in text
     assert text.index("TECHNICAL SKILLS") < text.index("EDUCATION") < text.index("EXPERIENCE") < text.index("PROJECTS") < text.index("CERTIFICATIONS")
 
@@ -194,7 +194,7 @@ def test_export_needs_a_saved_draft_and_a_valid_one(client):
 
 
 def test_original_pdf_and_its_hash_never_change(client, tmp_path):
-    doc = fitz.open(); pg = doc.new_page(); y = 72
+    doc = pymupdf.open(); pg = doc.new_page(); y = 72
     for line in ["Sample Person", "TECHNICAL SKILLS", "Python, SQL", "EXPERIENCE", "Data Intern - Example Co", "Built a dashboard with Python."]:
         pg.insert_text((72, y), line); y += 16
     up = client.post("/profiles/upload", params={"filename": "r.pdf"}, content=doc.tobytes(), headers={"Content-Type": "application/pdf"}).json()
@@ -247,7 +247,7 @@ def test_nothing_from_the_private_resume_is_in_the_repo():
     pdf = ROOT / "data" / "private" / "resume.pdf"
     if not pdf.exists():
         pytest.skip("no private resume on this machine")
-    text = "".join(p.get_text() for p in fitz.open(pdf))
+    text = "".join(p.get_text() for p in pymupdf.open(pdf))
     secrets = set(re.findall(r"[\w.+-]+@[\w-]+\.[\w.-]+", text))
     secrets |= {re.sub(r"\D", "", m) for m in re.findall(r"\+?\d[\d\s-]{8,}\d", text) if len(re.sub(r"\D", "", m)) >= 10}
     first = next((ln.strip() for ln in text.splitlines() if ln.strip()), "")
@@ -301,7 +301,7 @@ def test_long_education_dates_and_headings_appear_in_full_in_pdf_and_word(cand, 
     proj = next(s for s in d.sections if s.kind == "projects"); proj.items[0].heading = long_head
     exp = next(s for s in d.sections if s.kind == "experience"); exp.items[0].sub = long_sub
     pdf = X.render_pdf(d)
-    text = _squash("".join(p.get_text() for p in fitz.open(stream=pdf, filetype="pdf")))
+    text = _squash("".join(p.get_text() for p in pymupdf.open(stream=pdf, filetype="pdf")))
     words = _squash("\n".join(p.text for p in Document(io.BytesIO(X.render_docx(d))).paragraphs))
     for piece in (*long_edu, long_head, long_sub, d.header.name, d.header.links[0]):
         assert _squash(piece) in text, ("pdf", piece[:30])

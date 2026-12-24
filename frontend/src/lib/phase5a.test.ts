@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import { matchingPick, quickPickMonth } from "./availability";
-import { chipEffect, chipLabel, fromProfile } from "./chips";
+import { chipEffect, chipLabel, fromProfile, intentNotes } from "./chips";
 import { displayName } from "./display";
 import { cardSummary, explanationLines } from "./fit";
 import { gapLine } from "./gaps";
@@ -158,5 +158,20 @@ describe("preference -> chip flow (display)", () => {
   it("Discover sends the profile id so saved preferences are read, and IntentChips shows the badge", () => {
     expect(src("../pages/Discover.tsx")).toContain("parseIntent(query, cand || undefined)");
     expect(src("../components/IntentChips.tsx")).toContain("From your profile");
+  });
+});
+
+describe("Notes about conflicting words in the search", () => {
+  it("returns the server's notes and nothing when there are none", () => {
+    expect(intentNotes({ notes: ["You mentioned both paid and unpaid. We used paid. Edit the chips if that's wrong."] })).toHaveLength(1);
+    expect(intentNotes({ notes: [] })).toEqual([]);
+    expect(intentNotes({})).toEqual([]);
+    expect(intentNotes(null)).toEqual([]);
+  });
+  it("Discover shows each note in the 'What we understood' area, above the chips", () => {
+    const d = src("../pages/Discover.tsx");
+    expect(d).toContain("setNotes(intentNotes(i))");
+    expect(d.indexOf("{notes.map((n) => <Notice key={n}>{n}</Notice>)}")).toBeGreaterThan(d.indexOf('id="understood"'));
+    expect(d.indexOf("{notes.map")).toBeLessThan(d.indexOf("<IntentChips"));
   });
 });

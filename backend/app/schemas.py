@@ -207,6 +207,7 @@ class Intent(Base):
     hard_constraints: list[Constraint] = Field(default_factory=list)
     soft_preferences: list[Constraint] = Field(default_factory=list)
     canonical_hash: str
+    notes: list[str] = Field(default_factory=list)   # plain-words remarks about the text (e.g. conflicting words); never affects ranking
 
 
 class RequirementMatch(Base):

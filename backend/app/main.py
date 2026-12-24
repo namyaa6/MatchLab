@@ -28,7 +28,10 @@ def _startup() -> None:
 
 @app.get("/health")
 def health() -> dict:
-    return {"status": "ok", "llm_configured": config.GEMINI_API_KEY is not None}
+    # "embedder" is null until the first search loads one (health never triggers the slow model load);
+    # afterwards it says which is active, including fallback_reason when the stand-in is in use.
+    from .services.embed import active_embedder_info
+    return {"status": "ok", "llm_configured": config.GEMINI_API_KEY is not None, "embedder": active_embedder_info()}
 
 
 class IntentRequest(BaseModel):
@@ -345,7 +348,7 @@ def export_resume_draft(cid: str, job_id: str, format: str = "pdf", conn=Depends
     headers = {"Content-Disposition": f'attachment; filename="{path.name}"', "X-Export-Name": path.name,
                "Access-Control-Expose-Headers": "Content-Disposition, X-Export-Name, X-Pages"}
     if format == "pdf":
-        import fitz
-        headers["X-Pages"] = str(len(fitz.open(stream=data, filetype="pdf")))
+        import pymupdf
+        headers["X-Pages"] = str(len(pymupdf.open(stream=data, filetype="pdf")))
     mt = "application/pdf" if format == "pdf" else "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
     return Response(content=data, media_type=mt, headers=headers)

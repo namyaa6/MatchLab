@@ -2,7 +2,7 @@ export type ReqState = "supported" | "partial" | "missing" | "unknown";
 
 export interface Candidate { id: string; revision: number; grad_year: number | null; location: string | null; fixture_type: string; skills: number }
 export interface Constraint { key: string; value: unknown; hard: boolean; confirmed_by_user: boolean; source?: string | null }
-export interface Intent { id: string; query: string; hard_constraints: Constraint[]; soft_preferences: Constraint[] }
+export interface Intent { id: string; query: string; hard_constraints: Constraint[]; soft_preferences: Constraint[]; notes?: string[] }
 export interface Embedder { name: string; model_id?: string; version?: string; dim: number; is_real: boolean; fallback_reason?: string | null }
 
 export interface Job {

@@ -124,3 +124,44 @@ def test_region_words_do_not_leak_into_role_terms_and_bare_remote_has_no_region(
 def test_remote_in_a_city_does_not_invent_a_region():
     loc = next(c for c in parse_intent("internship remote in Pune").hard_constraints if c.key == "location")
     assert loc.value["any_of"][0]["region"] is None
+
+
+# ---------------- conflicting words in the text: the behaviour is unchanged, a note says so ----------------
+from app.services.intent import parse_intent as _pi
+
+
+def _keys(i):
+    return {c.key: c for c in i.hard_constraints}
+
+
+def test_paid_and_unpaid_gets_a_note_and_still_uses_paid():
+    i = _pi("paid and unpaid internship")
+    assert i.notes == ["You mentioned both paid and unpaid. We used paid. Edit the chips if that's wrong."]
+    assert _keys(i)["pay"].value == "paid"
+
+
+def test_remote_and_onsite_gets_a_note_and_still_uses_remote():
+    i = _pi("remote on-site internship")
+    assert i.notes == ["You mentioned both remote and on-site. We used remote. Edit the chips if that's wrong."]
+    assert _keys(i)["location"].value["any_of"][0]["work_mode"] == "remote"
+
+
+def test_two_start_months_and_two_available_months_get_notes_and_use_the_first():
+    a = _pi("internship starting January or starting March")
+    assert a.notes == ["You mentioned two start months (January and March). We used January. Edit the chips if that's wrong."]
+    assert _keys(a)["start_month"].value.endswith("-01")
+    b = _pi("internship available from February and available from April")
+    assert b.notes == ["You mentioned two available-from months (February and April). We used February. Edit the chips if that's wrong."]
+    assert _keys(b)["available_from"].value.endswith("-02")
+
+
+def test_no_note_for_normal_wording():
+    for q in ("paid internship", "unpaid internship", "not unpaid internship", "remote internship",
+              "on-site in Pune or remote internship", "internship starting January", "", "paid AI internship, remote within India"):
+        assert _pi(q).notes == [], q
+
+
+def test_notes_do_not_change_the_intent_hash_or_constraints():
+    a, b = _pi("paid and unpaid internship"), _pi("paid internship")
+    assert a.canonical_hash == b.canonical_hash
+    assert [c.model_dump() for c in a.hard_constraints] == [c.model_dump() for c in b.hard_constraints]

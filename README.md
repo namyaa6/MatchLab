@@ -2,7 +2,7 @@
 
 [![ci](https://github.com/namyaa6/MatchLab/actions/workflows/ci.yml/badge.svg)](https://github.com/namyaa6/MatchLab/actions/workflows/ci.yml)
 
-MatchLab is an independent prototype that turns a plain-words job search ("paid AI internship, remote within India") into a ranked list of internships, each with the evidence behind it. It first rules out jobs you cannot take (and says why), then scores the rest by how well your resume actually shows the skills the job asks for. It is not affiliated with, and does not connect to, any job platform. Build plan: `IMPLEMENTATION_PLAN.md`; progress: `PROGRESS.md`; original spec: `MatchLab_Project_Specification.md`.
+MatchLab is an independent prototype that turns a plain-words job search ("paid AI internship, remote within India") into a ranked list of internships, each with the evidence behind it. It first rules out jobs you cannot take (and says why), then scores the rest by how well your resume actually shows the skills the job asks for. All matching, evidence, skill-gap and resume-tailoring logic is rule-based and deterministic, and uses a local embedding model (all-MiniLM-L6-v2). No API key is needed and nothing is sent to an outside service at runtime; the only download is the embedding model on first run. That is a deliberate choice: it keeps the app free to run, private and reproducible. It is not affiliated with, and does not connect to, any job platform. Build plan: `IMPLEMENTATION_PLAN.md`; progress: `PROGRESS.md`; original spec: `MatchLab_Project_Specification.md`.
 
 ## The nine modules
 
@@ -22,6 +22,10 @@ The API is `backend/app/main.py`; the screens (Discover, Skill gaps, Profile, Re
 
 ## Quick start (Windows PowerShell)
 
+Prerequisites (the versions this was tested with): Python 3.13 and Node 22.
+
+First-run expectations: the first `pip install` downloads PyTorch and takes about 10 minutes on a normal connection. The first run downloads the 88 MB embedding model, and the first search takes about 40 seconds while it loads. The first search is slow only once; later searches are quick.
+
 Backend:
 ```
 cd backend
@@ -38,9 +42,11 @@ cd frontend
 npm install
 npm run dev
 ```
-Open http://localhost:5173. The app works with no API key; `GEMINI_API_KEY` is optional and unused by default.
+Open http://localhost:5173. No API key is needed.
 
-Embedder (`MATCHLAB_EMBEDDER`): when it is unset the app uses the real model (sentence-transformers all-MiniLM-L6-v2) if it can load it, and otherwise falls back to a fast stand-in and says which one ran. The first search can take about a minute while the model loads or downloads. Set `$env:MATCHLAB_EMBEDDER="fallback"` to force the fast stand-in; `real` fails instead of falling back. Tests always use the stand-in.
+Troubleshooting: if port 5173 is busy, close the other process; the backend only allows the frontend on 5173 (the dev server stops with an error instead of picking another port).
+
+Embedder (`MATCHLAB_EMBEDDER`): when it is unset the app uses the real model (sentence-transformers all-MiniLM-L6-v2) if it can load it, and otherwise falls back to a fast stand-in and says which one ran. To force the fast stand-in set `MATCHLAB_EMBEDDER` to `fallback` (see Environment variables). Tests always use the stand-in.
 
 Tests, from the repo root with the backend venv active:
 ```
@@ -107,7 +113,21 @@ Live deployment is not set up yet; the app is designed to run locally.
 
 ## Environment variables
 
-All optional; copy `.env.example` to `.env` (git-ignored) if you want to set any. `GEMINI_API_KEY` (unused by default; the app works without it), `MATCHLAB_EMBEDDER`, `MATCHLAB_DB`. No real key belongs in the repository.
+The app never reads a `.env` file. Set variables in the shell before starting the backend:
+
+- PowerShell: `$env:MATCHLAB_EMBEDDER="fallback"`
+- macOS/Linux: `export MATCHLAB_EMBEDDER=fallback`
+
+`.env.example` is only a reference list of the variables (it is not loaded). All are optional:
+
+| Variable | Meaning |
+|---|---|
+| `MATCHLAB_EMBEDDER` | `real`, `fallback` or `auto` (unset = auto: the real model if it loads, else the fast stand-in) |
+| `MATCHLAB_DB` | location of the local SQLite database (default `backend/matchlab.db`) |
+| `MATCHLAB_EXPORTS_DIR` | where exported resumes go (default `data/private/exports`) |
+| `MATCHLAB_FRESHNESS_TTL_HOURS` | how long a freshness check counts as current (default 24) |
+
+No key or secret is needed to run, test or build MatchLab.
 
 ## Limitations
 
@@ -123,3 +143,7 @@ All optional; copy `.env.example` to `.env` (git-ignored) if you want to set any
 - If you remove a text chip, a saved preference of the same kind comes back only on the next **Read my search**.
 - Resume page counts in the editor are estimates; only the PDF export gives the exact count.
 - No rendered-screen tests: the frontend tests cover logic, not pixels.
+- Edits that add emoji or HTML to a tailored bullet are refused as unsupported new content, by design.
+- The frontend was only checked on Windows locally; CI covers Ubuntu for the tests and the build.
+- The "Insufficient information" case (a job with no extractable required skills) is covered by unit tests only.
+- No language model is used. `backend/app/services/llm.py` holds an unused optional extension point (`NullProvider`); nothing calls a model today.

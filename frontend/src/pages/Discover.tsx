@@ -6,7 +6,7 @@ import JobCard from "../components/JobCard";
 import JobDetail from "../components/JobDetail";
 import ResumeBuilder from "./ResumeBuilder";
 import { Btn, Empty, ErrorBox, Heading, Loading, Notice, Section } from "../components/ui";
-import { chipLabel, confirmAll, countSuggested } from "../lib/chips";
+import { chipLabel, confirmAll, countSuggested, intentNotes } from "../lib/chips";
 import { appliedChips, chipSig, syncProfileChips } from "../lib/syncChips";
 import { profileOptions } from "../lib/profileNames";
 import { countsLine } from "../lib/results";
@@ -21,6 +21,7 @@ export default function Discover({ cand, setCand, refreshKey, onEditPrefs, activ
   const [cands, setCands] = useState<Candidate[]>([]);
   const [query, setQuery] = useState("paid AI internship remote India");
   const [ordering, setOrdering] = useState("final");
+  const [notes, setNotes] = useState<string[]>([]);
   const [hard, setHard] = useState<Constraint[] | null>(null);       // null = not read yet
   const [soft, setSoft] = useState<Constraint[]>([]);
   const [data, setData] = useState<SearchResponse | null>(null);
@@ -61,6 +62,7 @@ export default function Discover({ cand, setCand, refreshKey, onEditPrefs, activ
     setReading(true); setErr(null); setData(null); setOpen(null);
     try {
       const i = await parseIntent(query, cand || undefined);
+      setNotes(intentNotes(i));
       // text chips start as Suggested; profile chips keep the state they have on screen (new ones arrive Confirmed)
       const text = (cs: Constraint[]) => cs.filter((c) => c.source !== "profile").map((c) => ({ ...c, confirmed_by_user: false }));
       const keepProfile = (cs: Constraint[]) => cs.filter((c) => c.source === "profile");
@@ -136,6 +138,7 @@ export default function Discover({ cand, setCand, refreshKey, onEditPrefs, activ
 
       {hard && (
         <Section title="What we understood" id="understood" headingRef={understoodRef} hint="These are suggestions. Edit or remove any of them, and confirm the ones you want to act as filters.">
+          {notes.map((n) => <Notice key={n}>{n}</Notice>)}
           <IntentChips hard={hard} soft={soft} disabled={busy}
             onHard={setHardChips} onSoft={(s) => { soft.filter((c) => c.source === "profile" && !s.some((n) => n.key === c.key)).forEach((c) => dismissed.current.push(chipSig(c))); setSoft(s); if (data) setDirty(true); }} />
           <div className="flex flex-wrap items-center gap-3">

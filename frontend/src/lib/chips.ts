@@ -82,3 +82,8 @@ export const countSuggested = (hard: Constraint[]): number => hard.filter((c) =>
 
 /** Marked when a chip was suggested from the user's saved search preferences. */
 export const fromProfile = (c: Constraint): boolean => c.source === "profile";
+
+/** Plain-words remarks the server returns about the search text (for example conflicting words). Empty when there are none. */
+export function intentNotes(intent: { notes?: string[] } | null | undefined): string[] {
+  return (intent?.notes ?? []).filter((n) => n.trim() !== "");
+}

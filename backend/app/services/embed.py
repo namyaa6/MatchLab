@@ -3,6 +3,7 @@ only for offline tests/dev and is always labelled as a fallback in any output th
 from __future__ import annotations
 
 import hashlib
+import logging
 import os
 import re
 from typing import Optional, Protocol
@@ -52,7 +53,9 @@ class SentenceTransformerEmbedder:
         self._st = sentence_transformers
         self.model = sentence_transformers.SentenceTransformer(model_id, device="cpu")
         self.model_id, self.name = model_id, model_id.split("/")[-1]
-        self.dim = self.model.get_sentence_embedding_dimension()
+        # newer versions renamed the method; support both
+        get_dim = getattr(self.model, "get_embedding_dimension", None) or self.model.get_sentence_embedding_dimension
+        self.dim = get_dim()
 
     def encode(self, texts: list[str]) -> np.ndarray:
         return np.asarray(self.model.encode(texts, normalize_embeddings=True, show_progress_bar=False),
@@ -63,7 +66,9 @@ class SentenceTransformerEmbedder:
                 "dim": int(self.dim), "is_real": True, "fallback_reason": None}
 
 
+log = logging.getLogger("uvicorn.error")   # shows in the uvicorn console at startup/search time
 _CACHE: dict[str, Embedder] = {}
+_LAST: list[Optional[Embedder]] = [None]
 
 
 def get_embedder(mode: Optional[str] = None) -> Embedder:
@@ -74,12 +79,23 @@ def get_embedder(mode: Optional[str] = None) -> Embedder:
         return _CACHE[mode]
     if mode == "fallback":
         emb: Embedder = HashingEmbedder()
+        log.info("Embedder: using fallback stand-in embedder (requested with MATCHLAB_EMBEDDER=fallback)")
     else:
         try:
             emb = SentenceTransformerEmbedder()
+            log.info("Embedder: using real model %s", emb.model_id)
         except Exception as e:  # missing package, no network/model cache, ...
             if mode == "real":
                 raise
-            emb = HashingEmbedder(reason=f"{type(e).__name__}: {str(e)[:120]}")
+            reason = f"{type(e).__name__}: {str(e)[:120]}"
+            emb = HashingEmbedder(reason=reason)
+            log.warning("Embedder: using fallback stand-in embedder (the real model could not be loaded: %s). "
+                        "Search still works but matching is NOT semantic.", reason)
     _CACHE[mode] = emb
+    _LAST[0] = emb
     return emb
+
+
+def active_embedder_info() -> Optional[dict]:
+    """What the most recently loaded embedder is, or None if none has loaded yet. Never loads a model."""
+    return _LAST[0].describe() if _LAST[0] is not None else None
