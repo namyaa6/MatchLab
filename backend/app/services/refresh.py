@@ -128,7 +128,10 @@ def current_jobs(conn: sqlite3.Connection) -> list[Job]:
     for r in conn.execute("SELECT j.id, j.body FROM jobs j JOIN (SELECT id, MAX(revision) m FROM jobs GROUP BY id) x "
                           "ON x.id=j.id AND x.m=j.revision"):
         over[r["id"]] = Job.model_validate_json(r["body"])
-    return [over.get(j.id, j) if over.get(j.id, j).revision >= j.revision else j for j in search_mod.load_jobs()]
+    # A stored row only wins when it is a NEWER revision, i.e. a later freshness re-check (verify_job). A row at the SAME revision was
+    # copied from the fixtures by an earlier version of the app; it can lack fields the current code derives (official link, apply
+    # link, freshness reason), so the fixture-derived job is used instead.
+    return [over[j.id] if j.id in over and over[j.id].revision > j.revision else j for j in search_mod.load_jobs()]
 
 
 def verify_job(conn: sqlite3.Connection, job_id: str, now: Optional[str] = None,

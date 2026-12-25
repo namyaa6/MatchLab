@@ -10,7 +10,14 @@ export function payText(j: Job): string {
   return "Pay not stated";
 }
 
+/** A link a person can actually open. Sample postings carry a reserved ".invalid" address that never goes anywhere. */
+export const usableUrl = (u: string | null | undefined): boolean => !!u && /^https?:\/\//i.test(u) && !/^https?:\/\/[^/]*\.invalid(?:[:/]|$)/i.test(u);
+export const hasRealLink = (j: Job): boolean => usableUrl(j.official_url) || usableUrl(j.apply_url) || usableUrl(j.source_url);
+
 export function freshnessText(j: Job): string {
+  // A check is a look at a page. With no real page there was nothing to look at, so no "checked and open" is shown.
+  if (!hasRealLink(j) && ["verified_active", "verified_closed", "unknown", "check_error"].includes(j.verification_status))
+    return "Not checked: there is no real posting page for this role (sample posting)";
   const when = j.checked_at ? ` on ${j.checked_at.slice(0, 10)}` : "";
   const base: Record<string, string> = {
     verified_active: `Checked and open${when}`, verified_closed: `Closed${when}`, expired: "The application deadline has passed",
@@ -31,4 +38,14 @@ export function linkNote(j: Job): string {
     case "unconfirmed": return "An official link was given but not confirmed to be the same role, so it is not used.";
     default: return "No official company link is known for this role.";
   }
+}
+
+export type SourceLink = { kind: "official" | "company_page" | "original" | "none"; url: string | null; label: string };
+/** Which link to show in "Source", and what to call it. Never a link that isn't in the data. */
+export function sourceLink(j: Job): SourceLink {
+  if (canApplyOfficially(j)) return { kind: "official", url: j.apply_url, label: "Apply on official site" };
+  if (j.official_link_status !== "mismatch" && usableUrl(j.official_url)) return { kind: "company_page", url: j.official_url, label: "Company page (not confirmed to be open)" };
+  const src = usableUrl(j.source_url) ? j.source_url : usableUrl(j.apply_url) && j.apply_url !== j.official_url ? j.apply_url : null;
+  if (src) return { kind: "original", url: src, label: "Original source (not the company's own site)" };
+  return { kind: "none", url: null, label: "No link available" };
 }

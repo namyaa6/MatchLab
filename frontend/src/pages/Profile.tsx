@@ -1,3 +1,4 @@
+import { noteRevision } from "../lib/revision";
 import { useEffect, useRef, useState } from "react";
 import { checkResume, getProfile, resumeOriginalUrl, saveProfile, uploadResume, StaleRevisionError } from "../api/client";
 import CandidatePicker from "../components/CandidatePicker";
@@ -19,6 +20,7 @@ export default function Profile({ cand, setCand, onChanged }: { cand: string; se
 
   const load = async () => {
     const p = await getProfile(cand);
+    noteRevision(cand, p.revision);
     setProfile(p);
     setCheck(p.resume_id ? await checkResume(p.resume_id) : null);
   };
@@ -38,11 +40,12 @@ export default function Profile({ cand, setCand, onChanged }: { cand: string; se
     if (!profile) return;
     setBusy(true); setErr(null); setNote(null);
     try {
-      await saveProfile(cand, { ...p, expected_revision: profile.revision });
+      const saved = await saveProfile(cand, { ...p, expected_revision: profile.revision });
+      noteRevision(cand, saved.profile.revision);          // the shared revision is updated from the response itself
       await load(); onChanged();
       setNote("Saved. Your results will update the next time you look at them.");
     } catch (e) {
-      if (e instanceof StaleRevisionError) { setNote("Your profile changed somewhere else, so we reloaded it. Please make your changes again."); await load().catch(setErr); }
+      if (e instanceof StaleRevisionError) { noteRevision(cand, e.currentRevision); setNote("Your profile changed somewhere else, so we reloaded it. Please make your changes again."); await load().catch(setErr); }
       else setErr(e);
     } finally { setBusy(false); }
   }

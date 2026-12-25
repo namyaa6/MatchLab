@@ -34,6 +34,74 @@ def _city(raw: str) -> str:
     return v.city(raw) or raw.strip().title()
 
 
+# ---------------------------------------------------------------- minimum stipend ("minimum stipend Rs 30,000 per month", "at least 30k/month", ...)
+_MINW = r"(?:at\s+least|minimum|min\.?|no\s+(?:less|lower)\s+than|not\s+(?:less|lower)\s+than|>=|\u2265)"
+_CURW = r"(?:inr|rs\.?|\u20b9|rupees?|usd|us\$|\$|dollars?|eur|\u20ac|euros?|gbp|\u00a3)"
+_AMT = r"(\d[\d,]*(?:\.\d+)?)\s*(k|lpa)?"
+_PER = r"(?:\s*(?:per|/|a|each)\s*(month|mo|week|wk|hour|hr|year|yr|annum)\b|\s*(monthly|weekly|hourly|yearly|annually)\b)?"
+_NOT_A_COUNT = r"(?!\s*(?:hours?|hrs?|weeks?|days?|months?|years?|projects?|roles?|people|companies)\b)"
+_BODY = rf"(?:({_CURW})\s*)?{_AMT}(?:\s*({_CURW}))?{_PER}"
+_MIN_PATTERNS = [
+    # (pattern, needs_support): "minimum stipend 30000", "stipend of at least INR 30000" are about a stipend by their words;
+    # a bare "at least 30,000" needs a currency, a period, or a stipend/pay word elsewhere in the query.
+    (re.compile(rf"(?<![\w])(?:{_MINW}\s+(?:stipend|pay|salary)(?:\s+of)?|(?:stipend|pay|salary)(?:\s+of)?\s+{_MINW})\s*{_BODY}"), False),
+    (re.compile(rf"(?<![\w]){_MINW}\s*{_BODY}{_NOT_A_COUNT}"), True),
+    # amount first, the minimum word after it: "stipend Rs 30,000 minimum", "30k per month minimum"
+    (re.compile(rf"(?<![\w])(?:(?:stipend|pay|salary)(?:\s+of)?\s*)?{_BODY}\s*(?:minimum|min\b\.?|or\s+more|and\s+above)"), True),
+]
+_PERIODS = {"month": "month", "mo": "month", "monthly": "month", "week": "week", "wk": "week", "weekly": "week", "hour": "hour", "hr": "hour",
+            "hourly": "hour", "year": "year", "yr": "year", "annum": "year", "yearly": "year", "annually": "year"}
+_CURRENCY = {"inr": "INR", "rs": "INR", "rs.": "INR", "\u20b9": "INR", "rupee": "INR", "rupees": "INR", "usd": "USD", "us$": "USD", "$": "USD",
+             "dollar": "USD", "dollars": "USD", "eur": "EUR", "\u20ac": "EUR", "euro": "EUR", "euros": "EUR", "gbp": "GBP", "\u00a3": "GBP"}
+ONLY_INR_MONTH = "We only compare INR per month"
+
+
+def _min_stipends(low: str) -> list[dict]:
+    """Every minimum-stipend phrase in the text, in order: amount (as written, with k / lpa applied), currency and period as written
+    (None = not written), and the span. Nothing is converted or guessed here."""
+    found: list[dict] = []
+    support = bool(re.search(r"\b(?:stipend|salary|pay|paid|paying)\b", low))
+    for pat, needs_support in _MIN_PATTERNS:
+        for m in pat.finditer(low):
+            if any(m.start() < f["span"][1] and f["span"][0] < m.end() for f in found):
+                continue
+            cur1, num, unit, cur2, per1, per2 = m.groups()
+            cur = (cur1 or cur2 or "").strip().lower()
+            per = per1 or per2
+            amount = float(num.replace(",", "")) * (1000 if unit == "k" else 100000 if unit == "lpa" else 1)
+            period = _PERIODS[per] if per else ("year" if unit == "lpa" else None)
+            if needs_support and not (cur or period or support or unit == "k"):
+                continue                                        # "at least 30" alone: could mean anything
+            if not cur and not period and not unit and amount < 1000:
+                continue                                        # a small bare number is not a stipend
+            found.append({"amount": amount, "cur": _CURRENCY.get(cur) if cur else None, "unknown_cur": bool(cur) and cur not in _CURRENCY,
+                          "period": period, "span": m.span(), "text": low[m.start():m.end()].strip()})
+    return sorted(found, key=lambda f: f["span"][0])
+
+
+def parse_min_stipend(low: str) -> tuple[Optional[Constraint], list[str]]:
+    """The FIRST minimum stipend as a chip (only INR per month can be compared), plus plain-words notes. Anything else (another
+    currency, weekly / hourly / yearly) becomes a note instead of a filter."""
+    found = _min_stipends(low)
+    notes: list[str] = []
+    if not found:
+        return None, notes
+    f = found[0]
+    if len({(x["amount"], x["cur"], x["period"]) for x in found}) > 1:
+        notes.append(f"You mentioned two different minimum stipends ('{found[0]['text']}' and '{found[1]['text']}'). We used the first. Edit the chips if that's wrong.")
+    if f["unknown_cur"] or (f["cur"] not in (None, "INR")) or (f["period"] not in (None, "month")):
+        notes.append(f"{ONLY_INR_MONTH}, so '{f['text']}' was not turned into a filter.")
+        return None, notes
+    cur = f["cur"]
+    if cur is None and f["period"] == "month":
+        cur = "INR"
+        notes.append("No currency was written next to the minimum stipend, so we read it as INR (the only currency we compare). Check the chip.")
+    elif cur is None or f["period"] is None:
+        notes.append("The minimum stipend has no " + ("currency or period" if cur is None else "period") + " yet, so roles can't be compared until you edit the chip. "
+                     + ONLY_INR_MONTH + ".")
+    return Constraint(key="min_pay", value={"amount": f["amount"], "currency": cur, "period": f["period"]}), notes
+
+
 def parse_rules(query: str, today: Optional[date] = None) -> tuple[list[Constraint], list[Constraint]]:
     today = today or date.fromisoformat(config.FIXTURE_NOW[:10])
     q = query.strip()
@@ -45,13 +113,9 @@ def parse_rules(query: str, today: Optional[date] = None) -> tuple[list[Constrai
         hard.append(Constraint(key="type", value="internship"))
     if re.search(r"\bnot unpaid\b", low) or re.search(r"(?<!un)\bpaid\b", low):
         hard.append(Constraint(key="pay", value="paid"))
-    m = re.search(r"stipend\s+(?:of\s+)?(?:at least|minimum|min\.?|>=)\s*(?:(inr|rs\.?|\u20b9|usd|\$)\s*)?([\d,]+(?:\.\d+)?)\s*(k)?"
-                  r"(?:\s*(?:per|/|a)\s*(month|week|hour|year))?", low)
-    if m:
-        amt = float(m.group(2).replace(",", "")) * (1000 if m.group(3) else 1)
-        hard.append(Constraint(key="min_pay", value={
-            "amount": amt, "currency": _CUR.get(m.group(1)) if m.group(1) else None,
-            "period": _PERIOD.get(m.group(4)) if m.group(4) else None}))
+    mp, _ = parse_min_stipend(low)
+    if mp is not None:
+        hard.append(mp)
 
     loc = None
     low_for_terms = low
@@ -77,6 +141,8 @@ def parse_rules(query: str, today: Optional[date] = None) -> tuple[list[Constrai
 
     terms: list[str] = []
     stripped = re.sub(r"\bremote within [a-z]+\b|\bstipend at least [^,]*", " ", low_for_terms)
+    for f in reversed(_min_stipends(stripped)):                 # the stipend phrase is not a role word
+        stripped = stripped[:f["span"][0]] + " " + stripped[f["span"][1]:]
     for mt in load_vocab().find(stripped):
         terms += [t for t in mt.targets if t not in ("go",)]
     for t in _DOMAIN_TERMS:
@@ -103,6 +169,7 @@ def conflict_notes(query: str) -> list[str]:
         months = list(dict.fromkeys(m.group(1) for m in re.finditer(rf"\b{word}({'|'.join(MONTHS)})\b", low)))
         if len(months) > 1:
             notes.append(f"You mentioned two {label} ({months[0].title()} and {months[1].title()}). We used {months[0].title()}. Edit the chips if that's wrong.")
+    notes += parse_min_stipend(low)[1]
     return notes
 
 

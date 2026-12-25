@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { buildDraft, DraftRefusedError, exportDraft, getDraft, getResumeStyle, restoreDraft, saveDraft } from "../api/client";
+import CompareOriginal from "../components/CompareOriginal";
 import ResumeEditor from "../components/ResumeEditor";
 import { Badge, Btn, ErrorBox, Heading, Loading, Notice } from "../components/ui";
 import { canRestore, estimatePages, isDirty, pageWarning, REBUILT_NOTICE, resetAll, showRebuiltNotice } from "../lib/resumeDraft";
@@ -113,6 +114,7 @@ export default function ResumeBuilder({ cand, jobId, jobTitle, onBack }: { cand:
           </div>
           {(dirty || !saved) && <p className="muted text-xs">Save the draft before exporting, so the file matches what you see.</p>}
           <p className="muted text-xs">Your name, email, phone and links are typed here and kept only in the local database on this computer. They are never sent anywhere else.</p>
+          <CompareOriginal cand={cand} jobId={jobId} draft={draft} />
           <ResumeEditor draft={draft} base={base} refusals={refusals} disabled={busy} style={look}
             onChange={(d) => { setDraft(d); if (refusals.length) setRefusals([]); setNote(null); }} />
         </>

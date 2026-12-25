@@ -1,5 +1,5 @@
 import { ApiError } from "../lib/errors";
-import type { StyleView, DraftRefusal, DraftView, ResumeDraft, Candidate, Constraint, Intent, MatchDetail, ResumeCheck, UploadResult, Gaps, PatchResponse, PrefOptions, Prefs, Profile, ProfilePatch, SearchResponse } from "../types/api";
+import type { CompareView, StyleView, DraftRefusal, DraftView, ResumeDraft, Candidate, Constraint, Intent, MatchDetail, ResumeCheck, UploadResult, Gaps, PatchResponse, PrefOptions, Prefs, Profile, ProfilePatch, SearchResponse } from "../types/api";
 
 export const BASE = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
 
@@ -63,6 +63,8 @@ export const getResumeStyle = (id: string) => fetch(`${BASE}/profiles/${id}/resu
 export const getDraft = (id: string, job_id: string) =>
   fetch(`${BASE}/profiles/${id}/resume-draft?job_id=${encodeURIComponent(job_id)}`).then((r) => (r.status === 404 ? null : j<DraftView>(r)));
 export const restoreDraft = (id: string, job_id: string) => post(`/profiles/${id}/resume-draft/restore?job_id=${encodeURIComponent(job_id)}`, "POST", {}).then((r) => j<DraftView>(r));
+/** "Original vs tailored": plain lines per section. Read-only. */
+export const compareDraft = (id: string, job_id: string, draft: ResumeDraft) => post(`/profiles/${id}/resume-draft/compare`, "POST", { job_id, draft }).then((r) => j<CompareView>(r));
 export async function saveDraft(id: string, job_id: string, draft: ResumeDraft, base: ResumeDraft): Promise<DraftView> {
   const r = await post(`/profiles/${id}/resume-draft`, "PUT", { job_id, draft, base });
   if (r.status === 422) {

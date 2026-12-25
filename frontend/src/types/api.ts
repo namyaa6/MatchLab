@@ -94,6 +94,7 @@ export interface DSection { id: string; kind: "summary" | "skills" | "education"
 export interface DHeader { name: string; email: string; phone: string; links: string[]; tagline: string; location: string }
 export interface ResumeDraft { candidate_id: string; job_id: string; candidate_revision: number; header: DHeader; sections: DSection[] }
 export interface DraftView { draft: ResumeDraft; base: ResumeDraft; saved_at: string | null; outdated: boolean; rebuilt?: boolean; backup_saved_at?: string | null }
+export interface CompareView { against: "uploaded_resume" | "profile"; note: string; changed: boolean; sections: { id: string; title: string; lines: string[] }[] }
 export interface DraftRefusal { section_id: string; item_id: string | null; bullet_id: string | null; field: string; reason: string; message: string }
 
 // Look of a resume (colours, sizes, font names). Style values only; never any resume text.

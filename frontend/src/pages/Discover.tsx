@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { getCandidates, getProfile, parseIntent, search } from "../api/client";
+import { retryOnStale, noteRevision, forgetRevision, jobIdForMatch, matchIdForJob } from "../lib/revision";
 import { ResponseGuard } from "../api/guard";
 import IntentChips from "../components/IntentChips";
 import JobCard from "../components/JobCard";
@@ -10,6 +11,7 @@ import { chipLabel, confirmAll, countSuggested, intentNotes } from "../lib/chips
 import { appliedChips, chipSig, syncProfileChips } from "../lib/syncChips";
 import { profileOptions } from "../lib/profileNames";
 import { countsLine } from "../lib/results";
+import { SCORE_HELP } from "../lib/fit";
 import { scrollToEl } from "../lib/scroll";
 import { reasonLines, reasonText } from "../lib/reasons";
 import type { Candidate, Constraint, SearchResponse } from "../types/api";
@@ -30,7 +32,9 @@ export default function Discover({ cand, setCand, refreshKey, onEditPrefs, activ
   const [err, setErr] = useState<unknown>(null);
   const [busy, setBusy] = useState(false);
   const [reading, setReading] = useState(false);
-  const [revision, setRevision] = useState<number | undefined>(undefined);
+  const [refreshing, setRefreshing] = useState(false);               // results are being redone for a changed profile
+  const [refreshNote, setRefreshNote] = useState<string | null>(null);
+  const openJob = useRef<string | null>(null);                          // the job whose detail is open (its match id changes with the profile revision)
   const [open, setOpen] = useState<string | null>(null);
   const [building, setBuilding] = useState<{ jobId: string; title: string; candId: string } | null>(null);
   const guard = useRef(new ResponseGuard());
@@ -46,16 +50,20 @@ export default function Discover({ cand, setCand, refreshKey, onEditPrefs, activ
 
   useEffect(() => { getCandidates().then((c) => { setCands(c); if (c[0] && !cand) setCand(c[0].id); }).catch(setErr); }, []);   // eslint-disable-line react-hooks/exhaustive-deps
 
-  const loadProfile = () => getProfile(cand).then((p) => { guard.current.seeRevision(p.revision); setRevision(p.revision); return p; });
+  const loadProfile = () => getProfile(cand).then((p) => { guard.current.seeRevision(p.revision); noteRevision(cand, p.revision); return p; });
   useEffect(() => {          // switching profile: fresh guard, no results from the previous one
     if (!cand) return;
-    guard.current = new ResponseGuard(); dismissed.current = [];
-    setData(null); setOpen(null); setErr(null);
+    guard.current = new ResponseGuard(); dismissed.current = []; forgetRevision(cand);
+    setData(null); setOpen(null); setErr(null); setRefreshNote(null);
     loadProfile().catch(setErr);
   }, [cand]);                // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {          // the profile changed on another screen: refresh the profile revision and the results
     if (refreshKey === 0 || !cand) return;
-    loadProfile().then(() => { if (data && hard) run(1); }).catch(setErr);
+    // The profile changed. Show nothing from the old revision: redo the search with the NEW revision (read when sent, not from this render),
+    // and reopen the job that was open, under its new match id.
+    if (!data || !hard) { loadProfile().catch(setErr); return; }
+    setRefreshing(true); setRefreshNote(null);
+    loadProfile().then(() => run(1, false, "sync", true)).catch(setErr).finally(() => setRefreshing(false));
   }, [refreshKey]);          // eslint-disable-line react-hooks/exhaustive-deps
 
   async function read() {
@@ -82,18 +90,26 @@ export default function Discover({ cand, setCand, refreshKey, onEditPrefs, activ
   }
 
   /** mode "sync" (default): fetch the latest preferences first. "as-is": use the chips on screen (paging). */
-  async function run(p = 1, jump = false, mode: "sync" | "as-is" = "sync") {
+  async function run(p = 1, jump = false, mode: "sync" | "as-is" = "sync", reopen = false) {
     if (!hard) return;
     const id = guard.current.begin();
     setBusy(true); setErr(null);
     try {
       let h = hard, sf = soft;
       if (mode === "sync") { const r = await syncChips(hard, soft); h = r.hard; sf = r.soft; setHard(h); setSoft(sf); }
-      const r = await search(cand, query, p, ordering, id, revision, { hard_constraints: h, soft_preferences: sf });
+      const chips = { hard_constraints: h, soft_preferences: sf };
+      const r = await retryOnStale(cand, (rev) => search(cand, query, p, ordering, id, rev, chips));   // a 409 is retried once with the revision the server names
+      guard.current.seeRevision(r.candidate_revision);
       if (!guard.current.accept(r)) return;                   // outdated response: never shown
+      noteRevision(cand, r.candidate_revision);
       setData(r); setPage(p); setDirty(false);
+      if (reopen && openJob.current) {                        // the detail on screen belongs to the old revision: swap it for the new one
+        const mid = matchIdForJob(r, openJob.current);
+        if (mid) setOpen(mid);
+        else { setOpen(null); setRefreshNote("Your profile changed and that role is no longer in your results, so we brought you back to the list."); }
+      }
       if (jump) setScrollTo({ what: "results", n: Date.now() });
-    } catch (e) { setErr(e); if (e && (e as any).status === 409) loadProfile().catch(() => undefined); }
+    } catch (e) { setErr(e); if (reopen) setOpen(null); loadProfile().catch(() => undefined); }   // never leave an old-revision detail on screen after a failure
     finally { setBusy(false); }
   }
 
@@ -114,7 +130,9 @@ export default function Discover({ cand, setCand, refreshKey, onEditPrefs, activ
 
   const suggested = hard ? countSuggested(hard) : 0;
   if (building) return <ResumeBuilder cand={building.candId} jobId={building.jobId} jobTitle={building.title} onBack={() => setBuilding(null)} />;
-  if (open) return <JobDetail matchId={open} onBack={() => setOpen(null)} onBuild={(jobId, title, candId) => setBuilding({ jobId, title, candId })} />;
+  const openMatch = (id: string | null) => { setOpen(id); openJob.current = id ? jobIdForMatch(data, id) : null; };
+  if (open && refreshing) return <Loading label="Updating for your changed profile…" />;
+  if (open) return <JobDetail matchId={open} onBack={() => openMatch(null)} onBuild={(jobId, title, candId) => setBuilding({ jobId, title, candId })} />;
 
   return (
     <div className="space-y-8">
@@ -134,6 +152,7 @@ export default function Discover({ cand, setCand, refreshKey, onEditPrefs, activ
       </form>
 
       {err !== null && <ErrorBox error={err} onRetry={hard ? () => run(page) : read} />}
+      {refreshNote && <Notice>{refreshNote}</Notice>}
       {reading && <Loading label="Reading your search…" />}
 
       {hard && (
@@ -168,9 +187,9 @@ export default function Discover({ cand, setCand, refreshKey, onEditPrefs, activ
             </p>
           </div>
 
-          <Section title="Matches" id="group-matches" count={data.eligible_count} hint="Passed everything you confirmed and the basic checks. Best fit first.">
+          <Section title="Matches" id="group-matches" count={data.eligible_count} hint={`Passed everything you confirmed and the basic checks. Best fit first. ${SCORE_HELP}`}>
             {data.results.length === 0 && <Empty title="No matches for these filters">Loosen a filter (remove or unconfirm a chip) and update the results.</Empty>}
-            {data.results.map((h) => <JobCard key={h.job.id} hit={h} kind="match" onOpen={setOpen} />)}
+            {data.results.map((h) => <JobCard key={h.job.id} hit={h} kind="match" onOpen={openMatch} />)}
             {data.pagination.pages > 1 && (
               <nav className="flex items-center gap-3 text-sm" aria-label="Pages of matches">
                 <Btn quiet small arrow={false} disabled={page <= 1 || busy} onClick={() => run(page - 1, false, "as-is")}>Previous</Btn>
@@ -181,7 +200,7 @@ export default function Discover({ cand, setCand, refreshKey, onEditPrefs, activ
 
           <Section title="Needs a check" id="group-check" count={data.needs_verification_count} hint="These might fit, but the posting doesn't say something you asked for. Each card says what to check.">
             {data.needs_verification.length === 0 && <p className="muted text-sm">Nothing here. Every role either matched or was ruled out.</p>}
-            {data.needs_verification.map((h) => <JobCard key={h.job.id} hit={h} kind="check" onOpen={setOpen} />)}
+            {data.needs_verification.map((h) => <JobCard key={h.job.id} hit={h} kind="check" onOpen={openMatch} />)}
           </Section>
 
           <Section title="Ruled out" id="group-ruled" count={data.excluded_count} hint="These failed something you confirmed or a basic check, so they are not scored.">

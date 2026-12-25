@@ -182,6 +182,49 @@ def eval_cmd(final: bool, out: str | None) -> int:
     return 0
 
 
+def report_cmd(check: bool, markdown: bool = True) -> int:
+    """Print the COMMITTED evaluation numbers (eval/results.json) as tables. With --check, also run the evaluation fresh into a
+    temporary folder and say whether it matches the committed file exactly. Read-only: nothing in eval/ or docs/ is written."""
+    import json
+    import tempfile
+    from pathlib import Path
+    from . import evaluation as E
+    res = json.loads(E.RESULTS_PATH.read_text(encoding="utf-8"))
+    st, g, ev, fl, fw = res["setup"], res["gate"], res["evidence"], res["fields"], res["frozen_weights"]
+    emb = st["embedder"]
+    rows: list[tuple[str, str]] = [
+        ("embedder", f"{emb['name']} {emb['version']} (real={emb['is_real']})"), ("evaluation date", st["evaluation_date"]),
+        ("unique jobs / queries", f"{st['unique_jobs']} / {st['queries']} (dev {len(st['dev_queries'])}, held-out {len(st['heldout_queries'])})"),
+        ("gate decisions agreeing with the label file", f"{g['agree']} of {g['pairs']} = {g['accuracy']:.3f}"),
+        ("evidence states agreeing with the expected-evidence file", f"{ev['agree']} of {ev['rows']} = {ev['accuracy']:.3f}"),
+        ("normalised fields agreeing", f"{fl['overall']:.3f}"),
+        ("frozen weights", f"{fw['decision']} (the app's own defaults stay at fit {fw['defaults']['fit_weight']})"),
+    ]
+    out: list[str] = []
+    out += ["| item | committed value |", "|---|---|"] + [f"| {a} | {b} |" for a, b in rows] + [""]
+    out += ["| split | weights | ordering | ranking-valid queries | mean nDCG@10 | mean P@5 |", "|---|---|---|---|---|---|"]
+    for part in ("dev", "heldout"):
+        for cfg in ("defaults", "frozen"):
+            agg = res["ranking"][part][cfg]["aggregate"]
+            for o in E.ORDERINGS:
+                a = agg[o]
+                if a["ndcg@10"]["mean"] is None:
+                    continue
+                out.append(f"| {part} | {cfg} | {o} | {a['ndcg@10']['n']} | {a['ndcg@10']['mean']:.3f} | {a['p@5']['mean']:.2f} |")
+    print("\n".join(out))
+    if not check:
+        print("\n(committed values from eval/results.json; add --check to compare with a fresh run)")
+        return 0
+    print("\nRunning the evaluation fresh into a temporary folder (real embedder required) ...")
+    with tempfile.TemporaryDirectory() as t:
+        fresh_path = Path(t) / "results.json"
+        E.run(final=True, out=fresh_path, frozen_out=Path(t) / "frozen_weights.json")
+        fresh = json.loads(fresh_path.read_text(encoding="utf-8"))
+    same = fresh == res
+    print("fresh run == committed eval/results.json:", "IDENTICAL" if same else "DIFFERENT")
+    return 0 if same else 1
+
+
 def main() -> None:
     p = argparse.ArgumentParser(prog="app.cli")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -207,6 +250,9 @@ def main() -> None:
     ep = sub.add_parser("eval")
     ep.add_argument("--final", action="store_true", help="require the real sentence-transformers embedder")
     ep.add_argument("--out", default=None)
+    rep = sub.add_parser("report", help="print the committed evaluation numbers; --check re-runs and compares")
+    rep.add_argument("--check", action="store_true", help="also run the evaluation fresh (real embedder) and compare with eval/results.json")
+    rep.add_argument("--markdown", action="store_true", help="same tables, markdown")
     args = p.parse_args()
     if args.cmd == "validate-fixtures":
         raise SystemExit(validate_fixtures())
@@ -226,6 +272,8 @@ def main() -> None:
         raise SystemExit(labels_check())
     if args.cmd == "eval":
         raise SystemExit(eval_cmd(args.final, args.out))
+    if args.cmd == "report":
+        raise SystemExit(report_cmd(args.check, args.markdown))
 
 
 if __name__ == "__main__":

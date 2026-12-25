@@ -339,6 +339,18 @@ def get_resume_draft(cid: str, job_id: str, conn=Depends(get_conn)) -> dict:
     return _draft_view(cand, d, d, None, conn, rebuilt=True)
 
 
+class DraftCompareRequest(BaseModel):
+    job_id: str
+    draft: draft_mod.Draft
+
+
+@app.post("/profiles/{cid}/resume-draft/compare")
+def compare_resume_draft(cid: str, req: DraftCompareRequest, conn=Depends(get_conn)) -> dict:
+    """Original vs tailored, as plain lines per section. Read-only: nothing is generated, saved or changed."""
+    cand, _ = _draft_ctx(conn, cid, req.job_id)
+    return draft_mod.compare(cand, req.draft, original_available=bool(cand.resume_id) and resume_mod.original_bytes(conn, cand.resume_id) is not None)
+
+
 @app.post("/profiles/{cid}/resume-draft/restore")
 def restore_resume_draft(cid: str, job_id: str, conn=Depends(get_conn)) -> dict:
     """The backed-up earlier version, as an unsaved draft (the base is rebuilt with the current rules). Saving it checks it

@@ -446,6 +446,137 @@ def validate(cand: Candidate, draft: Draft, job: Optional[Job] = None) -> list[d
     return out
 
 
+# ---------------------------------------------------------------- "Original vs tailored" (read-only; computed from the draft and the profile, nothing generated)
+def _clip(t: str, n: int = 70) -> str:
+    t = " ".join((t or "").split())
+    return t if len(t) <= n else t[: n - 1].rstrip() + "\u2026"
+
+
+def _what_changed(old: str, new: str) -> str:
+    """The words that were added and removed, e.g. 'added "using Docker."'. Falls back to a short before / after."""
+    import difflib
+    a, b = old.split(), new.split()
+    added, removed = [], []
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(a=a, b=b, autojunk=False).get_opcodes():
+        if op in ("insert", "replace"):
+            added.append(" ".join(b[j1:j2]))
+        if op in ("delete", "replace"):
+            removed.append(" ".join(a[i1:i2]))
+    parts = ([f"added \u201c{_clip('; '.join(added), 60)}\u201d"] if added else []) + ([f"removed \u201c{_clip('; '.join(removed), 60)}\u201d"] if removed else [])
+    return " and ".join(parts) or "whitespace only"
+
+
+def compare(cand: Candidate, draft: Draft, original_available: bool = False) -> dict:
+    """Per section, in plain lines, what differs between the draft and the profile's own content: order, dropped or added items,
+    reworded bullets, skills added / removed / reordered. The draft is compared as it is now (including the user's edits)."""
+    vocab = load_vocab()
+    uploaded = original_available
+    out: list[dict] = []
+
+    def add(sec_id: str, title: str, lines: list[str]):
+        out.append({"id": sec_id, "title": title, "lines": lines or ["No changes."]})
+
+    h = draft.header
+    add("header", "Header", ([f"Tagline: \u201c{_clip(h.tagline, 110)}\u201d (not part of the original)."] if h.tagline.strip() else []))
+
+    for sec in draft.sections:
+        lines: list[str] = []
+        if sec.kind == "summary":
+            now = " ".join((sec.items[0].bullets[0].text if sec.items and sec.items[0].bullets else "").split())
+            was = " ".join((cand.summary or "").split())
+            if now and not was:
+                lines.append("A summary was typed here; the profile has none.")
+            elif was and not now:
+                lines.append("The summary was removed.")
+            elif now != was:
+                lines.append("The summary text was edited.")
+        elif sec.kind == "skills":
+            have = [s.name for s in cand.skills if s.accepted_by_user]
+            missing = {canon(x, vocab) for x in cand.confirmed_missing_skills}
+            have = [n for n in have if canon(n, vocab) not in missing]
+            toks = [t.strip() for it in sec.items for b in it.bullets for t in b.text.split(",") if t.strip()]
+            c_have = [canon(n, vocab) for n in have]
+            c_now = [canon(t, vocab) for t in toks]
+            added = [t for t, c in zip(toks, c_now) if c not in c_have]
+            removed = [n for n, c in zip(have, c_have) if c not in c_now]
+            if added:
+                lines.append("Skills added: " + ", ".join(dict.fromkeys(added)) + ".")
+            if removed:
+                lines.append("Skills left out: " + ", ".join(vocab.display_name(n) for n in removed) + ".")
+            common_now = [c for c in c_now if c in c_have]
+            common_was = [c for c in c_have if c in c_now]
+            if common_now != common_was:
+                lines.append("Skills reordered: the ones this role asks for come first.")
+        elif sec.kind in ("experience", "projects"):
+            entries = cand.experience if sec.kind == "experience" else cand.projects
+            by_id = {e.id: e for e in entries}
+            kept = [i.entry_id for i in sec.items if i.entry_id in by_id]
+            if kept != [e.id for e in entries if e.id in kept]:
+                lines.append(("Roles" if sec.kind == "experience" else "Projects") + " reordered: the most relevant first.")
+            for e in entries:
+                if e.id not in kept:
+                    lines.append(f"Dropped: \u201c{_clip(e.title, 60)}\u201d.")
+            for it in sec.items:
+                e = by_id.get(it.entry_id or "")
+                if e is None:
+                    lines.append(f"Added by you: \u201c{_clip(it.heading, 60) or 'a new entry'}\u201d.")
+                    continue
+                tag = f"{_clip(e.title, 40)}: "
+                orig = {b.id: b for b in e.bullets}
+                src = [b.source_id for b in it.bullets if b.source_id in orig]
+                if src != [b.id for b in e.bullets if b.id in src]:
+                    lines.append(tag + "bullets reordered: the most relevant first.")
+                for b in e.bullets:
+                    if b.id not in src:
+                        lines.append(tag + f"bullet dropped: \u201c{_clip(b.text)}\u201d.")
+                for b in it.bullets:
+                    if b.source_id in orig:
+                        if " ".join(b.text.split()) != " ".join(orig[b.source_id].text.split()):
+                            lines.append(tag + f"bullet reworded ({_what_changed(orig[b.source_id].text, b.text)}), starting \u201c{_clip(b.text, 40)}\u201d.")
+                    elif b.text.strip():
+                        lines.append(tag + f"bullet added by you: \u201c{_clip(b.text)}\u201d.")
+                if e.skills_used or it.skills_used:
+                    cw = [canon(x, vocab) for x in e.skills_used]
+                    cn = [canon(x, vocab) for x in it.skills_used if x.strip()]
+                    plus = [x for x, c in zip(it.skills_used, cn) if c not in cw]
+                    minus = [x for x, c in zip(e.skills_used, cw) if c not in cn]
+                    if plus:
+                        lines.append(tag + "skills used added: " + ", ".join(plus) + ".")
+                    if minus:
+                        lines.append(tag + "skills used removed: " + ", ".join(vocab.display_name(x) for x in minus) + ".")
+                    if [c for c in cn if c in cw] != [c for c in cw if c in cn]:
+                        lines.append(tag + "skills used reordered.")
+        elif sec.kind == "education":
+            now = [i.heading for i in sec.items]
+            was = [e.degree for e in cand.education]
+            lines += [f"Education entry dropped: \u201c{_clip(x, 50)}\u201d." for x in was if x not in now]
+            lines += [f"Education entry changed or added: \u201c{_clip(x, 50)}\u201d." for x in now if x not in was]
+        elif sec.kind == "certifications":
+            now = [i.heading for i in sec.items]
+            lines += [f"Certification dropped: \u201c{_clip(x, 50)}\u201d." for x in cand.certifications if x not in now]
+            lines += [f"Certification changed or added: \u201c{_clip(x, 50)}\u201d." for x in now if x not in cand.certifications]
+            kept = [x for x in now if x in cand.certifications]
+            if kept != [x for x in cand.certifications if x in kept]:
+                lines.append("Certifications reordered.")
+        else:
+            lines.append("A section added by you.")
+        add(sec.id, sec.title, lines)
+
+    shown = {s.id for s in draft.sections}
+    for kind, title, has in (("education", "Education", bool(cand.education)), ("experience", "Experience", bool(cand.experience)),
+                             ("projects", "Projects", bool(cand.projects)), ("certifications", "Certifications", bool(cand.certifications)),
+                             ("skills", "Technical skills", any(s.accepted_by_user for s in cand.skills))):
+        if has and kind not in shown:
+            out.append({"id": kind, "title": title, "lines": [f"The whole section was removed from the draft."]})
+    return {
+        "against": "uploaded_resume" if uploaded else "profile",
+        "note": ("Compared with the content read from your uploaded resume." if uploaded else
+                 "This is a sample profile with no uploaded resume, so the draft is compared with the profile content it was built from."),
+        "sections": out,
+        "changed": any(l != "No changes." for s in out for l in s["lines"]),
+    }
+
+
 # ---------------------------------------------------------------- storage (local database only)
 def _now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")

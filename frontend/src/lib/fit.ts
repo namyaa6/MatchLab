@@ -40,3 +40,10 @@ export function explanationLines(lines: string[], r: MatchRecord): string[] {
 export const COMPONENT_NAMES: Record<string, string> = {
   required: "Required skills", preferred: "Preferred skills", project_alignment: "Project and experience alignment", soft_preference: "Role-word match",
 };
+
+/** The two numbers on a card, in the same words as Job detail ("Fit (from your evidence)", "Final ranking score"). Display only. */
+export const SCORE_HELP = "Fit comes from your evidence. Ranking adds how well the search matches, and sets the order.";
+export function scoreLine(r: Pick<MatchRecord, "fit" | "score">): string | null {
+  if (r.score === null || r.score === undefined) return null;
+  return r.fit === null || r.fit === undefined ? `Ranking ${r.score.toFixed(2)}` : `Fit ${r.fit.toFixed(2)} \u00b7 Ranking ${r.score.toFixed(2)}`;
+}

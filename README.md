@@ -114,7 +114,7 @@ The PDF export embeds **Inter** and **Montserrat** when a resume style names the
 
 ## Evaluation
 
-Full tables, every disagreement and the method: [`docs/EVALUATION.md`](docs/EVALUATION.md). Raw numbers: `eval/results.json`. Run with the real embedder (all-MiniLM-L6-v2), evaluation date 2026-12-21, 10 queries (6 dev, 4 held-out), 53 unique jobs. Labels follow `docs/labelling_rules.md`.
+Commands to reproduce the numbers and the latest test counts: [`docs/EVIDENCE.md`](docs/EVIDENCE.md). Full tables, every disagreement and the method: [`docs/EVALUATION.md`](docs/EVALUATION.md). Raw numbers: `eval/results.json`. Run with the real embedder (all-MiniLM-L6-v2), evaluation date 2026-12-21, 10 queries (6 dev, 4 held-out), 53 unique jobs. Labels follow `docs/labelling_rules.md`.
 
 Mean nDCG@10 (ranking-valid queries only: 5 dev, 4 held-out; q02 has too few eligible jobs):
 

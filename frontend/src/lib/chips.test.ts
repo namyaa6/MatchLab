@@ -40,3 +40,10 @@ describe("editing the location", () => {
     expect(locationValue({ city: " ", onsite: false, remote: false, region: "" })).toBeNull();
   });
 });
+
+describe("the minimum stipend chip and the card score wording", () => {
+  it("reads 'Minimum stipend: \u20b930,000 per month'", async () => {
+    const { chipLabel } = await import("./chips");
+    expect(chipLabel({ key: "min_pay", value: { amount: 30000, currency: "INR", period: "month" }, hard: true, confirmed_by_user: false } as never)).toBe("Minimum stipend: \u20b930,000 per month");
+  });
+});

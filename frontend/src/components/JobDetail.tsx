@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { getMatch } from "../api/client";
 import { COMPONENT_NAMES, explanationLines, fitReason } from "../lib/fit";
-import { canApplyOfficially, freshnessText, linkNote, payText } from "../lib/job";
+import { freshnessText, linkNote, payText, sourceLink } from "../lib/job";
 import { reasonText } from "../lib/reasons";
 import type { MatchDetail } from "../types/api";
 import { placeText } from "./format";
@@ -93,10 +93,13 @@ export default function JobDetail({ matchId, onBack, onBuild }: { matchId: strin
           <Section title="Source">
             <div className="card space-y-2 text-sm">
               <p className="muted">{linkNote(m.job)}</p>
-              {canApplyOfficially(m.job)
-                ? <a className="btn btn-arrow no-underline" href={m.job.apply_url!} target="_blank" rel="noreferrer" style={{ color: "var(--page)" }}>Apply on official site</a>
-                : m.job.apply_url && <a href={m.job.apply_url} target="_blank" rel="noreferrer">View the source posting (not confirmed as the official page)</a>}
-              <p className="muted text-xs">MatchLab never applies for you. You apply on the company's own page.{m.job.fixture_type === "synthetic" ? " This is a sample posting made for testing, so its link doesn't go anywhere real." : ""}</p>
+              {(() => {
+                const L = sourceLink(m.job);
+                if (L.kind === "official") return <a className="btn btn-arrow no-underline" href={L.url!} target="_blank" rel="noreferrer" style={{ color: "var(--page)" }}>{L.label}</a>;
+                if (L.kind === "none") return <p className="font-medium">{L.label}</p>;
+                return <a href={L.url!} target="_blank" rel="noreferrer">{L.label}</a>;
+              })()}
+              <p className="muted text-xs">MatchLab never applies for you. You apply on the company's own page.{m.job.fixture_type === "synthetic" ? " This is a sample posting made for testing, so it has no real page." : ""}</p>
             </div>
           </Section>
         </>

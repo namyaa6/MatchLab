@@ -1,5 +1,5 @@
 import type { Hit } from "../types/api";
-import { cardSummary } from "../lib/fit";
+import { cardSummary, SCORE_HELP, scoreLine } from "../lib/fit";
 import { freshnessText, payText } from "../lib/job";
 import { uniqueReasons, NOTE_ONLY } from "../lib/reasons";
 import { placeText } from "./format";
@@ -19,7 +19,7 @@ export default function JobCard({ hit, kind, onOpen }: { hit: Hit; kind: "match"
         </div>
         <div className="text-right">
           <Badge tone={TONE[r.fit_label] ?? "neutral"}>{r.fit_label}</Badge>
-          {r.score !== null && <p className="muted mt-1 text-xs">Score {r.score.toFixed(2)}</p>}
+          {scoreLine(r) && <p className="muted mt-1 text-xs" title={SCORE_HELP}>{scoreLine(r)}</p>}
         </div>
       </div>
       {kind === "check" && why.length > 0 && (
